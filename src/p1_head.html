@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FS Metanol PIM — ALP 33</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruang rapat direksi BUMN — tenang, tegas, berbasis angka.
+   IDEA: berkas studi kelayakan yang bisa "dijalankan": sampul biru molekul CH3OH menjadi panel kendali.
+   PICTURE: molekul metanol, peta Indonesia 3D, pabrik low-poly, heat map risiko.
+   COLOUR+TYPE: navy sampul laporan + hijau/kuning/oranye/biru Pupuk Indonesia; Poppins + Fira Sans.
+   LAYOUT: tab sticky, satu modul per layar, kartu angka besar, panel kendali kiri/hasil kanan. */
+:root{color-scheme:dark;--bg:#0a1a3c;--bg2:#1e386b;--card:#13295a;--card2:#1b3a76;--line:rgba(255,255,255,.12);--ink:#eef3fb;--mute:#aebdd8;--g:#2fa84f;--y:#f7b52a;--o:#f37021;--s:#24a3dd;--r:#e5484d;--navy:#1e386b;--brand:linear-gradient(90deg,#24a3dd,#2fa84f 35%,#f7b52a 68%,#f37021);--hf:'Poppins',system-ui,sans-serif;--bf:'Fira Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--hf);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,36px)}h3{font-size:19px}
+a{color:var(--s)}button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.btn:hover{background:var(--card2)}.btn.pri{background:var(--g);border-color:var(--g);color:#06210c}.btn.on{background:var(--s);color:#04203a;border-color:var(--s)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,48px) max(4vw,14px);max-width:1320px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.src{font-size:12px;color:var(--mute)}.mute{color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08)}
+.grid{display:grid;gap:16px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fig{position:relative;min-height:300px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.view{display:none}.view.act{display:block}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--y);padding-left:10px}
+.pb{position:relative;isolation:isolate;min-height:260px;display:flex;align-items:flex-end;background:#0b2a5b var(--img) var(--pos,center)/cover no-repeat}
+.pb::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,18,42,.95) 0,rgba(4,18,42,.78) 45%,rgba(4,18,42,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)}
+.pb .band{width:100%;padding-top:56px;padding-bottom:26px}.pb h2{font-size:clamp(26px,3.6vw,44px);max-width:22ch}.pb p{max-width:64ch;color:#d5e0f2;margin:0}
+.eye{display:inline-block;font:600 13px var(--hf);color:#2a1b00;background:var(--y);padding:3px 10px;border-radius:6px;margin-bottom:10px}
+.card{box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06);background:linear-gradient(180deg,#123569,#0f2f63)}
+
+/* ===== TEMA PUPUK INDONESIA: navy korporat + molekul biru-hijau-kuning-oranye ===== */
+body{background:radial-gradient(1200px 700px at 110% -10%,rgba(36,163,221,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(47,168,79,.12),transparent 60%),radial-gradient(800px 600px at 60% 120%,rgba(243,112,33,.10),transparent 60%),var(--bg);background-attachment:fixed}
+.nav{background:rgba(10,26,60,.9)!important;border-bottom:0!important}
+.nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--brand)}
+.nav .brandb{display:flex;align-items:center;gap:10px;margin-right:14px}.nav .brandb img{height:34px;width:auto;display:block}.nav .brandb span{font:600 12px var(--hf);color:var(--mute);border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
+.nav a.act{background:linear-gradient(135deg,#f7b52a,#f37021)!important;color:#2a1300!important}
+.btn.pri{background:linear-gradient(135deg,#0a9a48,#5cb848);border-color:transparent;color:#fff}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.on{background:var(--s);border-color:var(--s)}
+.eye{background:var(--brand)!important;color:#0a1a3c!important}
+.card{border-color:rgba(255,255,255,.1)!important;background:linear-gradient(180deg,#183466,#13295a)!important;position:relative}
+.pb::before{background:linear-gradient(90deg,rgba(10,26,60,.96) 0,rgba(30,56,107,.82) 45%,rgba(10,26,60,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)!important}
+.pb .band::after{content:'';display:block;width:120px;height:4px;border-radius:2px;background:var(--brand);margin-top:14px}
+h2{letter-spacing:-.01em}
+@media(max-width:700px){.nav .brandb span{display:none}.nav .brandb img{height:28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:50;background:rgba(7,26,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;gap:6px;align-items:center;max-width:1320px;margin:0 auto;padding:8px max(4vw,14px);overflow-x:auto;scrollbar-width:none}
+.nav b{flex:none;font-family:var(--hf);white-space:nowrap;margin-right:10px;font-size:15px}.nav b i{color:var(--g);font-style:normal}
+.nav a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:9px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.nav a.act{color:#04203a;background:var(--y)}
+</style>
+<nav class="nav"><div class="in">
+<b class="brandb"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" width="94" height="41"><span>ALP · Kelompok 33</span></b>
+<a href="#beranda" data-v="beranda">Beranda</a>
+<a href="#kerangka" data-v="kerangka">Kerangka Pikir</a>
+<a href="#presentasi" data-v="presentasi">Presentasi</a>
+<a href="#simulator" data-v="simulator">Simulator</a>
+<a href="#risiko" data-v="risiko">Risiko</a>
+<a href="#peta" data-v="peta">Peta 3D</a>
+<a href="#eksplorasi" data-v="eksplorasi">Eksplorasi</a>
+<a href="#qa" data-v="qa">Tanya Jawab</a>
+</div></nav>
