@@ -270,74 +270,49 @@ h2{letter-spacing:-.01em}
 .hbar{display:flex;align-items:center;gap:8px;margin:4px 0}.hbar span{width:9em;flex:none;font-size:.9em}.hbar i{height:1.3em;border-radius:4px;display:block}
 @media(max-width:700px){.pres{grid-template-columns:1fr}.slide{aspect-ratio:auto;min-height:80vh}.slide .body{grid-template-columns:1fr;font-size:13px}.slide .ph{min-height:180px}}
 </style>
-<section id="v-presentasi" class="view" data-mode="bab"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Dua cara memaparkan: <b>Cerita Bab 1–13</b> (satu pesan kunci per bab, angka penting, dan benang merah ke lima syarat FID) atau <b>Dek PPT</b> asli kelompok. Keduanya punya mode presenter dan catatan pembicara.</p></div></header><div class="band">
+<section id="v-presentasi" class="view" data-mode="ppt"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Dek asli kelompok (halaman 18–51) dengan catatan pembicara di mode presenter, ditambah <b>Perhitungan Keuangan Bab 11</b>: langkah demi langkah dari CAPEX sampai NPV, IRR, dan titik impas.</p></div></header><div class="band">
 <style>
-.pmode{display:flex;gap:6px;max-width:440px;margin-bottom:14px}.pmode .btn{flex:1;font-weight:700}
-#v-presentasi[data-mode="bab"] .ppt{display:none}#v-presentasi[data-mode="ppt"] .bab{display:none}
-.bstage{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}
-@media(max-width:860px){.bstage{grid-template-columns:1fr}}
-.brail{display:flex;flex-direction:column;gap:4px}
-@media(max-width:860px){.brail{flex-direction:row;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}}
-.brail .act-h{font:700 11px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:8px 4px 2px}
-@media(max-width:860px){.brail .act-h{display:none}}
-.brail button{display:grid;grid-template-columns:26px 1fr 10px;align-items:center;gap:8px;text-align:left;border:1px solid transparent;background:rgba(255,255,255,.03);color:inherit;border-radius:10px;padding:6px 8px;cursor:pointer;font:inherit;font-size:13px;flex:0 0 auto}
-@media(max-width:860px){.brail button{grid-template-columns:24px auto 8px;white-space:nowrap}}
-.brail button i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.08);font:800 12px var(--hf)}
-.brail button em{width:9px;height:9px;border-radius:50%;background:var(--sc)}
-.brail button.on{border-color:var(--y);background:rgba(245,183,0,.12)}.brail button.on i{background:var(--y);color:#0b1f44}
-.brail button.seen i{box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.bscene{position:relative;min-height:520px;border-radius:20px;overflow:hidden;padding:26px 28px 22px;background:linear-gradient(150deg,#163d75 0%,#0f2b5a 55%,#0b2149 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.35)}
-.bscene::before{content:'';position:absolute;inset:0;background:var(--bg) center/cover;opacity:.16;pointer-events:none}
-.bscene::after{content:attr(data-n);position:absolute;right:-10px;top:-40px;font:900 230px/1 var(--hf);color:rgba(255,255,255,.04);pointer-events:none}
-.bscene>*{position:relative;z-index:1}
-@media(max-width:600px){.bscene{padding:18px 16px;min-height:0}.bscene::after{font-size:150px;top:-20px}}
-.bhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.bst{font:800 12px var(--hf);padding:4px 10px;border-radius:99px;background:var(--sc);color:#0b1f44}
-.bttl{font:800 clamp(22px,3vw,34px)/1.15 var(--hf);margin:12px 0 6px;max-width:30ch}
-.bq{color:#cfe0f7;font-size:15.5px;margin:0 0 14px;max-width:70ch}
-.bbody{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:900px){.bbody{grid-template-columns:1fr}}
-.bnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.bnums div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;border-top:3px solid var(--c)}
-.bnums b{display:block;font:800 clamp(18px,2.2vw,26px)/1.1 var(--hf);color:var(--c)}.bnums span{font-size:12.5px;color:#c4d3ea;line-height:1.3;display:block;margin-top:4px}
-.bpts{list-style:none;margin:0;padding:0}
-.bpts li{position:relative;padding:8px 0 8px 30px;font-size:15px;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.07)}
-.bpts li::before{content:attr(data-k);position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:6px;background:rgba(245,183,0,.2);color:var(--y);font:800 11px/20px var(--hf);text-align:center}
-.bpts li.hid{opacity:.12;filter:blur(1.5px)}
-.bviz{background:rgba(6,24,54,.45);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.08)}
-.bviz h5{margin:0 0 6px;font:700 13px var(--hf);color:#c4d3ea}.bviz svg{width:100%;height:auto;display:block}
-.bso{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(245,183,0,.18),rgba(245,183,0,.04));border-left:4px solid var(--y);font-size:15px}
-.bso.hid{opacity:.12}
-.bfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:14px}
-.bthread{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-.bthread span{font-size:11.5px;padding:4px 8px;border-radius:99px;border:1px solid rgba(255,255,255,.15);color:#8fa3c2;transition:all .4s}
-.bthread span.lit{background:var(--y);color:#0b1f44;border-color:var(--y);font-weight:700}
-.bthread span.now{box-shadow:0 0 0 3px rgba(245,183,0,.45);animation:bpul 1.4s ease-in-out 2}
-@keyframes bpul{50%{transform:scale(1.08)}}
-.bctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}
-.bctl .prog{flex:1;min-width:120px}
-.bscene.in .anim{animation:bin .6s cubic-bezier(.2,.8,.2,1) both}
-.bscene.in .anim:nth-child(2){animation-delay:.08s}.bscene.in .anim:nth-child(3){animation-delay:.16s}
-@keyframes bin{from{opacity:0;transform:translateY(14px)}}
-.bpts li.show{animation:bin .45s both}
-.bacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-@media(max-width:700px){.bacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bacts button{text-align:left;border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;font:inherit}
-.bacts button b{display:block;font:800 15px var(--hf);color:var(--c)}.bacts button span{font-size:12.5px;color:#c4d3ea;display:block;margin-top:4px}
-.bpres{display:none;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin-top:12px}.bpres.on{display:grid}
-@media(max-width:700px){.bpres{grid-template-columns:1fr}}
-:fullscreen .bscene,#babwrap:fullscreen .bscene{min-height:calc(100vh - 120px)}
-#babwrap:fullscreen{background:#0b1f44;padding:16px;overflow:auto}
-@media(max-width:600px){.bnums{grid-template-columns:1fr}.bnums div{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;padding:8px 10px}.bnums span{margin:0}.bctl .prog{order:9;flex-basis:100%}#bFull{display:none}}
+.pmode{display:flex;gap:6px;max-width:520px;margin-bottom:14px}.pmode .btn{flex:1;font-weight:700}
+#v-presentasi[data-mode="keu"] .ppt{display:none}#v-presentasi[data-mode="ppt"] .keu{display:none}
+.kst{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
+.kst button{flex:0 0 auto;display:flex;gap:7px;align-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;border-radius:99px;padding:6px 12px 6px 6px;cursor:pointer;font:inherit;font-size:13px}
+.kst button i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);font:800 12px var(--hf)}
+.kst button.on{border-color:var(--y);background:rgba(245,183,0,.14)}.kst button.on i{background:var(--y);color:#0b1f44}
+.kscene{position:relative;border-radius:20px;padding:24px 26px 20px;background:linear-gradient(150deg,#163d75,#0f2b5a 55%,#0b2149);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.35);min-height:500px;overflow:hidden}
+.kscene::after{content:attr(data-n);position:absolute;right:-6px;top:-36px;font:900 210px/1 var(--hf);color:rgba(255,255,255,.04);pointer-events:none}
+.kscene>*{position:relative;z-index:1}
+@media(max-width:600px){.kscene{padding:16px 14px;min-height:0}}
+.ktt{font:800 clamp(21px,2.8vw,32px)/1.15 var(--hf);margin:10px 0 6px;max-width:32ch}
+.kq{color:#cfe0f7;font-size:15px;margin:0 0 14px;max-width:75ch}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}}
+.kf{font:600 14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(6,24,54,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:#e6eefb;overflow-x:auto}
+.kf b{color:var(--y)}.kf .r{color:#ff8a8d}.kf .g{color:#7fe08b}.kf .m{color:#8fa3c2;font-weight:400}
+.kcalc{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.kcalc td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.kcalc td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.kcalc tr.t td{border-top:2px solid rgba(255,255,255,.35);font-size:15.5px}.kcalc tr.t td:last-child{color:var(--y)}
+.kcalc .s{color:#8fa3c2;font-size:12.5px}
+.kviz{background:rgba(6,24,54,.45);border-radius:14px;padding:12px;border:1px solid rgba(255,255,255,.08)}.kviz h5{margin:0 0 6px;font:700 13px var(--hf);color:#c4d3ea}.kviz svg{width:100%;height:auto;display:block}
+.kkpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}@media(max-width:700px){.kkpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kkpi div{background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;border-top:3px solid var(--c)}.kkpi b{display:block;font:800 clamp(18px,2.2vw,26px)/1.1 var(--hf);color:var(--c)}.kkpi span{font-size:12.5px;color:#c4d3ea}
+.kyr{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.kyr .btn{padding:6px 10px;font-size:13px}
+.kso{margin-top:14px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(245,183,0,.18),rgba(245,183,0,.04));border-left:4px solid var(--y);font-size:15px}
+.kctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px}.kctl .prog{flex:1;min-width:120px}
+.kscene.in .an{animation:kin .55s cubic-bezier(.2,.8,.2,1) both}.kscene.in .an:nth-child(3){animation-delay:.08s}.kscene.in .an:nth-child(4){animation-delay:.16s}
+@keyframes kin{from{opacity:0;transform:translateY(12px)}}
+.kpres{display:none;grid-template-columns:minmax(0,1fr) 220px;gap:12px;margin-top:12px}.kpres.on{display:grid}@media(max-width:700px){.kpres{grid-template-columns:1fr}}
+.kas{width:100%;border-collapse:collapse;font-size:13.5px}.kas td{padding:6px 6px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}.kas td:nth-child(2){font-weight:700;white-space:nowrap;color:#fff}.kas td:nth-child(3){color:#8fa3c2;font-size:12.5px}
+.kft{width:100%;border-collapse:collapse;font-size:12px}.kft th,.kft td{padding:4px 5px;text-align:right;border-bottom:1px solid rgba(255,255,255,.07);white-space:nowrap}.kft th:first-child,.kft td:first-child{text-align:left}.kft th{color:#8fa3c2;font-weight:600}.kft tr.hl td{background:rgba(245,183,0,.14)}
+#keuwrap:fullscreen{background:#0b1f44;padding:16px;overflow:auto}
+@media(max-width:600px){.kctl .prog{order:9;flex-basis:100%}#kFull{display:none}}
 </style>
-<div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="bab" role="tab">Cerita Bab 1–13</button><button class="btn" data-m="ppt" role="tab">Dek PPT</button></div>
-<div class="bab" id="babwrap">
-<div class="bstage"><nav class="brail" id="bRail" aria-label="Daftar bab"></nav>
-<div><article class="bscene" id="bScene" aria-live="polite"></article>
-<div class="bctl"><button class="btn" id="bPrev" aria-label="Sebelumnya">←</button><button class="btn pri" id="bNext" aria-label="Berikutnya">Lanjut →</button><div class="prog"><i id="bProg"></i></div><span class="mute" id="bNum"></span><button class="btn on" id="bBuild" aria-pressed="true" title="Tampilkan poin satu per satu">Bertahap</button><button class="btn" id="bPresB">Presenter</button><button class="btn" id="bFull">Layar penuh</button></div>
-<div class="bpres" id="bPres"><div class="card notes" id="bNotes" style="font-size:15px"></div><div class="card"><div class="mute">Waktu (target ±1 menit per bab)</div><div class="timer" id="bTime">00:00</div><button class="btn" id="bReset">Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div id="bNextT" style="font-weight:600"></div></div></div>
-<p class="src" style="margin-top:8px">← → atau ketuk Lanjut untuk membuka poin berikutnya · angka dari Laporan FS V37 · Bab 1–13</p>
-</div></div></div>
+<div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="ppt" role="tab">Dek PPT</button><button class="btn" data-m="keu" role="tab">Perhitungan Keuangan Bab 11</button></div>
+<div class="keu" id="keuwrap">
+<div class="kst" id="kSteps" aria-label="Langkah perhitungan"></div>
+<article class="kscene" id="kScene" aria-live="polite"></article>
+<div class="kctl"><button class="btn" id="kPrev" aria-label="Sebelumnya">←</button><button class="btn pri" id="kNext">Langkah berikutnya →</button><div class="prog"><i id="kProg"></i></div><span class="mute" id="kNum"></span><button class="btn" id="kPresB">Presenter</button><button class="btn" id="kFull">Layar penuh</button></div>
+<div class="kpres" id="kPres"><div class="card notes" id="kNotes" style="font-size:15px"></div><div class="card"><div class="mute">Waktu</div><div class="timer" id="kTime">00:00</div><button class="btn" id="kReset">Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div id="kNextT" style="font-weight:600"></div></div></div>
+<p class="src" style="margin-top:8px">Dihitung langsung dengan model arus kas Bab 11 (Laporan FS V37): CAPEX US$1.050 jt, gas US$7/MMBtu, netback US$400/t, diskonto 10%, umur 25 tahun. ← → untuk pindah langkah.</p>
+</div>
 <div class="ppt">
 <div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:20px">Dek presentasi</h2><span class="src">← → untuk pindah · P mode presenter · F layar penuh</span></div>
 <div class="deckwrap" id="deckwrap" style="margin-top:12px">
@@ -773,7 +748,7 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
  onShow.beranda=()=>K.forEach((k,i)=>{const el=$('#hk'+i);el.dataset.v=0;countUp(el,k[0],k[1],1300)});
  const A=[['Strategis','Layak','Masuk peta jalan PI 2026–2029; substitusi impor ±US$400 juta','g'],['Teknis & lokasi','Layak','Teknologi matang (30 MMBtu/t); PIM didahulukan, Bontang alternatif','g'],['Pasar','Bersyarat','Celah impor nyata, tetapi bisa tertutup setelah 2030','w'],['Gas','Belum','MoU tanpa volume; sisa gas Andaman diberitakan ±US$9','b'],['Keuangan','Belum','NPV −US$345 jt; IRR 5,41%; impas US$468/t; DSCR th-1 ±0,55×','b']];
  $('#homeAspek').innerHTML=A.map(a=>`<div class="pill ${a[3]==='g'?'':a[3]}"><span class="st">${a[1]}</span><h4>${a[0]}</h4><p>${a[2]}</p></div>`).join('');
- const M=[['kerangka','Kerangka Pikir','Empathize → Define → Ideate → Validate: benang merah A–D ke syarat FID','#f37021','#fbac40',1],['presentasi','Presentasi','Cerita Bab 1–13 (satu pesan per bab, benang merah 5 syarat FID) dan dek PPT, dengan mode presenter','#0a9a48','#8bc53f',0,1],['simulator','Simulator FID','Geser harga gas, netback, CAPEX, KEK: kapan NPV menjadi positif?','#f7b52a','#f9ec31'],['risiko','Analisis Risiko','20 risiko, heat map sebelum–sesudah mitigasi, KRI, Monte Carlo','#e85d14','#fbb35a'],['strategi','Strategic Thinking','Tujuh I Bab 13: lingkar R1/B1, bobot multikriteria opsi A–D, peta jalan 2045, gerbang 2027','#0a9a48','#6fd0ff'],['peta','Peta 3D','11 babak: jendela impor, rute kapal, aliran gas Andaman, gerbang 2027','#1f7fc4','#29a8e0'],['eksplorasi','Game Keputusan','Jadi direktur proyek: pilih lokasi, kontrak, pasar, lalu jalankan pabrik','#2fa84f','#6fd0ff'],['qa','Tanya Jawab','Pertanyaan umum tentang proyek dengan jawaban tim','#7d8fd6','#c3cdf7']];
+ const M=[['kerangka','Kerangka Pikir','Empathize → Define → Ideate → Validate: benang merah A–D ke syarat FID','#f37021','#fbac40',1],['presentasi','Presentasi','Dek PPT Bab 1–13 dan perhitungan keuangan Bab 11 langkah demi langkah, dengan mode presenter','#0a9a48','#8bc53f',0,1],['simulator','Simulator FID','Geser harga gas, netback, CAPEX, KEK: kapan NPV menjadi positif?','#f7b52a','#f9ec31'],['risiko','Analisis Risiko','20 risiko, heat map sebelum–sesudah mitigasi, KRI, Monte Carlo','#e85d14','#fbb35a'],['strategi','Strategic Thinking','Tujuh I Bab 13: lingkar R1/B1, bobot multikriteria opsi A–D, peta jalan 2045, gerbang 2027','#0a9a48','#6fd0ff'],['peta','Peta 3D','11 babak: jendela impor, rute kapal, aliran gas Andaman, gerbang 2027','#1f7fc4','#29a8e0'],['eksplorasi','Game Keputusan','Jadi direktur proyek: pilih lokasi, kontrak, pasar, lalu jalankan pabrik','#2fa84f','#6fd0ff'],['qa','Tanya Jawab','Pertanyaan umum tentang proyek dengan jawaban tim','#7d8fd6','#c3cdf7']];
  $('#homeMods').innerHTML=M.map(m=>`<button class="mod${m[5]?' ring':''}${m[6]?' wide':''}" data-go="${m[0]}" style="--c:${m[3]};--c2:${m[4]}"><i class="sph"></i><b>${m[1]}</b><span>${m[2]}</span></button>`).join('');
  const R=[['Des 2026','Studi kelayakan','#24a3dd','#6fd0ff',1],['Mar 2027','Gerbang 1: HoA gas, persil KEK','#24a3dd','#6fd0ff'],['Jun 2027','Gerbang 2: PJBG, offtake, lokasi final','#2fa84f','#8bc53f'],['Des 2027','FID: NPV ≥0, DSCR ≥1,3×','#f7b52a','#f9ec31'],['2028–2030','EPCC LSTK ±40 bulan','#f37021','#fbac40'],['Mei 2031','COD 1 Mtpa','#f37021','#fbac40']];
  $('#homeRoad').innerHTML=R.map(r=>`<div class="${r[4]?'now':''}" style="--c:${r[2]};--c2:${r[3]}"><i></i><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
@@ -2293,144 +2268,124 @@ show(location.hash.slice(1)||'beranda');
  window.addEventListener('resize',()=>{if(st.classList.contains('act'))draw()});
 })();
 
-/* ===== Presentasi · Cerita Bab 1–13 (Laporan FS V37) ===== */
+/* ===== Presentasi · Perhitungan Keuangan Bab 11 (V37) ===== */
 (()=>{
- const sec=document.getElementById('v-presentasi');if(!sec||!document.getElementById('bScene'))return;
- const ST={k:['Konteks','#6fd0ff'],ok:['Layak','#7fe08b'],bs:['Layak bersyarat','#f9c74f'],np:['Belum terpenuhi','#ff8a8d'],no:['Belum layak','#ff8a8d'],dec:['Keputusan','#f5b700']};
- const FID=['Gas terikat','Offtake terikat','Biaya tervalidasi','Tapak & insentif','Pendanaan sehat'];
- /* mini visual helpers (SVG) */
+ const sec=document.getElementById('v-presentasi');if(!sec||!document.getElementById('kScene'))return;
+ const B={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0};
+ const M=model(B),cf=M.cf,rows=M.rows,IRR=irr(cf);
+ const f1=v=>fmt(v,1),f2=v=>fmt(v,2),y0=2028;
+ const pv=cf.map((c,t)=>c/Math.pow(1.1,t));
+ const pvCap=pv.slice(0,3).reduce((a,b)=>a+b,0),pvOps=pv.slice(3).reduce((a,b)=>a+b,0);
+ const be=g=>{let lo=300,hi=700;for(let k=0;k<60;k++){const m=(lo+hi)/2;model({...B,gas:g,nb:m}).npv<0?lo=m:hi=m}return(lo+hi)/2};
+ const BE=[[6.5,be(6.5),'#3daa4a'],[7,be(7),'#f5b700'],[9,be(9),'#e5484d']];
+ let yr=3;
+ const YRS=[[1,'Th-1 · 2031'],[2,'Th-2 · 2032'],[3,'Th-3–20'],[21,'Th-21–24'],[25,'Th-25 · 2055']];
+ const yrBtns=()=>`<div class="kyr" id="kYr">${YRS.map(y=>`<button class="btn${y[0]===yr?' on':''}" data-y="${y[0]}">${y[1]}</button>`).join('')}</div>`;
+ const R=()=>rows[yr-1];
  const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
- function bars(items,max,unit,opt={}){const W=360,rowH=34,H=items.length*rowH+8,L=opt.L||118;let o='';items.forEach((it,i)=>{const y=6+i*rowH,w=Math.max(2,(W-L-60)*it[1]/max);o+=T(0,y+17,it[0],'font-size="12" fill="#c4d3ea"')+`<rect x="${L}" y="${y+4}" width="${w}" height="18" rx="5" fill="${it[2]||'#2ba3e0'}"><animate attributeName="width" from="0" to="${w}" dur=".8s" fill="freeze"/></rect>`+T(L+w+6,y+18,it[3]||it[1]+(unit||''),'font-size="12.5" font-weight="700" fill="#fff"')});
-  if(opt.line!=null){const x=L+(W-L-60)*opt.line/max;o+=`<line x1="${x}" x2="${x}" y1="0" y2="${H}" stroke="#f5b700" stroke-dasharray="4 3"/>`+T(x+3,H-2,opt.lineT,'font-size="11" fill="#f5b700"')}
+ /* charts */
+ function barsYears(vals,opt={}){const cum=opt.line?opt.line.reduce((a,v)=>(a.push((a.at(-1)||0)+v),a),[]):[];const W=380,H=170,L=34,Bt=20,n=vals.length,mx=Math.max(...vals,...cum,opt.mx||0),mn=Math.min(...vals,...cum,0),Y=v=>8+(mx-v)/(mx-mn||1)*(H-Bt-8),bw=(W-L-4)/n;
+  let o=`<line x1="${L}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.4)"/>`;
+  (opt.ticks||[]).forEach(t=>o+=T(L-4,Y(t)+4,fmt(t),'font-size="10" fill="#8fa3c2" text-anchor="end"')+`<line x1="${L}" x2="${W}" y1="${Y(t)}" y2="${Y(t)}" stroke="rgba(255,255,255,.06)"/>`);
+  vals.forEach((v,i)=>{const x=L+i*bw+1,y=Y(Math.max(v,0)),h=Math.max(1,Math.abs(Y(v)-Y(0)));o+=`<rect x="${x}" y="${y}" width="${bw-2}" height="${h}" rx="2" fill="${opt.col?opt.col(v,i):v<0?'#e5484d':'#2ba3e0'}" opacity="${opt.hl!=null&&opt.hl!==i?.45:1}"/>`});
+  (opt.lab||[]).forEach(([i,s])=>o+=T(L+i*bw+bw/2,H-5,s,'font-size="10" fill="#8fa3c2" text-anchor="middle"'));
+  if(opt.line){const c=opt.line;let acc=0;const pts=c.map((v,i)=>{acc+=v;return[L+i*bw+bw/2,acc]});const mx2=Math.max(...pts.map(p=>p[1]),0),mn2=Math.min(...pts.map(p=>p[1]),0);o+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+Y(p[1])).join('')}" fill="none" stroke="#f5b700" stroke-width="2.5"/>`+T(W-2,Math.max(Y(pts.at(-1)[1])-6,14),'kumulatif '+fmt(pts.at(-1)[1]),'font-size="11" font-weight="700" fill="#f5b700" text-anchor="end"')}
   return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
- function timeline(pts){const W=360,H=96;let o=`<line x1="14" x2="${W-14}" y1="44" y2="44" stroke="rgba(255,255,255,.3)" stroke-width="3"/>`;pts.forEach((p,i)=>{const x=14+i*(W-28)/(pts.length-1);o+=`<circle cx="${x}" cy="44" r="8" fill="${p[2]||'#2ba3e0'}" stroke="#fff" stroke-width="2"><animate attributeName="r" from="0" to="8" dur=".4s" begin="${i*.15}s" fill="freeze"/></circle>`+T(x,26,p[0],'font-size="12" font-weight="700" fill="#fff" text-anchor="middle"')+p[1].split('|').map((s,k)=>T(x,68+k*13,s,'font-size="10.5" fill="#c4d3ea" text-anchor="middle"')).join('')});return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
- function gauge(v,max,lbl,sub){const r=62,c=Math.PI*r,f=v/max;return `<svg viewBox="0 0 360 150"><path d="M118 118 A62 62 0 0 1 242 118" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round"/><path d="M118 118 A62 62 0 0 1 242 118" fill="none" stroke="#e5484d" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/>${T(180,108,lbl,'font-size="30" font-weight="800" fill="#ff8a8d" text-anchor="middle"')}${T(180,140,sub,'font-size="12" fill="#c4d3ea" text-anchor="middle"')}</svg>`}
- function donut(parts){let a=-Math.PI/2,o='';const R=54,cx=90,cy=72;parts.forEach(p=>{const b=a+p[0]/100*2*Math.PI,x1=cx+R*Math.cos(a),y1=cy+R*Math.sin(a),x2=cx+R*Math.cos(b),y2=cy+R*Math.sin(b);o+=`<path d="M${x1} ${y1} A${R} ${R} 0 ${p[0]>50?1:0} 1 ${x2} ${y2}" fill="none" stroke="${p[2]}" stroke-width="24"/>`;a=b});
-  return `<svg viewBox="0 0 360 150">${o}${T(cx,cy+5,'SPV','font-size="14" font-weight="800" fill="#fff" text-anchor="middle"')}${parts.map((p,i)=>`<rect x="176" y="${30+i*30}" width="12" height="12" rx="3" fill="${p[2]}"/>`+T(194,41+i*30,`${p[0]}% ${p[1]}`,'font-size="12.5" fill="#fff"')).join('')}</svg>`}
- function flow(steps){const W=360,n=steps.length,w=(W-(n-1)*8)/n;return `<svg viewBox="0 0 ${W} 86">${steps.map((s,i)=>{const x=i*(w+8);return `<rect x="${x}" y="14" width="${w}" height="46" rx="8" fill="${s[1]}" opacity=".9"><animate attributeName="opacity" from="0" to=".9" dur=".4s" begin="${i*.12}s" fill="freeze"/></rect>`+s[0].split('|').map((t,k,arr)=>T(x+w/2,40+(k-(arr.length-1)/2)*12,t,'font-size="10.5" font-weight="700" fill="#0b1f44" text-anchor="middle"')).join('')+(i<n-1?T(x+w+4,41,'›','font-size="14" fill="#fff" text-anchor="middle"'):'')}).join('')}${T(W/2,80,'gas bumi → metanol grade AA','font-size="10.5" fill="#c4d3ea" text-anchor="middle"')}</svg>`}
- function quad(){const sk=DATA.skenario;return `<svg viewBox="0 0 360 170">${sk.map((s,i)=>{const x=(i%2)*180,y=(i/2|0)*80;return `<rect x="${x+2}" y="${y+2}" width="176" height="76" rx="10" fill="${s.c}" fill-opacity=".18" stroke="${s.c}"/>`+T(x+12,y+24,s.nama,`font-size="13" font-weight="800" fill="${s.c}"`)+T(x+12,y+46,'NPV '+s.npv,'font-size="12" fill="#fff"')+T(x+12,y+64,'US$ jt','font-size="10.5" fill="#c4d3ea"')}).join('')}</svg>`}
- /* scenes */
- const S=[
-  {n:0,act:'Pembuka',t:'Bisakah PI membuat metanol dari gas baru tanpa mengurangi gas pupuk, dan dengan syarat apa?',q:'Studi kelayakan pabrik metanol berbasis gas bumi 1 Mtpa di PIM, KEK Arun Lhokseumawe · Kelompok 33.',st:'k',open:1,
-   n2:'Selamat pagi. Kami akan menjawab satu pertanyaan dalam 13 bab. Kami bagi menjadi empat babak: mengapa proyek ini penting, apa yang dibangun, di mana dan bagaimana menjalankannya, lalu apakah layak. Di bagian bawah layar ada lima syarat FID; perhatikan bagaimana setiap bab menemukan satu atau dua syarat.'},
-  {n:1,act:'Mengapa',t:'Gas untuk pupuk kian langka, sementara B50 menaikkan impor metanol',q:'Pendahuluan: masalah, pertanyaan studi, dan batasannya.',st:'k',bg:'img/kolom.webp',
-   nums:[['±68%','kebutuhan metanol 2025 dipenuhi impor (±1,3 juta t)','#ff8a8d'],['177→534','MMSCFD defisit gas Jabar–Sumatra 2025→2034 (PGN)','#f9c74f'],['178,3','dari 842 BBTUD kebutuhan gas pupuk 2026 yang mendapat HGBT','#6fd0ff']],
-   pts:['Permen ESDM 6/2016: industri pupuk prioritas ke-3 alokasi gas, metanol ke-4. Metanol satu antrean di belakang pupuk.','Satu-satunya produsen, KMI Bontang (±660 ribu t), produksi aktual ±0,3–0,4 juta t; impor ±US$400 juta per tahun.','Studi meja berbasis data sekunder (batas 2 Desember 2026) dengan CAPEX AACE Kelas 5, sehingga rekomendasinya berupa conditional go menuju FS bankable.'],
-   viz:['Defisit gas koridor barat (MMSCFD)',()=>bars([['2025',177,'#f9c74f'],['2034',534,'#e5484d']],560,'')],
-   so:'Setiap usulan memakai gas untuk produk selain pupuk wajib menjawab: gas dari mana, dan apakah gas itu dibutuhkan pupuk?',fid:[0],go:'kerangka',
-   n2:'Dua tekanan bertemu. Gas di koridor barat menurun dan pupuk didahulukan, sementara B50 membuat impor metanol membesar. Karena data kami sekunder dan biaya masih Kelas 5, hasil akhirnya bukan go penuh, melainkan go bersyarat menuju studi bankable.'},
-  {n:2,act:'Mengapa',t:'Metanol memakai kompetensi inti PI: mengolah gas lewat reforming',q:'Kesesuaian strategis dengan bisnis dan rencana jangka panjang Pupuk Indonesia.',st:'ok',bg:'img/proses.webp',
-   nums:[['US$406 jt','nilai impor metanol 2025 (WITS)','#ff8a8d'],['2,5 juta t','perkiraan kebutuhan era B50 (Menteri ESDM, Jul 2026)','#6fd0ff'],['±0,4 juta t','produksi metanol domestik','#f9c74f']],
-   pts:['Amonia dan metanol sama-sama berawal dari reforming gas: pengalaman operator dan rekayasa grup bisa dipakai.','CO₂ dari pabrik amonia yang tersisa setelah kebutuhan urea dapat menjadi karbon tambahan, asal hidrogen tersedia.','Metanol masuk peta jalan grup 2026–2029; FS bersama PETRONAS Chemicals (Jul 2025); rencana dua pabrik Lhokseumawe dan Bontang (Apr 2026).'],
-   viz:['Pasokan domestik vs kebutuhan B50 (juta t)',()=>bars([['Produksi domestik',.4,'#f9c74f','0,4'],['Kebutuhan B50',2.5,'#2ba3e0','2,5']],2.8,'')],
-   so:'Diversifikasi ke metanol mengurangi ketergantungan pada pupuk bersubsidi, dengan satu pagar: gas pupuk dipenuhi lebih dulu.',fid:[],go:'kerangka',
-   n2:'Secara strategis proyek ini masuk akal. Teknologinya serumpun dengan amonia, dan ada celah impor yang nyata. Tetapi kami memasang pagar sejak awal: gas untuk pupuk tidak boleh dikorbankan.'},
-  {n:3,act:'Apa',t:'Satu train 1 Mtpa di tapak brownfield PIM, beroperasi Mei 2031',q:'Gambaran proyek: kapasitas, produk, pasar sasaran, dan linimasa.',st:'ok',bg:'img/pabrik-senja.webp',
-   nums:[['900 rb t','produksi stabil per tahun (ramp-up 700 → 850)','#7fe08b'],['US$1,05 M','investasi indikatif (faktor kapasitas)','#6fd0ff'],['±30%','margin EBITDA kondisi stabil (±US$109,5 jt/th)','#f9c74f']],
-   pts:['Pembeli utama produsen biodiesel 60–70% lewat take-or-pay ≥10 tahun dengan floor ±US$400/t; formalin dan kimia 15–20%; captive 3–5%; ekspor 10–15%.','Asumsi dasar: gas 30 MMBtu/t pada US$7/MMBtu, di antara HGBT US$6,5 dan gas Andaman ±US$9.','Meski EBITDA positif, proyek baru impas pada netback ±US$468/t.'],
-   viz:['Linimasa proyek',()=>timeline([['Des 2027','FID','#f5b700'],['2028–2031','EPCC|±40 bulan','#2ba3e0'],['Mei 2031','COD','#3daa4a'],['2056','akhir umur|25 tahun','#8a97ad']])],
-   so:'Harga gas dan harga jual dalam kontrak menjadi penentu kelayakan, bukan kapasitas.',fid:[1],go:'simulator',
-   n2:'Yang kami kaji adalah satu train 1 juta ton di tapak PIM yang sudah ada. EBITDA-nya positif, sekitar 30 persen. Tetapi titik impasnya US$468 per ton. Simpan angka itu, karena akan muncul lagi di Bab 4 dan Bab 11.'},
-  {n:4,act:'Apa',t:'Celah impor nyata, tetapi bisa tertutup: kapasitas 2031 hingga 5,66 juta t',q:'Kajian pasar dan pemasaran.',st:'bs',bg:'img/kapal.webp',
-   nums:[['2,5–2,9 juta t','kebutuhan era B50 (dari 1,8–1,9 juta t pada 2025)','#6fd0ff'],['5,66 juta t','kapasitas yang diumumkan untuk 2031','#ff8a8d'],['US$360/t','harga pasar dasar, di bawah impas US$468/t','#f9c74f']],
-   pts:['Membangun Lhokseumawe saja tetap menyisakan surplus nasional 1,66–2,06 juta t.','Sumatra belum punya produsen metanol, tetapi biodiesel Riau dan Lampung hanya menyerap 0,46–0,51 juta t: kurang dari separuh keluaran pabrik.','Netback US$400/t adalah target floor kontrak, bukan proyeksi pasar.'],
-   viz:['Harga pasar vs titik impas (US$/t)',()=>bars([['Pasar dasar',360,'#8a97ad'],['Floor kontrak',400,'#2ba3e0'],['Impas gas 6,5',453,'#f9c74f'],['Impas gas 7',468,'#e5484d']],520,'',{line:468,lineT:'impas'})],
-   so:'Waktu masuk dan kontrak offtake lebih menentukan daripada volume pasar.',fid:[1],go:'peta',
-   n2:'Pasar ada, tetapi celahnya sementara. Bila semua rencana pabrik jadi, Indonesia surplus. Harga pasar rata-rata US$360, jauh di bawah impas 468. Jadi syarat kedua muncul: offtake take-or-pay dengan harga di atas impas.'},
-  {n:5,act:'Apa',t:'Gas untuk metanol yang sudah terkontrak: nol',q:'Kajian bahan baku gas.',st:'np',bg:'img/dermaga.webp',
-   nums:[['±91 BBTUD','kebutuhan gas 1 Mtpa (85–100 MMSCFD)','#6fd0ff'],['0 MMSCFD','gas metanol terkontrak saat ini','#ff8a8d'],['US$6,5 / 7 / 9','target / kasus dasar / skenario tekanan per MMBtu','#f9c74f']],
-   pts:['Sumber utama Tangkulo, South Andaman: MoU PI–Mubadala bersifat penjajakan, tanpa volume, harga, atau tanggal.','Sisa ±140 MMSCFD Tangkulo tidak diasumsikan tersedia bagi PI.','CO₂ co-feed 150–200 ribu t/th hanya opsi FS/FEED, bukan kasus dasar. Gas guardrail: pasokan pupuk didahulukan.'],
-   viz:['Gas terkontrak vs kebutuhan',()=>gauge(0,91,'0 / 91','BBTUD terkontrak untuk metanol')],
-   so:'GSA/HoA dengan volume pasti wajib ada sebelum FID. Tanpa gas terkontrak, tidak ada proyek.',fid:[0],go:'peta',
-   n2:'Ini temuan paling keras. Gas yang benar-benar terkontrak untuk metanol: nol. Yang ada baru MoU tanpa volume dan harga. Karena itu syarat pertama FID adalah gas terikat, paling mahal US$6,5.'},
-  {n:6,act:'Apa',t:'Teknologinya matang; yang belum terkunci adalah basis desain',q:'Aspek teknis: proses, kebutuhan utilitas, lahan, dan terminal.',st:'ok',bg:'img/control-room.webp',
-   nums:[['30 MMBtu/t','konsumsi gas HHV (26,8 LHV), angka screening','#6fd0ff'],['40–60 ha','lahan indikatif satu train','#7fe08b'],['≥30.000 DWT','tanker kimia, draft acuan ≥10 m','#f9c74f']],
-   pts:['SMR, ATR, dan Combined Reforming tetap kandidat sampai data komposisi gas tersedia; 300 dan 500 KTA hanya pembanding skala.','Prioritas bukan memilih licensor, melainkan mengunci basis desain: kapasitas, gas assay, harga gas, hari operasi, spesifikasi produk, battery limits.','Setelah basis desain disepakati, proposal licensor dapat dibandingkan secara setara.'],
-   viz:['Alur proses',()=>flow([['Gas|bumi','#6fd0ff'],['Reforming|SMR/ATR','#f9c74f'],['Sintesis|metanol','#7fe08b'],['Distilasi','#fbac40'],['Grade|AA','#ffffff']])],
-   so:'Risiko teknis rendah; biaya baru tervalidasi setelah basis desain dan estimasi CAPEX Kelas 3.',fid:[2],go:'game',
-   n2:'Dari sisi teknologi kami tidak khawatir: rute gas ke metanol sudah matang di dunia. Yang perlu dilakukan adalah mengunci basis desain, supaya penawaran licensor dan biaya bisa divalidasi. Itu syarat ketiga: biaya tervalidasi.'},
-  {n:7,act:'Di mana & bagaimana',t:'PIM didahulukan bersyarat; Bontang alternatif yang unggul skor tetapi belum punya gas',q:'Kajian lokasi pabrik.',st:'bs',bg:'img/dermaga.webp',
-   nums:[['3,65 vs 3,49','skor tertimbang Bontang vs PIM','#f9c74f'],['152,6 ha','lahan HGB PIM di dalam KEK Arun','#7fe08b'],['US$6,77','harga gas PIM yang menyamai NPV Bontang (gas US$6,5)','#6fd0ff']],
-   pts:['Hanya Lhokseumawe yang punya dokumen dengan penjual gas (MoU Mubadala), plus dermaga, ORF, dan dekat klaster biodiesel Sumatra.','Pindah ke Bontang sebelum Gerbang 2 bila: sisa 140 MMSCFD terikat pihak lain, MoU tidak naik menjadi HoA ≥85–100 MMSCFD, atau harga gas melebihi US$7.','Fakfak dan Pulau Yamdena tidak dilanjutkan: tanpa alokasi gas metanol dan jauh dari pasar biodiesel.'],
-   viz:['Skor multikriteria lokasi',()=>bars([['Bontang (KIE)',3.65,'#2ba3e0','3,65'],['Lhokseumawe (PIM)',3.49,'#3daa4a','3,49']],4.2,'')],
-   so:'Lokasi bukan pilihan permanen: pemicu peninjauan ditulis eksplisit. Bila kedua lokasi gagal, FID ditunda, bukan dipaksakan.',fid:[0,3],go:'peta',
-   n2:'Menariknya, Bontang menang tipis di skor. Kami tetap mendahulukan PIM karena hanya PIM yang punya dokumen gas, lahan di KEK, dan dekat pembeli Sumatra. Tetapi kami tulis pemicunya: bila gas Andaman tidak didapat, kami pindah ke Bontang.'},
-  {n:8,act:'Di mana & bagaimana',t:'Tidak ada larangan, tetapi Aceh menambah tiga lapis aturan',q:'Aspek regulasi, kebijakan, dan perizinan.',st:'bs',bg:'img/kolom.webp',
-   nums:[['3 lapis','UU sektoral · UUPA 11/2006 · qanun Aceh dan kabupaten/kota','#6fd0ff'],['453 → 432','impas US$/t dengan fasilitas PPh KEK (gas US$6,5)','#7fe08b'],['15%','pajak minimum global bisa menggerus insentif','#ff8a8d']],
-   pts:['Tapak terbelah: kompleks PIM di Aceh Utara, Kawasan Kilang Arun di Kota Lhokseumawe; ini menentukan penerbit izin, qanun, dan pajak daerah.','HGBT belum dijamin untuk pabrik metanol baru; perusahaan proyek perlu diusulkan sebagai pengguna HGBT.','Jalur kritis: Persetujuan Lingkungan, KKPR Laut, alokasi dan harga gas. Setiap bulan terlambat menggeser COD Mei 2031.'],
-   viz:['Efek insentif pada impas (US$/t, gas 6,5)',()=>bars([['Tanpa insentif',453,'#f9c74f'],['Dengan PPh KEK',432,'#3daa4a']],520,'')],
-   so:'Persil harus dipastikan di dalam delineasi KEK Arun dan struktur JV diuji terhadap pajak minimum global sebelum Gerbang 2.',fid:[3],go:'risiko',
-   n2:'Regulasi tidak melarang, tetapi kompleks karena otonomi khusus Aceh. Insentif KEK membantu menurunkan impas sekitar 20 dolar, namun bisa tergerus pajak minimum global bila ada mitra asing di ekuitas. Itu syarat keempat: tapak dan insentif pasti.'},
-  {n:9,act:'Di mana & bagaimana',t:'Metanol tergolong potensi bahaya besar; masyarakat harus dilibatkan sebelum FID',q:'Aspek lingkungan, sosial, dan K3.',st:'bs',bg:'img/pekerja.webp',
-   nums:[['±0,40 t CO₂','per ton metanol, lingkup 1 (batas atas, tanpa co-feed)','#f9c74f'],['AMDAL','Persetujuan Lingkungan via Amdalnet; KKPRL dan SLO di jalur kritis','#6fd0ff'],['2056','lahan atau HGB harus berlaku sampai akhir operasi','#7fe08b']],
-   pts:['Reformer baru boleh menyala setelah Pertek dan SLO terbit.','QRA wajib mencakup efek domino dengan tetangga industri: amonia PIM, Perta Arun Gas, PEMA.','Konsultasi gampong ring 1–3 dan nelayan, keterbukaan informasi risiko, dan mekanisme pengaduan sebelum konstruksi; belajar dari proyek GAIA.'],
-   viz:['Urutan perizinan lingkungan',()=>timeline([['KKPR','darat|dan laut','#6fd0ff'],['Penapisan','AMDAL','#2ba3e0'],['KA–Andal','konsultasi|publik','#f9c74f'],['PL + Pertek','prasyarat|izin','#7fe08b'],['SLO','reformer|menyala','#fbac40']])],
-   so:'Keterlibatan yang terlambat mengubah isu teknis menjadi isu kepercayaan. AMDAL, QRA, dan kajian bahaya alam harus selesai sebelum FID.',fid:[3],go:'risiko',
-   n2:'Metanol mudah terbakar dan beracun, jadi pabrik ini masuk kategori bahaya besar. Pelajaran dari proyek lain: libatkan masyarakat sejak FS, bukan setelah FID. Kalau terlambat, isu teknis berubah menjadi isu kepercayaan.'},
-  {n:10,act:'Di mana & bagaimana',t:'SPV dikendalikan grup PI, EPCC lump-sum turnkey, tetapi kas tahun pertama defisit',q:'Aspek organisasi, SDM, kontrak, dan jadwal.',st:'ok',bg:'img/pekerja.webp',
-   nums:[['55/25/20','grup PI / mitra operator-trader / konsorsium offtaker','#7fe08b'],['US$630 + 420 jt','utang 60% + ekuitas 40%','#6fd0ff'],['±0,55×','DSCR tahun pertama, di bawah syarat 1,3×','#ff8a8d']],
-   pts:['Lisensi teknologi (PDP) dipisahkan dari EPCC LSTK konsorsium internasional bersama PT Rekayasa Industri.','Puncak konstruksi 1.950 personel; operasi 195 tetap dan ±85 alih daya, dengan preferensi tenaga kerja lokal (Qanun Aceh 7/2014).','Recusal offtaker 20% dan opini pajak GMT sebelum Gerbang 2; NTP EPCC ditahan sampai gas terikat.'],
-   viz:['Struktur kepemilikan SPV',()=>donut([[55,'grup PI (PI 35 + PIM 20)','#3daa4a'],[25,'mitra operator/trader','#2ba3e0'],[20,'konsorsium offtaker','#f9c74f']])],
-   so:'Organisasi siap dijalankan, tetapi pendanaan butuh masa tenggang atau dukungan sponsor untuk menutup defisit kas tahun pertama.',fid:[4],go:'strategi',
-   n2:'Struktur organisasinya bisa dijalankan: SPV dengan grup PI sebagai pengendali, dan EPC harga tetap yang memindahkan risiko biaya ke kontraktor. Masalahnya di pendanaan: DSCR tahun pertama hanya 0,55, padahal bank biasanya minta 1,3. Itu syarat kelima: pendanaan sehat.'},
-  {n:11,act:'Layak?',t:'Belum layak secara finansial: impas US$468/t, pasar US$360/t',q:'Aspek keuangan: arus kas 25 tahun, CAPEX US$1.050 jt, diskonto 10%.',st:'no',bg:'img/control-room.webp',
-   nums:[['−US$345 jt','NPV kasus dasar','#ff8a8d'],['5,41%','IRR proyek, di bawah ambang 10%','#ff8a8d'],['US$468/t','netback impas pada gas US$7','#f9c74f']],
-   pts:['Setiap US$50 jt tambahan CAPEX memangkas NPV ±US$41 jt; pembebasan PPh 10 tahun memperbaiki NPV menjadi −US$288 jt.','NPV positif baru muncul pada kombinasi: gas US$6 dan netback US$480 (+US$215 jt), atau netback US$450 dengan PPh 10 tahun (+US$14 jt).','Paket ALP terbaik (harga tinggi + CO₂ + insentif) memberi IRR proyek 15,2%, tetapi bergantung pada kontrak yang belum ada.'],
-   viz:['Netback yang dibutuhkan vs yang tersedia (US$/t)',()=>bars([['Pasar rata-rata siklus',360,'#8a97ad'],['Floor kontrak',400,'#2ba3e0'],['Impas, gas 6,5',453,'#f9c74f'],['Impas, gas 7',468,'#e5484d'],['Impas, gas 9',529,'#b3261e']],560,'',{line:468,lineT:'kasus dasar'})],
-   so:'Kelayakan ditentukan dua kontrak: gas ≤US$6,5/MMBtu dan offtake dengan netback ≥US$453–468/t.',fid:[1,2,4],go:'simulator',
-   n2:'Angka intinya: NPV minus 345 juta dolar, IRR 5,4 persen. Proyek ini tidak rugi di tingkat operasi, tetapi belum menutup biaya modal. Silakan uji sendiri di simulator: geser gas dan netback, dan lihat kombinasi kontrak apa yang membuat NPV positif.'},
-  {n:12,act:'Layak?',t:'Risiko terpusat pada gas dan kontrak; hanya Jalan Mulus yang bernilai positif',q:'Analisis risiko dan skenario 2031.',st:'no',bg:'img/pekerja.webp',
-   nums:[['20 risiko','76 penyebab, 76 perlakuan (66 reduce, 7 transfer, 3 avoid)','#6fd0ff'],['4 → 0','risiko Ekstrem sebelum → sesudah mitigasi','#7fe08b'],['4 Tinggi','tersisa: pasokan gas, harga gas, harga metanol, jadwal EPC','#ff8a8d']],
-   pts:['Dua sumbu skenario: gas (terjamin vs langka/mahal) dan pasar (ketat vs kelebihan pasokan).','Bukti hingga Desember 2026 condong ke sisi gas mahal: Andaman dilaporkan ±US$9, Tangkulo sudah diarahkan ke pembeli lain.','Gate review: Uji 1 belum lolos, sehingga syarat pra-FID harus menjauhkan modal dari kondisi Terganjal Gas dan Terdampar.'],
-   viz:['NPV per skenario (US$ jt)',quad],
-   so:'Keputusan investasi ditentukan oleh syarat pra-FID, terutama kontrak gas pada harga terjangkau, bukan oleh satu prakiraan.',fid:[0,1],go:'risiko',
-   n2:'Setelah mitigasi tidak ada lagi risiko ekstrem, tetapi empat tetap tinggi, dan tiga di antaranya soal kontrak. Dari empat skenario, hanya Jalan Mulus yang bisa positif. Karena itu kami tidak bertumpu pada satu ramalan, tetapi pada syarat yang harus dipenuhi sebelum FID.'},
-  {n:13,act:'Layak?',t:'Go bersyarat untuk pengembangan; No-Go untuk FID saat ini',q:'Kesimpulan dan rekomendasi (Systemic Foresight 7I).',st:'dec',bg:'img/pabrik-malam.webp',
-   nums:[['Opsi D','go bersyarat berbasis kontrak: skor 3,50, tidak gagal di skenario mana pun','#7fe08b'],['5 syarat','gas, offtake, biaya, tapak dan insentif, pendanaan','#f9c74f'],['3 gerbang','Mar · Jun · Des 2027 (FID)','#6fd0ff']],
-   pts:['Opsi A (jalan terus) dan B (pindah ke Bontang) menanam modal sebelum kontrak terkunci; C (tunda dan lepas) aman tetapi kehilangan nilai strategis.','Gerbang 1 (Mar 2027): HoA gas ≥85 MMSCFD, persil di KEK. Gerbang 2 (Jun 2027): term sheet PJBG, HoA offtake ≥60%. Gerbang 3 (Des 2027): FID bila NPV ≥0, IRR ≥10%, DSCR ≥1,3×.','Bila gerbang gagal: alihkan ke Bontang atau tunda, sehingga kerugian terbatas pada biaya pengembangan.'],
-   viz:['Skor multikriteria opsi (Tabel 13.3)',()=>bars([['A · Jalan terus',2.60,'#8a97ad','2,60'],['B · Bontang',2.55,'#2ba3e0','2,55'],['C · Tunda & lepas',3.35,'#f9c74f','3,35'],['D · Go bersyarat',3.50,'#3daa4a','3,50']],4.2,'')],
-   so:'Waktunya sekarang: gas Andaman sedang dialokasikan, pesaing menuju FID, dan pembeli biodiesel mencari pasokan untuk B50.',fid:[0,1,2,3,4],go:'strategi',
-   n2:'Rekomendasi kami: lanjutkan pengembangan, tetapi jangan ambil FID hari ini. Kami kunci kontrak dulu lewat tiga gerbang di 2027. Kalau gagal, pindah ke Bontang atau tunda, dan kerugiannya hanya biaya pengembangan. Terima kasih, kami siap berdiskusi.'}
+ function curve(xs,fn,opt){const W=380,H=190,L=40,Bt=26,vals=xs.map(fn),mx=Math.max(...vals,opt.ymax||0),mn=Math.min(...vals),X=x=>L+(x-xs[0])/(xs.at(-1)-xs[0])*(W-L-8),Y=v=>8+(mx-v)/(mx-mn)*(H-Bt-8);
+  let o=`<line x1="${L}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.45)"/>`;
+  opt.yt.forEach(t=>{if(t>=mn&&t<=mx)o+=T(L-4,Y(t)+4,fmt(t),'font-size="10" fill="#8fa3c2" text-anchor="end"')});
+  opt.xt.forEach(t=>o+=T(X(t),H-8,opt.xf(t),'font-size="10" fill="#8fa3c2" text-anchor="middle"'));
+  (opt.series||[[fn,'#2ba3e0']]).forEach(([g,c])=>o+=`<path d="${xs.map((x,i)=>(i?'L':'M')+X(x)+' '+Y(g(x))).join('')}" fill="none" stroke="${c}" stroke-width="2.6"/>`);
+  (opt.marks||[]).forEach(([x,c,s,dy])=>o+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(mx)}" y2="${Y(mn)}" stroke="${c}" stroke-dasharray="4 3"/><circle cx="${X(x)}" cy="${Y(0)}" r="5" fill="${c}"/>`+T(X(x)+4,Y(mx)+12+(dy||0),s,`font-size="11" font-weight="700" fill="${c}"`));
+  return `<svg viewBox="0 0 ${W} ${H}">${o}</svg>`}
+ function stack(parts,tot,unit){let x=0;return `<svg viewBox="0 0 380 ${30+parts.length*22}"><g>${parts.map(p=>{const w=p[1]/tot*380,r=`<rect x="${x}" y="0" width="${w}" height="22" fill="${p[2]}"/>`;x+=w;return r}).join('')}</g>${parts.map((p,i)=>`<rect x="0" y="${32+i*22}" width="12" height="12" rx="3" fill="${p[2]}"/>`+T(18,42+i*22,p[0],'font-size="12" fill="#e6eefb"')+T(378,42+i*22,p[3]||fmt(p[1],1)+unit,'font-size="12" font-weight="700" fill="#fff" text-anchor="end"')).join('')}</svg>`}
+ /* steps */
+ const ST=[
+  {s:'Ringkasan',t:'Proyek menghasilkan kas operasi, tetapi belum menutup biaya modal',q:'Sebelas langkah berikut menunjukkan dari mana angka NPV −US$345 juta dan IRR 5,41% berasal.',
+   b:()=>`<div class="kkpi an">${[['−US$345 jt','NPV @10%','#ff8a8d'],['5,41%','IRR proyek (ambang 10%)','#ff8a8d'],['US$468/t','netback impas, gas US$7','#f9c74f'],['±0,55×','DSCR tahun pertama (syarat 1,3×)','#ff8a8d']].map(k=>`<div style="--c:${k[2]}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
+   <div class="kgrid an"><div class="kf">CAPEX <b>US$1.050 jt</b> (2028–2030)<br>→ pendapatan = volume × netback<br>→ − biaya operasi (gas terbesar)<br>→ <b>EBITDA</b> − pajak − pemeliharaan − Δmodal kerja<br>→ <b>arus kas bebas</b> 2031–2055<br>→ diskonto 10% → <b class="r">NPV −345</b><br>→ tingkat diskonto saat NPV = 0 → <b>IRR 5,41%</b><br>→ netback saat NPV = 0 → <b>impas 468</b></div>
+   <div class="kviz"><h5>Arus kas bebas per tahun dan kumulatif (US$ jt)</h5>${barsYears(cf,{line:cf,ticks:[-1000,-500,0,500,1000],lab:[[0,'2028'],[3,'2031'],[13,'2041'],[23,'2051'],[27,'2055']]})}</div></div>`,
+   so:'Tanpa diskonto, kas kumulatif baru kembali positif pada 2043, 13 tahun setelah COD. Dengan biaya modal 10%, nilainya tidak pernah balik modal.',
+   n:'Kesimpulan keuangan kami: proyek ini tidak rugi di tingkat operasi, tetapi kasnya belum cukup untuk menutup biaya modal. Kas kumulatif tanpa diskonto baru balik modal pada 2043. Saya akan tunjukkan perhitungannya langkah demi langkah, dari investasi sampai titik impas.'},
+  {s:'Asumsi',t:'Semua angka berangkat dari asumsi kasus dasar yang eksplisit',q:'Asumsi model arus kas Bab 11 (nominal USD, sebelum pendanaan).',
+   b:()=>`<div class="kgrid an"><table class="kas">${[['Kapasitas dan volume','1 Mtpa · 700 → 850 → 900 rb t/th','ramp-up tahun 1–2; 330 hari operasi'],['Netback','US$400/t','target floor kontrak offtake, bukan proyeksi pasar (US$360/t)'],['Harga gas','US$7/MMBtu','antara HGBT US$6,5 dan gas Andaman ±US$9'],['Konsumsi gas','30 MMBtu/t (HHV)','angka screening Bab 6'],['Biaya variabel lain','US$35/t','katalis, bahan kimia, utilitas'],['Biaya tetap','US$30 jt/th','tenaga kerja, overhead']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+   <table class="kas">${[['CAPEX','US$1.050 jt','AACE Kelas 5 (−50%/+100%); 20/45/35% di 2028–2030'],['Pemeliharaan','US$11 jt/th','capex berkelanjutan'],['Penyusutan','garis lurus 20 tahun','US$52,5 jt/th'],['Pajak','PPh badan 22%','tanpa tax holiday di kasus dasar'],['Modal kerja','8% pendapatan','dipulihkan di tahun ke-25'],['Diskonto dan umur','10% · 25 tahun operasi','COD Mei 2031, t = 0 adalah 2028']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div>`,
+   so:'Diskonto 10% adalah proxy hurdle rate PI; pada FS bankable diganti WACC berbasis CAPM dan term sheet nyata.',
+   n:'Ini asumsi kami. Dua yang paling menentukan adalah harga gas US$7 dan netback US$400. Perhatikan, US$400 adalah target harga dasar kontrak, sedangkan harga pasar rata-rata siklus hanya US$360. Jadi kasus dasar kami sebenarnya sudah agak optimistis.'},
+  {s:'CAPEX',t:'Investasi US$1.050 juta dikeluarkan selama tiga tahun konstruksi',q:'Komponen biaya dan jadwal pengeluaran (t = 0, 1, 2).',
+   b:()=>`<div class="kgrid an"><div><div class="kf">CAPEX = unit proses + utilitas & dermaga + rekayasa & owner + kontinjensi<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 650 + 130 + 100 + 170 = <b>US$1.050 jt</b><br><br>2028: 20% × 1.050 = <b class="r">−210,0</b><br>2029: 45% × 1.050 = <b class="r">−472,5</b><br>2030: 35% × 1.050 = <b class="r">−367,5</b><br><span class="m">nilai kini CAPEX @10% = ${f1(-pvCap)}</span></div>
+   <p class="mute" style="font-size:13.5px">Pembanding tanpa penghematan fasilitas bersama PIM: US$1.100 jt (NPV −US$386 jt). Setiap US$50 jt CAPEX ≈ −US$41 jt NPV.</p></div>
+   <div class="kviz"><h5>Komponen CAPEX (US$ jt)</h5>${stack([['Unit proses utama',650,'#24a3dd'],['Utilitas, tangki, sambungan, dermaga',130,'#2fa84f'],['Rekayasa dan biaya pemilik',100,'#f7b52a'],['Kontinjensi',170,'#f37021']],1050,'')}</div></div>`,
+   so:'Karena uang keluar lebih dulu dan pendapatan baru mulai 2031, setiap tahun keterlambatan COD menurunkan NPV ±US$54 jt.',
+   n:'Investasinya satu koma nol lima miliar dolar, dikeluarkan bertahap selama tiga tahun. Karena dikeluarkan di awal, nilai kininya hampir penuh: sekitar 943 juta dolar. Ini yang harus ditutup oleh arus kas operasi.'},
+  {s:'Pendapatan',t:'Pendapatan stabil US$360 juta per tahun pada 900 ribu ton',q:'Pendapatan = volume × netback (harga diterima di pabrik setelah biaya logistik).',yr:1,
+   b:()=>{const r=R();return `${yrBtns()}<div class="kgrid an"><div><div class="kf">Pendapatan = volume × netback<br>&nbsp;&nbsp;= ${fmt(r.v)} rb t × US$400/t<br>&nbsp;&nbsp;= <b>US$${f1(r.rev)} jt</b></div><p class="mute" style="font-size:13.5px">Tahun 1 hanya 700 ribu t dan tahun 2 850 ribu t (ramp-up). Produksi stabil 900 ribu t dari kapasitas 1 Mtpa (utilisasi ±90%).</p></div>
+    <div class="kviz"><h5>Pendapatan per tahun operasi (US$ jt)</h5>${barsYears(rows.map(x=>x.rev),{hl:yr-1,col:()=>'#3daa4a',ticks:[0,200,360],lab:[[0,'2031'],[10,'2041'],[20,'2051'],[24,'2055']]})}</div></div>`},
+   so:'Setiap US$10/t perubahan netback mengubah pendapatan stabil US$9 jt per tahun; itulah mengapa harga kontrak offtake sangat menentukan.',
+   n:'Pendapatan sederhana: volume dikali netback. Pada kondisi stabil 900 ribu ton kali 400 dolar, pendapatannya 360 juta dolar per tahun.'},
+  {s:'Biaya operasi',t:'Gas menyerap tiga perempat biaya operasi',q:'Biaya operasi = gas + biaya variabel lain + biaya tetap.',yr:1,
+   b:()=>{const r=R(),g=r.v*7*30/1000,vv=r.v*35/1000;return `${yrBtns()}<div class="kgrid an"><div><div class="kf">Gas&nbsp;&nbsp;&nbsp;&nbsp;= ${fmt(r.v)} × 30 MMBtu × US$7 = <b>${f1(g)}</b><br>Variabel = ${fmt(r.v)} × US$35 = <b>${f1(vv)}</b><br>Tetap&nbsp;&nbsp;&nbsp;= <b>30,0</b><br>Biaya operasi = <b>US$${f1(r.opex)} jt</b><br><span class="m">biaya tunai ≈ US$${fmt(r.opex/r.v*1000)}/t; gas US$210/t</span></div></div>
+    <div class="kviz"><h5>Komposisi biaya operasi, ${yr===1?'tahun 1':yr===2?'tahun 2':'tahun stabil'} (US$ jt)</h5>${stack([['Gas (30 MMBtu/t × US$7)',g,'#e5484d'],['Biaya variabel lain (US$35/t)',vv,'#f9c74f'],['Biaya tetap',30,'#2ba3e0']],r.opex,'')}<p class="mute" style="font-size:12.5px;margin:6px 0 0">Gas = ${fmt(g/r.opex*100)}% biaya operasi.</p></div></div>`},
+   so:'Setiap US$0,5/MMBtu harga gas = US$15/t biaya = ±US$13,5 jt per tahun. Karena itu syarat FID pertama adalah gas ≤US$6,5.',
+   n:'Biaya terbesar jelas gas: 189 dari 250 juta dolar, sekitar 75 persen. Biaya tunai sekitar 278 dolar per ton. Ini sebabnya negosiasi harga gas adalah pengungkit paling besar.'},
+  {s:'EBITDA & pajak',t:'EBITDA US$109,5 juta; pajak dihitung setelah penyusutan',q:'EBITDA = pendapatan − biaya operasi. Pajak = 22% × (EBITDA − penyusutan).',yr:1,
+   b:()=>{const r=R(),d=r.y<=20?52.5:0;return `${yrBtns()}<div class="kgrid an"><table class="kcalc"><tr><td>Pendapatan</td><td>${f1(r.rev)}</td></tr><tr><td>− Biaya operasi</td><td>${f1(r.opex)}</td></tr><tr class="t"><td>EBITDA <span class="s">(margin ${fmt(r.ebitda/r.rev*100)}%)</span></td><td>${f1(r.ebitda)}</td></tr><tr><td>− Penyusutan <span class="s">${d?'1.050 / 20 tahun':'sudah habis setelah tahun ke-20'}</span></td><td>${f1(d)}</td></tr><tr><td>= Laba sebelum pajak</td><td>${f1(r.ebitda-d)}</td></tr><tr class="t"><td>Pajak 22%</td><td>${f2(r.tax)}</td></tr></table>
+    <div><div class="kf">Penyusutan bukan uang keluar,<br>tetapi mengurangi pajak (<b>tax shield</b>):<br>52,5 × 22% = <b class="g">US$11,6 jt/th</b><br><br>Bila PPh dibebaskan 10 tahun (KEK):<br>NPV −345 → <b class="g">−288</b> · IRR 6,14%</div></div></div>`},
+   so:'Margin EBITDA ±30% terlihat sehat; masalahnya bukan operasi yang merugi, melainkan EBITDA yang terlalu kecil dibanding CAPEX.',
+   n:'EBITDA stabil 109,5 juta dolar. Pajak dihitung setelah penyusutan 52,5 juta, sehingga pajaknya sekitar 12,5 juta. Setelah tahun ke-20 penyusutan habis, jadi pajak naik. Kalau PPh dibebaskan 10 tahun, NPV membaik 57 juta dolar, tetapi tetap negatif.'},
+  {s:'Arus kas bebas',t:'Arus kas bebas stabil ±US$84–86 juta per tahun',q:'FCF = EBITDA − pajak − pemeliharaan − perubahan modal kerja.',yr:1,
+   b:()=>{const r=R();return `${yrBtns()}<div class="kgrid an"><table class="kcalc"><tr><td>EBITDA</td><td>${f1(r.ebitda)}</td></tr><tr><td>− Pajak</td><td>${f2(r.tax)}</td></tr><tr><td>− Pemeliharaan</td><td>11,0</td></tr><tr><td>− Δ modal kerja <span class="s">${r.y===25?'(pemulihan seluruh modal kerja)':'8% × perubahan pendapatan'}</span></td><td>${f2(r.dwc)}</td></tr><tr class="t"><td>Arus kas bebas ${r.y===1?'2031':r.y===2?'2032':r.y===25?'2055':'tahun '+r.y}</td><td>${f2(r.fcf)}</td></tr></table>
+    <div class="kviz"><h5>Tabel arus kas ringkas (US$ jt)</h5><div style="overflow-x:auto"><table class="kft"><thead><tr><th>Tahun</th><th>Pend.</th><th>EBITDA</th><th>Pajak</th><th>FCF</th></tr></thead><tbody><tr><td>2028–30</td><td>–</td><td>–</td><td>–</td><td style="color:#ff8a8d">−1.050</td></tr>${[[1,'2031'],[2,'2032'],[3,'2033'],[4,'2034–50'],[21,'2051–54'],[25,'2055']].map(([y,lb])=>{const x=rows[y-1];return `<tr class="${(yr===3&&(y===3||y===4))||y===yr?'hl':''}"><td>${lb}</td><td>${f1(x.rev)}</td><td>${f1(x.ebitda)}</td><td>${f1(x.tax)}</td><td>${f1(x.fcf)}</td></tr>`}).join('')}</tbody></table></div><p class="mute" style="font-size:12px;margin:6px 0 0">Tahun 2051–2054 FCF turun karena penyusutan habis (pajak naik).</p></div></div>`},
+   so:'Total FCF 25 tahun ±US$2,1 miliar, dua kali CAPEX. Tetapi uang yang diterima jauh di masa depan bernilai lebih kecil hari ini.',
+   n:'Setelah pajak, pemeliharaan, dan modal kerja, arus kas bebas stabil sekitar 84 juta dolar per tahun. Kalau dijumlah begitu saja, totalnya sekitar dua kali investasi. Tetapi kita harus mendiskontokannya, dan di situlah masalahnya.'},
+  {s:'NPV',t:'Nilai kini arus kas operasi hanya ±US$598 juta, di bawah nilai kini CAPEX ±US$943 juta',q:'NPV = Σ FCFₜ / (1 + 10%)ᵗ, dengan t = 0 pada 2028.',
+   b:()=>`<div class="kgrid an"><div><div class="kf">PV CAPEX (2028–2030) = <b class="r">${f1(pvCap)}</b><br>PV FCF operasi (2031–2055) = <b class="g">+${f1(pvOps)}</b><br>NPV = ${f1(pvCap)} + ${f1(pvOps)} = <b class="r">${f1(M.npv)}</b><br><br><span class="m">contoh: FCF 2041 = ${f1(cf[13])} → ÷ 1,1¹³ = ${f1(pv[13])}<br>FCF 2055 = ${f1(cf[27])} → ÷ 1,1²⁷ = ${f1(pv[27])}</span></div></div>
+   <div class="kviz"><h5>Nilai kini per tahun dan kumulatif (US$ jt)</h5>${barsYears(pv,{line:pv,ticks:[-400,-200,0],col:v=>v<0?'#e5484d':'#3daa4a',lab:[[0,'2028'],[3,'2031'],[13,'2041'],[27,'2055']]})}</div></div>`,
+   so:'Garis kumulatif tidak pernah kembali ke nol: proyek tidak pernah "balik modal" dalam nilai kini.',
+   n:'Ini inti perhitungannya. Nilai kini investasi sekitar 943 juta dolar. Nilai kini seluruh arus kas operasi hanya sekitar 598 juta. Selisihnya minus 345 juta dolar, itulah NPV.'},
+  {s:'IRR',t:'IRR 5,41%: proyek hanya bernilai bila biaya modal di bawah 5,4%',q:'IRR adalah tingkat diskonto yang membuat NPV = 0.',
+   b:()=>`<div class="kgrid an"><div><div class="kf">0 = Σ FCFₜ / (1 + IRR)ᵗ<br>→ IRR = <b class="r">${pct(IRR)}</b><br><br>Ambang FID ≥ <b>10%</b> (nominal USD)<br>Selisih ±${fmt((0.1-IRR)*100,1)} poin persentase<br><span class="m">umur 20 tahun: IRR 4,35% · PPh 10 th: 6,14%</span></div></div>
+   <div class="kviz"><h5>NPV pada berbagai tingkat diskonto (US$ jt)</h5>${curve([0,.01,.02,.03,.04,.05,.06,.07,.08,.09,.1,.11,.12,.13,.14,.15],r=>npvAt(cf,r),{yt:[-500,0,500,1000],xt:[0,.05,.1,.15],xf:x=>fmt(x*100)+'%',marks:[[IRR,'#f5b700','IRR '+pct(IRR)],[.1,'#e5484d','hurdle 10%',14]]})}</div></div>`,
+   so:'Untuk mencapai IRR 10%, harga harus naik atau biaya turun; menurunkan hurdle rate bukan solusi.',
+   n:'IRR adalah tingkat diskonto saat NPV nol: 5,41 persen. Artinya proyek baru bernilai bila biaya modal PI di bawah 5,4 persen, padahal ambangnya 10 persen. Kurva ini memotong nol jauh di kiri garis hurdle.'},
+  {s:'Titik impas',t:'Netback harus ≥US$468/t (gas US$7) agar NPV = 0',q:'Titik impas: netback yang membuat NPV tepat nol, untuk tiap harga gas.',
+   b:()=>`<div class="kgrid an"><div><div class="kf">Gas US$6,5 → impas <b class="g">US$${fmt(BE[0][1])}/t</b><br>Gas US$7,0 → impas <b>US$${fmt(BE[1][1])}/t</b><br>Gas US$9,0 → impas <b class="r">US$${fmt(BE[2][1])}/t</b><br><br>Pasar rata-rata siklus = <b>US$360/t</b><br>Floor kontrak = US$400/t<br><span class="m">+US$1/MMBtu gas ≈ +US$30/t impas<br>PPh 10 th: impas 468 → 448</span></div></div>
+   <div class="kviz"><h5>NPV vs netback pada tiga harga gas (US$ jt)</h5>${curve([300,340,380,420,460,500,540,580],nb=>model({...B,nb}).npv,{yt:[-1000,-500,0,500],xt:[300,360,400,468,540],xf:x=>fmt(x),series:BE.map(b=>[nb=>model({...B,gas:b[0],nb}).npv,b[2]]),marks:[[360,'#8fa3c2','pasar 360',0],[BE[1][1],'#f5b700','impas 468',14]]})}<p class="mute" style="font-size:12px;margin:6px 0 0"><span style="color:#3daa4a">■</span> gas 6,5 · <span style="color:#f5b700">■</span> gas 7 · <span style="color:#e5484d">■</span> gas 9</p></div></div>`,
+   so:'Celah US$108/t antara impas dan harga pasar harus ditutup oleh kontrak: offtake ≥US$453–468/t dan gas ≤US$6,5.',
+   n:'Pertanyaan yang lebih berguna daripada "berapa NPV-nya": berapa harga yang dibutuhkan? Dengan gas 7 dolar, kami butuh 468 dolar per ton. Pasar rata-rata 360. Selisih 108 dolar itu harus ditutup oleh kontrak, bukan oleh harapan.'},
+  {s:'Pendanaan',t:'DSCR tahun pertama ±0,55×: utang belum dapat dilayani dari kas operasi awal',q:'Struktur pendanaan Bab 10: utang 60%, ekuitas 40%.',
+   b:()=>`<div class="kgrid an"><div><div class="kf">Utang 60% × 1.050 = <b>US$630 jt</b><br>Ekuitas 40% × 1.050 = <b>US$420 jt</b><br><br>DSCR = kas tersedia untuk utang ÷ (pokok + bunga)<br>Tahun 1 ≈ <b class="r">0,55×</b> (CAPEX 1.100: 0,53×)<br>Syarat pemberi pinjaman ≥ <b>1,3×</b></div><p class="mute" style="font-size:13.5px">Tahun pertama juga masa ramp-up (700 ribu t), sehingga kas paling tipis justru saat cicilan mulai.</p></div>
+   <div class="kviz"><h5>DSCR tahun pertama vs syarat (×)</h5>${(()=>{const W=380,X=v=>20+v/1.6*(W-40);return `<svg viewBox="0 0 ${W} 110"><rect x="20" y="30" width="${W-40}" height="26" rx="6" fill="rgba(255,255,255,.08)"/><rect x="20" y="30" width="${X(.55)-20}" height="26" rx="6" fill="#e5484d"/>${T(X(.55)+6,48,'0,55×','font-size="13" font-weight="800" fill="#fff"')}<line x1="${X(1.3)}" x2="${X(1.3)}" y1="20" y2="66" stroke="#3daa4a" stroke-width="3"/>${T(X(1.3),16,'syarat 1,3×','font-size="12" font-weight="700" fill="#7fe08b" text-anchor="middle"')}${T(X(1),84,'1,0× = kas pas untuk cicilan','font-size="11" fill="#8fa3c2" text-anchor="middle"')}<line x1="${X(1)}" x2="${X(1)}" y1="56" y2="72" stroke="#8fa3c2"/></svg>`})()}</div></div>`,
+   so:'Diperlukan masa tenggang utang atau dukungan sponsor; syarat FID kelima: DSCR ≥1,3× dan NPV ≥0.',
+   n:'Dari sisi bank, gambarannya sama. DSCR tahun pertama hanya 0,55 kali, artinya kas operasi hanya menutup setengah cicilan. Bank biasanya minta 1,3 kali. Jadi selain harga, struktur pendanaan juga harus dirancang dengan masa tenggang.'},
+  {s:'Apa yang membuat layak',t:'NPV positif hanya muncul dari kombinasi kontrak, bukan dari satu pengungkit',q:'Hasil model Bab 11 untuk kombinasi yang diuji (CAPEX US$1.050 jt).',
+   b:()=>{const C=[['Kasus dasar · gas 7, netback 400',{},'#8a97ad'],['PPh dibebaskan 10 tahun',{kek:true},'#2ba3e0'],['Gas US$6,3',{gas:6.3},'#2ba3e0'],['Netback US$440',{nb:440},'#2ba3e0'],['Netback 450 + PPh 10 th',{nb:450,kek:true},'#3daa4a'],['Gas 6,5 + netback 450 + PPh 10 th',{gas:6.5,nb:450,kek:true},'#3daa4a'],['Gas 6 + netback 480',{gas:6,nb:480},'#3daa4a']].map(c=>[c[0],model({...B,...c[1]}).npv,c[2]]);
+    const W=380,L=176,X=v=>L+(v+360)/(640)*(W-L-34);return `<div class="kgrid an"><div class="kviz"><h5>NPV hasil model (US$ jt)</h5><svg viewBox="0 0 ${W} ${C.length*30+14}"><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${C.length*30+4}" stroke="rgba(255,255,255,.5)"/>${C.map((c,i)=>{const y=6+i*30,x0=X(0),x1=X(c[1]);return T(0,y+15,c[0],'font-size="11" fill="#c4d3ea"')+`<rect x="${Math.min(x0,x1)}" y="${y+3}" width="${Math.abs(x1-x0)}" height="16" rx="4" fill="${c[1]<0?'#e5484d':'#3daa4a'}"/>`+T(c[1]<0?x0+4:x1+4,y+15,(c[1]<0?'−':'+')+fmt(Math.abs(c[1])),`font-size="11" font-weight="700" fill="${c[1]<0?'#ff8a8d':'#7fe08b'}"`)}).join('')}</svg></div>
+    <div><div class="kf">Paket ALP terbaik (Tabel 11.7):<br>harga tinggi + CO₂ + insentif<br>netback 450 · gas 6,5 → IRR proyek <b class="g">15,2%</b><br><span class="m">(model ALP terpisah: diskonto 10,5%, intensitas gas turun)</span></div><button class="btn pri" id="kSim" style="margin-top:12px;width:100%">Uji kombinasi sendiri di Simulator →</button></div></div>`},
+   so:'Kelayakan ditentukan dua kontrak: gas ≤US$6,5/MMBtu dan offtake take-or-pay dengan netback ≥US$453–468/t, ditambah insentif PPh.',
+   n:'Tidak ada satu pengungkit yang cukup sendirian. PPh saja masih minus, gas 6,3 saja masih minus. NPV baru positif bila harga jual dan harga gas sama-sama dikunci lewat kontrak. Itu yang menjadi syarat FID kami. Silakan kita uji langsung di simulator.'}
  ];
- const ACTS=['Pembuka','Mengapa','Apa','Di mana & bagaimana','Layak?'];
- let cur=0,step=0,build=true,t0=null,tm=null;const seen=new Set([0]);
- const GOL={kerangka:'Kerangka Pikir',simulator:'Simulator',peta:'Peta 3D',risiko:'Risiko',strategi:'Strategic Thinking',game:'Game Keputusan'};
- function rail(){let h='',la='';S.forEach((s,i)=>{if(s.act!==la){h+=`<div class="act-h">${s.act}</div>`;la=s.act}const c=ST[s.st][1];h+=`<button data-i="${i}" class="${i===cur?'on':''}${seen.has(i)?' seen':''}" style="--sc:${c}" title="${s.t.replace(/"/g,'')}"><i>${i||'★'}</i><span>${i?'Bab '+i:'Pembuka'}</span><em></em></button>`});$('#bRail').innerHTML=h;const b=$('#bRail .on');if(b&&innerWidth<860)b.scrollIntoView({inline:'center',block:'nearest'})}
- function lit(){const l=new Set();S.slice(0,cur+1).forEach(s=>(s.fid||[]).forEach(f=>l.add(f)));return l}
- function scene(anim=true){const s=S[cur],c=ST[s.st],L=lit(),now=new Set(s.fid||[]),max=s.pts?s.pts.length:0;
-  const el=$('#bScene');el.dataset.n=cur?String(cur).padStart(2,'0'):'';el.style.setProperty('--bg',s.bg?`url(${s.bg})`:'none');el.style.setProperty('--sc',c[1]);
-  let h;
-  if(s.open){h=`<div class="bhead anim"><span class="bst">${c[0]}</span><span class="tag">ALP Kelompok 33 · Laporan FS V37</span></div><h3 class="bttl anim" style="max-width:24ch;font-size:clamp(26px,3.6vw,42px)">${s.t}</h3><p class="bq anim">${s.q}</p>
-   <div class="bacts">${[['Mengapa','Bab 1–2','gas menurun, impor metanol naik','#6fd0ff',1],['Apa','Bab 3–6','pabrik, pasar, gas, teknologi','#7fe08b',3],['Di mana & bagaimana','Bab 7–10','lokasi, regulasi, LST, organisasi','#f9c74f',7],['Layak?','Bab 11–13','keuangan, risiko, keputusan','#ff8a8d',11]].map(a=>`<button data-j="${a[4]}" style="--c:${a[3]}"><b>${a[0]}</b><span>${a[1]} · ${a[2]}</span></button>`).join('')}</div>
-   <div class="bso" style="margin-top:16px">Jawaban singkat di akhir: <b>layak bersyarat</b>. Lima syarat FID akan muncul satu per satu sepanjang paparan.</div>`}
-  else{h=`<div class="bhead anim"><span class="bst">${c[0]}</span><span class="tag">Bab ${s.n} · ${s.act}</span><span class="mute" style="font-size:13px">${s.q}</span></div>
-   <h3 class="bttl anim">${s.t}</h3>
-   <div class="bnums anim">${s.nums.map(n=>`<div style="--c:${n[2]}"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div>
-   <div class="bbody"><ul class="bpts">${s.pts.map((p,k)=>`<li data-k="${k+1}" class="${build&&k>=step?'hid':k===step-1&&anim?'show':''}">${p}</li>`).join('')}</ul>
-   <div class="bviz"><h5>${s.viz[0]}</h5>${s.viz[1]()}</div></div>
-   <div class="bso ${build&&step<max?'hid':''}"><b>So what?</b> ${s.so}</div>`}
-  h+=`<div class="bfoot"><div class="bthread"><span style="border:0;color:#c4d3ea;padding-left:0">Syarat FID:</span>${FID.map((f,k)=>`<span class="${L.has(k)?'lit':''}${now.has(k)&&!s.open?' now':''}">${k+1}. ${f}</span>`).join('')}</div>${s.go?`<button class="btn" id="bGo">Jelajahi di ${GOL[s.go]} →</button>`:''}</div>`;
-  el.innerHTML=h;if(anim){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}
-  const g=$('#bGo');if(g)g.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(s.go==='game')go('eksplorasi');else if(s.go==='simulator')go('simulator',{gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0});else go(s.go)};
-  $$('#bScene [data-j]').forEach(b=>b.onclick=()=>to(+b.dataset.j));
-  $('#bNum').textContent=`${cur?'Bab '+cur:'Pembuka'} · ${cur+1}/${S.length}`;$('#bProg').style.width=((cur+1)/S.length*100)+'%';
-  $('#bNotes').textContent=s.n2;$('#bNextT').textContent=S[cur+1]?(S[cur+1].n?'Bab '+S[cur+1].n+': ':'')+S[cur+1].t:'Selesai · tanya jawab';
-  const more=build&&!s.open&&step<max;$('#bNext').textContent=more?`Poin ${step+1}/${max} →`:cur<S.length-1?'Bab berikutnya →':'Selesai';
-  rail()}
- function to(i){cur=Math.max(0,Math.min(S.length-1,i));step=build?0:9;seen.add(cur);scene()}
- function next(){const s=S[cur],max=s.pts?s.pts.length:0;if(build&&!s.open&&step<max){step++;scene(false)}else if(cur<S.length-1)to(cur+1)}
- function prev(){const s=S[cur];if(build&&step>0&&!s.open){step--;scene(false)}else if(cur>0){to(cur-1);if(build){step=(S[cur].pts||[]).length;scene(false)}}}
- $('#bNext').onclick=next;$('#bPrev').onclick=prev;
- $('#bRail').onclick=e=>{const b=e.target.closest('[data-i]');if(b)to(+b.dataset.i)};
- $('#bBuild').onclick=()=>{build=!build;$('#bBuild').classList.toggle('on',build);$('#bBuild').setAttribute('aria-pressed',build);step=build?0:9;scene(false)};
- $('#bPresB').onclick=()=>{$('#bPres').classList.toggle('on');$('#bPresB').classList.toggle('on');if(!tm){t0=Date.now();tm=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('#bTime').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}};
- $('#bReset').onclick=()=>{t0=Date.now()};
- $('#bFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#babwrap').requestFullscreen()}catch(e){$('#bFull').textContent='Tidak didukung'}};
- let sx=null;$('#bScene').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#bScene').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)(d<0?next:prev)();sx=null});
- document.addEventListener('keydown',e=>{if(!sec.classList.contains('act')||sec.dataset.mode!=='bab'||e.target.matches('input,textarea'))return;
-  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(e.key==='p'||e.key==='P')$('#bPresB').click();else if(e.key==='f'||e.key==='F')$('#bFull').click()});
- $('#pMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;sec.dataset.mode=b.dataset.m;$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.m==='ppt'){const d=$('#deck');if(d)d.dispatchEvent(new Event('scroll'));if(onShow.presentasiDeck)onShow.presentasiDeck()}};
- to(0);
+ let cur=0,t0=null,tm=null;
+ function steps(){$('#kSteps').innerHTML=ST.map((s,i)=>`<button class="${i===cur?'on':''}" data-i="${i}"><i>${i}</i>${s.s}</button>`).join('');const b=$('#kSteps .on');if(b)b.scrollIntoView({inline:'center',block:'nearest'})}
+ function draw(anim=true){const s=ST[cur],el=$('#kScene');el.dataset.n=String(cur).padStart(2,'0');
+  el.innerHTML=`<div class="row an" style="gap:8px;align-items:center"><span class="tag" style="background:var(--y);color:#0b1f44;font-weight:800">Langkah ${cur} · ${s.s}</span><span class="mute" style="font-size:13px">Bab 11 · Aspek Keuangan</span></div><h3 class="ktt an">${s.t}</h3><p class="kq an">${s.q}</p>${s.b()}<div class="kso"><b>So what?</b> ${s.so}</div>`;
+  if(anim){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}
+  $$('#kYr [data-y]').forEach(b=>b.onclick=()=>{yr=+b.dataset.y;draw(false)});
+  const k=$('#kSim');if(k)k.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});go('simulator',{...B})};
+  $('#kNum').textContent=`${cur+1}/${ST.length}`;$('#kProg').style.width=((cur+1)/ST.length*100)+'%';
+  $('#kNotes').textContent=s.n;$('#kNextT').textContent=ST[cur+1]?ST[cur+1].s+': '+ST[cur+1].t:'Selesai · tanya jawab';
+  $('#kNext').textContent=cur<ST.length-1?'Langkah berikutnya →':'Selesai';steps()}
+ function to(i){cur=Math.max(0,Math.min(ST.length-1,i));draw()}
+ $('#kNext').onclick=()=>to(cur+1);$('#kPrev').onclick=()=>to(cur-1);
+ $('#kSteps').onclick=e=>{const b=e.target.closest('[data-i]');if(b)to(+b.dataset.i)};
+ $('#kPresB').onclick=()=>{$('#kPres').classList.toggle('on');$('#kPresB').classList.toggle('on');if(!tm){t0=Date.now();tm=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('#kTime').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}};
+ $('#kReset').onclick=()=>{t0=Date.now()};
+ $('#kFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#keuwrap').requestFullscreen()}catch(e){$('#kFull').textContent='Tidak didukung'}};
+ let sx=null;$('#kScene').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#kScene').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)to(cur+(d<0?1:-1));sx=null});
+ document.addEventListener('keydown',e=>{if(!sec.classList.contains('act')||sec.dataset.mode!=='keu'||e.target.matches('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}else if(e.key==='p'||e.key==='P')$('#kPresB').click();else if(e.key==='f'||e.key==='F')$('#kFull').click()});
+ $('#pMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;sec.dataset.mode=b.dataset.m;$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.m==='keu')draw();else{const d=$('#deck');if(d)window.dispatchEvent(new Event('resize'))}};
+ draw(false);
 })();
 
 
