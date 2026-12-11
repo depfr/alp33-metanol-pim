@@ -67,7 +67,7 @@
 </div>
 <svg id="mol" viewBox="0 0 520 520" role="group" aria-label="Molekul navigasi: ketuk bola untuk membuka modul"></svg>
 </div></div>
-<div class="band ticker"><div class="kpis" id="homeKpi"></div><p class="src" style="margin-top:8px">Model arus kas Bab 11, Laporan FS V24 (4 Des 2026).</p></div>
+<div class="band ticker"><div class="kpis" id="homeKpi"></div><p class="src" style="margin-top:8px">Model arus kas Bab 11, Laporan FS V37 (CAPEX US$1.050 jt).</p></div>
 <div class="band qband"><q>Dapatkah PI memproduksi metanol <b>secara kompetitif dari gas baru</b>, tanpa mengurangi gas pupuk, di pasar yang berpotensi jenuh setelah 2030?</q><p>Pertanyaan studi kelompok kami. Jawabannya: bisa secara strategis dan teknis, belum secara finansial, sampai gas dan offtake terkunci.</p></div>
 <div class="band"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh modul, satu benang merah. Mulai dari mana saja.</p></div><div class="mods" id="homeMods"></div></div>
 <div class="band"><div class="secH"><h2>Dua layak, satu bersyarat, dua belum</h2><p>Status ringkas dari Tabel 13.2 laporan.</p></div><div class="pillars" id="homeAspek"></div></div>
@@ -219,7 +219,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .scen button{text-align:left;padding:10px;min-height:64px}.scen button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 .chk label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;margin:8px 0;cursor:pointer}.chk input{width:22px;height:22px;flex:none;accent-color:var(--g)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.tor .r{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
+.tor .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
 .tor .t{position:relative;height:26px;background:rgba(255,255,255,.04);border-radius:5px}
 .tor .t i{position:absolute;top:3px;bottom:3px;border-radius:3px}.tor .t em{position:absolute;top:4px;font-style:normal;font-size:11.5px;white-space:nowrap}
 .lv{width:100%;border-collapse:collapse;font-size:14px}.lv th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}.lv td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -229,41 +229,74 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .insight{background:linear-gradient(90deg,rgba(245,183,0,.15),transparent);border-left:4px solid var(--y);padding:12px 14px;border-radius:8px;font-size:15.5px}
 @media(max-width:900px){.sim{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.scen{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 </style>
-<section id="v-simulator" class="view"><header class="pb" style="--img:url(img/control-room.webp);--pos:center 40%"><div class="band"><span class="eye">Modul A · Simulator Go/No-Go</span><h2>Apa yang harus benar agar proyek bernilai?</h2><p>Model arus kas Bab 11 dihitung ulang langsung di halaman ini: diskonto 10% nominal USD, 25 tahun operasi, pajak 22%. Geser harga gas dan netback, lalu lihat kapan NPV menjadi positif.</p></div></header><div class="band">
+<section id="v-simulator" class="view"><header class="pb" style="--img:url(img/control-room.webp);--pos:center 40%"><div class="band"><span class="eye">Modul A · Simulator Go/No-Go · Bab 11 V37</span><h2>Apa yang harus benar agar proyek bernilai?</h2><p>Model arus kas Bab 11 (V37) dihitung ulang langsung di halaman ini: CAPEX PIM US$1.050 juta, diskonto 10%, 25 tahun operasi, pajak 22%. Kasus acuan: NPV −US$345 juta, IRR 5,41%, netback impas US$467,98/t.</p></div></header><div class="band">
+<style>
+.ctl .seg .btn{font-size:13px;padding:7px 4px;min-height:38px}.ctl label{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-weight:600;font-size:14px}.ctl label output{color:var(--y);font-weight:700}
+.ctl .tick{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-2px}
+.plans{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.plan{text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card2);cursor:pointer;color:inherit;font:inherit;min-height:150px;display:flex;flex-direction:column;gap:4px;position:relative}
+.plan:hover,.plan.on{border-color:var(--y)}.plan b{font-family:var(--hf);font-size:13.5px;line-height:1.25}.plan small{color:var(--mute);font-size:12px}.plan .n{font:800 20px var(--hf)}.plan .q{font-size:11.5px;color:#c6d3e8}
+.grid9{width:100%;border-collapse:separate;border-spacing:3px;font-size:13.5px}.grid9 th{color:var(--mute);font-weight:600;font-size:12px;padding:4px}.grid9 td{padding:8px 4px;text-align:center;border-radius:6px;cursor:pointer;font-weight:700}
+.grid9 td.cur{outline:3px solid var(--y)}.grid9 td.be{background:rgba(255,255,255,.06);color:#cfe1ff;cursor:default;font-weight:600}
+.ft{width:100%;border-collapse:collapse;font-size:12.5px}.ft th,.ft td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.ft th:first-child,.ft td:first-child{text-align:left}.ft th{color:var(--mute);font-weight:600}
+.stk{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0}.stk i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute)}.lg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
+.ind{width:100%;border-collapse:collapse;font-size:13.5px}.ind td,.ind th{padding:7px 6px;border-bottom:1px solid var(--line)}.ind th{color:var(--mute);font-weight:600;text-align:left}
+.okb{font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px}.okb.y{background:rgba(61,170,74,.2);color:#8fe0a0}.okb.n{background:rgba(229,72,77,.2);color:#ffa1a4}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 <div class="sim">
 <div class="card ctl">
-<h3>Asumsi</h3>
-<label>Harga gas sampai pabrik <output id="oGas"></output></label><input type="range" id="iGas" min="6" max="10" step="0.1" value="7">
-<label>Netback metanol <output id="oNb"></output></label><input type="range" id="iNb" min="300" max="500" step="5" value="400">
+<h3>Asumsi model</h3>
+<label>Harga gas sampai pabrik <output id="oGas"></output></label><input type="range" id="iGas" min="5.5" max="10" step="0.1" value="7"><div class="tick"><span>5,5</span><span>HGBT 6,5</span><span>acuan 7</span><span>Andaman 9</span><span>10</span></div>
+<label>Netback metanol <output id="oNb"></output></label><input type="range" id="iNb" min="300" max="520" step="5" value="400"><div class="tick"><span>300 ekspor</span><span>360 siklus</span><span>400 floor</span><span>450</span><span>520</span></div>
+<label>CAPEX fisik <output id="oCap"></output></label><input type="range" id="iCap" min="900" max="1270" step="5" value="1050"><div class="tick"><span>900</span><span>945 (−10%)</span><span>1.050 PIM</span><span>1.100 pemb.</span><span>1.270</span></div>
 <label>Produksi stabil <output id="oSt"></output></label><input type="range" id="iSt" min="800" max="900" step="10" value="900">
-<label>CAPEX fisik</label><div class="seg" id="sCap"><button class="btn" data-v="1050">US$1.050 jt (PIM)</button><button class="btn" data-v="1100">US$1.100 jt</button></div>
+<label>Porsi ekspor (netback US$350/t) <output id="oEx"></output></label><input type="range" id="iEx" min="0" max="30" step="1" value="0">
+<label>Konsumsi gas (integrasi CO₂)</label><div class="seg" id="sInt"><button class="btn" data-v="30">30 MMBtu/t acuan</button><button class="btn" data-v="27">27 · dengan CO₂</button></div>
+<label>Pembebasan PPh badan</label><div class="seg" id="sKek"><button class="btn" data-v="0">Tidak</button><button class="btn" data-v="1">10 tahun (KEK)</button></div>
 <label>COD mundur</label><div class="seg" id="sDel"><button class="btn" data-v="0">0 th</button><button class="btn" data-v="1">1 th</button><button class="btn" data-v="2">2 th</button></div>
-<label>Fasilitas PPh KEK</label><div class="seg" id="sKek"><button class="btn" data-v="0">Tidak</button><button class="btn" data-v="1">Ya</button></div>
-<div class="row" style="margin-top:16px"><button class="btn" id="simReset">Kembali ke kasus dasar</button></div>
-<p class="src">Kasus dasar: gas US$7, netback US$400, CAPEX US$1.100 jt, tanpa KEK (Tabel 11.12).</p>
+<label>Umur operasi</label><div class="seg" id="sLife"><button class="btn" data-v="25">25 th</button><button class="btn" data-v="20">20 th</button></div>
+<label>Tingkat diskonto</label><div class="seg" id="sR"><button class="btn" data-v="0.1">10% (FID)</button><button class="btn" data-v="0.105">10,5% (ALP)</button></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="simReset">Kembali ke kasus acuan</button></div>
+<p class="src">Kasus acuan (Tabel 11.1): gas US$7, netback US$400, CAPEX US$1.050 jt, tanpa insentif. Integrasi CO₂: −3 MMBtu/t (Subbab 11.4.1b, ilustratif). Ekspor: contoh Subbab 11.7.</p>
 </div>
 <div class="grid">
 <div id="simLight"></div>
 <div class="res" id="simRes"></div>
 <div class="insight" id="simIns"></div>
-<div class="card" id="lvCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan 4 pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus dasar</button></div></div>
-<p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus dasar (NPV −US$386 jt); grafik air terjun menjumlahkan pengungkit yang aktif secara berurutan.</p>
+
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Rencana & skenario ALP (Tabel 11.7)</h3><span class="src">Ketuk untuk menerapkan ke simulator</span></div>
+<div class="plans" id="plans" style="margin-top:10px"></div><div class="insight" id="planOut" style="margin-top:10px;font-size:14px">Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.</div>
+<p class="src">Angka "Laporan" dari Tabel 11.7 (paket memakai diskonto ALP 10,5%, konsumsi gas 32 → 29 MMBtu/t dengan CO₂, dan IRR ekuitas). Angka "Model" dihitung simulator ini dengan asumsi Bab 11 (30 MMBtu/t acuan), sehingga dapat berbeda.</p></div>
+
+<div class="card" id="lvCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan semua pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus acuan</button></div></div>
+<p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus acuan (NPV −US$345 jt); grafik air terjun menjumlahkan pengungkit aktif secara berurutan.</p>
 <table class="lv stack" id="lvTab"><thead><tr><th>#</th><th>Pengungkit</th><th>Dampak sendiri</th><th>Siapa yang mengendalikan</th></tr></thead><tbody></tbody></table>
 <div class="fig" id="lvFig" style="min-height:270px;margin-top:12px"><svg id="lvSvg"></svg></div>
 <div class="insight" id="lvOut" style="margin-top:8px"></div>
 <div id="lvCombo" style="margin-top:12px"></div>
-<p class="src">Model Bab 11 (Tabel 11.12–11.14, 13.3). Dampak COD dihitung model: −US$55 jt untuk mundur 1 tahun (laporan menyebut ±US$50 jt per tahun). Pengungkit tidak saling aditif karena pajak dan modal kerja ikut berubah.</p></div>
+<p class="src">Model Bab 11 V37 (Tabel 11.4, 11.9, 11.10). Pengungkit tidak saling aditif karena pajak dan modal kerja ikut berubah.</p></div>
 
-<div class="card"><h3>Empat skenario (Tabel 12.9)</h3><div class="scen" id="simScen"></div><p id="scenTxt" class="mute" style="margin:10px 0 0;font-size:14px"></p></div>
+<div class="two">
+<div class="card"><h3>Sensitivitas harga jual × gas (Tabel 11.9)</h3><div id="g9"></div><p class="src">NPV US$ juta pada pengaturan CAPEX, pajak, dan konsumsi gas Anda saat ini. Ketuk sel untuk menerapkannya. Kolom pertama: netback impas.</p></div>
+<div class="card"><h3>Empat skenario (Tabel 12.9)</h3><div class="scen" id="simScen" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div><p id="scenTxt" class="mute" style="margin:10px 0 0;font-size:14px"></p></div>
+</div>
 <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Peta NPV: harga gas × netback</h3><span class="src">US$ juta · garis putih = NPV 0 · garis putus = harga rata-rata siklus US$360/t</span></div><div class="fig" id="hmFig" style="min-height:330px;margin-top:8px"><canvas id="hm"></canvas></div></div>
 <div class="two">
-<div class="card"><h3>Arus kas kumulatif</h3><div class="fig" id="cfFig" style="min-height:240px"><svg id="cfSvg"></svg></div><p class="src">US$ juta, t0 = 2028 (konstruksi 3 tahun).</p></div>
-<div class="card tor"><h3>Pendorong NPV (tornado)</h3><div id="tor"></div><p class="src">Dari posisi Anda saat ini; batang = perubahan NPV (US$ juta).</p></div>
+<div class="card"><h3>Arus kas kumulatif</h3><div class="fig" id="cfFig" style="min-height:240px"><svg id="cfSvg"></svg></div><p class="src">US$ juta, t0 = 2028 (konstruksi t0–t2: 20/45/35%).</p></div>
+<div class="card tor"><h3>Satu asumsi diubah (Tabel 11.10)</h3><div id="tor"></div><p class="src">Dari posisi Anda saat ini: perubahan 10% yang menguntungkan (hijau) dan merugikan (merah) pada NPV, US$ juta.</p></div>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Arus kas bebas dan NPV (Tabel 11.8)</h3><span class="src" id="ftNote"></span></div><div style="overflow-x:auto"><table class="ft" id="ftTab"></table></div></div>
+<div class="two">
+<div class="card"><h3>Struktur biaya tunai per ton (Tabel 11.5)</h3><div id="opex"></div></div>
+<div class="card"><h3>CAPEX PIM vs pembanding (Tabel 11.2–11.3)</h3><div id="capx"></div></div>
 </div>
 <div class="two">
+<div class="card"><h3>Saat pasar surplus: ekspor (Subbab 11.7)</h3><div id="exp"></div></div>
 <div class="card chk"><h3>Lima syarat sebelum FID</h3><div id="fidChk"></div></div>
-<div class="card"><h3>Evaluasi multikriteria (Tabel 13.1)</h3><div id="mcBars"></div><p class="src" id="mcNote"></p></div>
 </div>
+<div class="card"><h3>Indikator keuangan dan ambang (Tabel 13.10)</h3><div id="indT"></div></div>
 </div></div>
 </div></section>
 
@@ -291,10 +324,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <section id="v-risiko" class="view"><header class="pb" style="--img:url(img/pekerja.webp);--pos:center 30%"><div class="band"><span class="eye">Modul E · Analisis risiko</span><h2>Risiko terpusat pada gas dan kontrak, bukan pada teknologi</h2><p>Dari 20 risiko, 4 Ekstrem sebelum mitigasi. Sesudah mitigasi tidak ada yang Ekstrem, tetapi 4 tetap Tinggi: <b>R02</b> pasokan gas, <b>R03</b> harga gas, <b>R04</b> harga metanol, <b>R09</b> jadwal EPC (Bab 12).</p></div></header><div class="band">
 <div class="rk">
 <div class="card">
-<div class="row" style="justify-content:space-between"><h3 style="margin:0">Heat map 10 risiko teratas</h3><div class="seg" id="rkMode" style="margin:0"><button class="btn on" data-v="pre">Sebelum</button><button class="btn" data-v="post">Sesudah mitigasi</button></div></div>
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">Heat map 20 risiko (Gambar 12.1)</h3><div class="seg" id="rkMode" style="margin:0"><button class="btn on" data-v="pre">Sebelum</button><button class="btn" data-v="post">Sesudah mitigasi</button></div></div>
 <div class="fl" id="rkFil" style="margin:10px 0"></div>
 <div class="hmap" id="hmap"></div>
-<p class="src">Sumbu X = kemungkinan, Y = dampak (Tabel 12.1). Posisi K×D per risiko indikatif, disusun agar sesuai skor RPN Tabel 12.4; R02 = 5×5 disebut di laporan. Skor risiko berasal dari register kelompok (indikatif), belum divalidasi panel Pupuk Indonesia.</p>
+<p class="src">Sumbu X = dampak, Y = kemungkinan (Tabel 12.1); RPN = kemungkinan × dampak. Posisi mengikuti Gambar 12.1 laporan V37. Penilaian awal tim berbasis data sekunder, belum divalidasi Pupuk Indonesia.</p>
 </div>
 <div class="card rcard" id="rcard"></div>
 </div>
@@ -305,12 +338,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="row"><button class="btn" id="rkToSim">Buka kombinasi ini di Simulator</button><span class="mute" id="wfTxt"></span></div>
 </div>
 <div class="two" style="margin-top:16px">
+<div class="card"><h3>Profil risiko per kategori (Tabel 12.3)</h3><div id="rkCat"></div><p class="src">Ekstrem 16–25 · Tinggi 10–15 · Sedang 5–9 · Rendah 1–4 (Tabel 12.2).</p></div>
+<div class="card"><h3>76 perlakuan per penyebab</h3><div id="rkTreat"></div></div>
+</div>
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Kekuatan pendorong hingga 2031 (Gambar 12.2, Tabel 12.6)</h3><span class="src">Ketuk titik untuk rinciannya</span></div>
+<div class="two" style="margin-top:8px"><div class="fig" id="dfFig" style="min-height:330px"><svg id="dfSvg"></svg></div><div id="dfTxt" class="insight" style="align-self:start"></div></div></div>
+<div class="two" style="margin-top:16px">
 <div class="card"><h3>Matriks skenario 2031 (Tabel 12.7, 12.9, 12.11)</h3><div class="mx" id="mx"></div></div>
 <div class="card"><h3>Rambu peringatan (KRI)</h3><p class="mute" style="font-size:14px;margin-top:0">Klik lampu untuk mengubah status (hijau → kuning → merah). Pemilik dan indikator mengikuti Tabel 12.5.</p><div class="kri" id="kri"></div><div class="insight" id="kriOut" style="margin-top:12px"></div></div>
 </div>
+<div class="card" style="margin-top:16px" id="scDet"></div>
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>Gate review: tiga uji dasar investasi</h3><div id="gateRv"></div></div>
+<div class="card"><h3>Syarat sebelum FID (Tabel 12.10)</h3><p class="mute" style="font-size:14px;margin-top:0">Centang syarat yang sudah terpenuhi untuk melihat risiko mana yang tertangani.</p><div id="preFid"></div><div class="insight" id="preOut" style="margin-top:10px"></div></div>
+</div>
 <div class="card" style="margin-top:16px">
-<div class="row" style="justify-content:space-between"><h3 style="margin:0">Simulasi Monte Carlo (2.000 iterasi)</h3><button class="btn" id="mcRun">Jalankan ulang</button></div>
-<p class="note">ASUMSI DISTRIBUSI, bukan data laporan: gas ~ segitiga(6,0; 7,0; 9,5) US$/MMBtu, netback ~ segitiga(300; 380; 480) US$/t. Parameter lain mengikuti kasus dasar.</p>
+<div class="row" style="justify-content:space-between"><h3 style="margin:0">Simulasi Monte Carlo (2.000 iterasi)</h3><div class="row" style="gap:6px"><div class="seg" id="mcMode" style="margin:0"><button class="btn on" data-v="0">Tanpa kontrak</button><button class="btn" data-v="1">Dengan syarat FID 1–2</button></div><button class="btn" id="mcRun">Jalankan ulang</button></div></div>
+<p class="note">ASUMSI DISTRIBUSI, bukan data laporan: gas ~ segitiga(6,0; 7,0; 9,5) US$/MMBtu, netback ~ segitiga(300; 380; 480) US$/t; CAPEX US$1.050 jt. Mode "dengan syarat FID 1–2": gas dikunci ≤US$6,5 dan 60% volume take-or-pay pada netback impas US$453/t, sisanya pasar.</p>
 <div class="fig" id="mcFig" style="min-height:240px"><svg id="mcSvg"></svg></div>
 <p id="mcOut" style="font-size:15px"></p>
 </div>
@@ -334,6 +378,104 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 @media(max-width:700px){.legend{display:none}}
 </style>
+<section id="v-strategi" class="view"><header class="pb" style="--img:url(img/control-room.webp);--pos:center 45%"><div class="band"><span class="eye">Strategic Thinking · Bab 13</span><h2>Kelayakan ditentukan kontrak, bukan teknologi atau lokasi</h2><p>Bab 13 menarik kesimpulan dengan <b>Systemic Foresight Methodology</b> (Saritas, 2013): tujuh I dari pemindaian pendorong sampai keterlibatan pemangku kepentingan. Hasilnya: <b>Opsi D, Go bersyarat untuk pengembangan; No-Go untuk FID saat ini.</b></p></div></header>
+<style>
+.st7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:4px 0 14px}
+.st7 button{position:relative;border:1px solid var(--line);background:rgba(255,255,255,.04);color:inherit;border-radius:14px;padding:12px 8px 10px;cursor:pointer;font:inherit;text-align:center;transition:transform .25s,border-color .25s,background .25s}
+.st7 button i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 6px;border-radius:50%;background:var(--c);color:#fff;font:800 15px var(--hf);font-style:normal}
+.st7 button b{display:block;font-size:13.5px}.st7 button span{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.st7 button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,transparent);transform:translateY(-3px)}
+.st7 button:not(:last-child)::after{content:'';position:absolute;right:-8px;top:28px;width:8px;height:2px;background:var(--line)}
+@media(max-width:800px){.st7{grid-template-columns:repeat(4,minmax(0,1fr))}.st7 button{padding:10px 3px 8px}.st7 button b{font-size:10px;letter-spacing:-.2px}.st7 button span{font-size:10px}.st7 button:not(:last-child)::after{display:none}}
+.stsec{scroll-margin-top:80px}
+.ft.wr td,.ft.wr th{white-space:normal;vertical-align:top;text-align:left}
+.cld{width:100%;height:auto;aspect-ratio:720/340;display:block}
+.cld .nd rect{fill:#183466;stroke:rgba(255,255,255,.35)}.cld .nd.hot rect{fill:#22508f;stroke:#f5b700;stroke-width:2}
+.cld .nd text{fill:#fff;font-size:12px;text-anchor:middle}
+.cld .ed{fill:none;stroke-width:2.2;marker-end:url(#arw)}.cld .ed.flow{stroke-dasharray:7 6;animation:cldf 1s linear infinite}
+@keyframes cldf{to{stroke-dashoffset:-13}}
+.mcda{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}@media(max-width:900px){.mcda{grid-template-columns:1fr}}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 54px;gap:6px 10px;align-items:center;margin:8px 0}.wrow label{font-size:14px}.wrow input{grid-column:1/-1;width:100%}
+.wrow output{font:700 15px var(--hf);text-align:right;color:var(--y)}
+.obar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:9px 0;font-size:14px}
+.obar .tr{height:24px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}.obar .tr i{display:block;height:100%;border-radius:6px;transition:width .45s}
+.obar b{text-align:right}
+.rb td.u{background:rgba(61,170,74,.28);color:#bff3c6;font-weight:700}.rb td.t{background:rgba(245,183,0,.2);color:#ffe08a}.rb td.g{background:rgba(229,72,77,.25);color:#ffb3b5;font-weight:700}
+.rb td{text-align:center!important}.rb tr.hl td{outline:2px solid var(--y);outline-offset:-2px}
+.lanes{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr));gap:6px;font-size:13.5px}
+.lanes .h{font:700 13px var(--hf);color:var(--mute);padding:4px 6px}.lanes .ln{font:700 14px var(--hf);display:flex;align-items:center;padding:6px;border-left:4px solid var(--c)}
+.lanes .c{background:color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:10px;padding:8px;line-height:1.4}
+.lanes .c.now{box-shadow:0 0 0 2px var(--y) inset}
+@media(max-width:700px){.lanes{grid-template-columns:repeat(4,minmax(150px,1fr));overflow-x:auto}.lanes .ln{grid-column:1/-1}.lanes .h.f{display:none}}
+.gantt{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,.4fr));gap:4px;font-size:13.5px;align-items:center}
+.gantt .h{font:700 12.5px var(--hf);color:var(--mute);text-align:center}.gantt .a{padding:6px 0;border-bottom:1px solid var(--line)}.gantt .a small{display:block;color:var(--mute)}
+.gantt .q{height:22px;border-radius:5px;background:rgba(255,255,255,.04)}.gantt .q.on{background:var(--c)}
+.gantt .dim{opacity:.28}
+.shm td{text-align:center!important;font-size:17px}.shm td:first-child{font-size:13.5px}.shm th{text-align:center!important}
+.shm .dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--y)}
+.asp{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.asp div{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-left:5px solid var(--c)}
+.asp b{display:block;font-size:14.5px}.asp em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}.asp span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.35}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.dec{grid-template-columns:1fr}}
+.dec div{border-radius:14px;padding:14px}.dec .go{background:rgba(61,170,74,.16);border:1px solid #3daa4a}.dec .no{background:rgba(229,72,77,.16);border:1px solid #e5484d}
+.dec b{font:800 20px var(--hf);display:block;margin-bottom:4px}
+.gpath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:800px){.gpath{grid-template-columns:1fr}}
+.gpath .g{border-radius:14px;border:1px solid var(--line);padding:12px;background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.gpath .g.ok{border-color:#3daa4a;background:rgba(61,170,74,.12)}.gpath .g.bad{border-color:#e5484d;background:rgba(229,72,77,.12)}.gpath .g.off{opacity:.4}
+.gpath .seg .btn{font-size:13px}
+.rec li{margin:6px 0}
+</style>
+<div class="band">
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Alur tujuh I: dari sinyal ke keputusan</h3><span class="src">Ketuk setiap I · Gambar 13.1</span></div>
+<p class="mute" style="font-size:14.5px;margin:6px 0 10px">Pertanyaan sentral: bagaimana PI memutuskan investasi pabrik metanol 1 Mtpa di PIM yang bernilai, tanpa mengorbankan gas untuk pupuk dan ketahanan pangan?</p>
+<div class="st7" id="st7"></div><div class="insight" id="st7t"></div></div>
+
+<div class="two stsec" id="st-intel" style="margin-top:16px">
+<div class="card"><h3>1 · Intelligence: ketidakpastian kritis (Tabel 13.1)</h3><svg id="stUnc" style="width:100%;height:300px"></svg><p class="src">Skor = dampak × ketidakpastian (skala 1–10). Penilaian tim (ilustratif), dengan dasar sensitivitas Bab 11 dan register risiko Bab 12.</p></div>
+<div class="card"><h3>Tujuh pendorong yang lolos pemindaian STEEPV</h3><p class="mute" style="font-size:14px;margin-top:0">Lolos empat uji: relevan, bergerak bertahun-tahun, didukung bukti, dan di luar kendali PI. Ketuk pendorong untuk melihat ketidakpastian yang dibentuknya.</p><div id="stDrv" class="row" style="flex-wrap:wrap;gap:6px"></div><div id="stDrvT" class="insight" style="margin-top:12px"></div></div>
+</div>
+
+<div class="card stsec" id="st-imag" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">2 · Imagination: model lingkar sebab-akibat (Gambar 13.2)</h3><div class="seg" id="cldMode" style="margin:0;min-width:min(100%,420px)"><button class="btn on" data-v="r1">R1 mesin kontrak</button><button class="btn" data-v="b1">B1 rem pasokan</button><button class="btn" data-v="d">Efek opsi D</button></div></div>
+<div class="two" style="margin-top:8px"><div style="overflow-x:auto"><svg class="cld" id="cld" style="min-width:560px;max-width:none"></svg></div><div id="cldT" class="insight" style="align-self:start"></div></div></div>
+
+<div class="card" style="margin-top:16px"><h3>Empat skenario dari persilangan sumbu gas dan pasar (Gambar 13.3)</h3><div id="stScen" class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"></div><p class="src">Model Bab 11 pada CAPEX US$1.050 jt tanpa insentif pajak, diskonto 10%. Kasus dasar NPV −US$345 jt, IRR 5,41%. Rentang +US$215 jt sampai −US$1.298 jt: sumbu gas paling menentukan.</p></div>
+
+<div class="card stsec" id="st-integ" style="margin-top:16px"><h3>3 · Integration: empat opsi strategis (Tabel 13.2)</h3><div style="overflow-x:auto"><table class="ft wr" id="stOpt"></table></div></div>
+
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Penilaian multikriteria: geser bobot, uji ketahanan pilihan (Tabel 13.3)</h3><button class="btn" id="wReset">Bobot laporan</button></div>
+<div class="mcda" style="margin-top:8px"><div id="wSl"></div><div><div id="wBars"></div><div id="wTxt" class="insight" style="margin-top:10px"></div><div id="wSc" style="margin-top:10px;overflow-x:auto"></div></div></div>
+<p class="src">Skor 1–5 per kriteria dari tim (ilustratif); bobot dapat dinegosiasikan. Bobot dinormalkan ke 100%.</p></div>
+
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>Uji opsi di setiap skenario (Tabel 13.4)</h3><div style="overflow-x:auto"><table class="ft wr rb" id="stRob"></table></div><p class="mute" style="font-size:13px">Unggul: bergerak ke visi tanpa merusak sasaran utama. Bertahan: tidak runtuh, satu sasaran meleset. Gagal: modal tertanam pada NPV negatif. Ketuk baris opsi.</p></div>
+<div class="card"><h3>Mengapa D, bukan A, B, atau C?</h3><div id="stWhy" class="insight"></div>
+<div style="margin-top:12px;padding:14px;border-radius:12px;background:linear-gradient(135deg,rgba(10,154,72,.22),rgba(31,127,196,.18));border:1px solid rgba(255,255,255,.12)"><span class="eye" style="color:#8bc53f">Visi 2045</span><p style="margin:4px 0 0;font-size:15px">Pupuk Indonesia menjadi produsen metanol domestik yang kompetitif dan terintegrasi dengan klaster pupuk PIM, memasok industri biodiesel nasional melalui kontrak jangka panjang tanpa mengorbankan gas untuk pupuk, serta bergerak menuju produksi rendah emisi.</p></div></div>
+</div>
+
+<div class="card stsec" id="st-interp" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">4 · Interpretation: peta jalan tiga jalur, dibaca mundur dari 2045 (Tabel 13.5)</h3><span class="src">Kolom 2026–2027 menjadi rencana aksi tahun pertama</span></div><div class="lanes" id="stLanes" style="margin-top:10px"></div></div>
+
+<div class="card stsec" id="st-interv" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">5 · Intervention: rencana aksi 2027 (Tabel 13.6)</h3><div class="seg" id="gFil" style="margin:0;min-width:min(100%,360px)"><button class="btn on" data-v="all">Semua</button><button class="btn" data-v="R1">Penggerak lingkar R1</button><button class="btn" data-v="other">Biaya, izin, pantau</button></div></div><div class="gantt" id="stGantt" style="margin-top:10px"></div></div>
+
+<div class="two stsec" id="st-impact" style="margin-top:16px">
+<div class="card"><h3>6 · Impact: indikator keberhasilan (Tabel 13.7)</h3><div style="overflow-x:auto"><table class="ft wr" id="stInd"></table></div><p class="mute" style="font-size:13px">Pelajaran setiap gerbang dimasukkan kembali ke pemindaian Intelligence.</p></div>
+<div class="card stsec" id="st-inter"><h3>7 · Interaction: pemangku kepentingan per fase (Tabel 13.8)</h3><div style="overflow-x:auto"><table class="ft wr shm" id="stSh"></table></div><div id="stShT" class="mute" style="font-size:13.5px;margin-top:8px"></div></div>
+</div>
+
+<div class="card" style="margin-top:16px"><h3>Status kelayakan per aspek (Tabel 13.9)</h3><div class="asp" id="stAsp"></div></div>
+
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>Indikator keuangan dan harga impas (Tabel 13.10)</h3><div style="overflow-x:auto"><table class="ft wr" id="stFin"></table></div><p class="src">Harga pasar rata-rata siklus US$360/t. Sumber: Bab 10 dan Bab 11.</p><button class="btn" id="stToSim">Uji di Simulator Bab 11</button></div>
+<div class="card"><h3>Keputusan yang dipilih</h3><div class="dec"><div class="go"><b style="color:#7fe08b">GO BERSYARAT</b>untuk pengembangan: studi bankable, negosiasi gas dan offtake, CAPEX Kelas 3, AMDAL awal, tanpa komitmen pengadaan.</div><div class="no"><b style="color:#ff8a8d">NO-GO</b>untuk FID saat ini: FID Desember 2027 hanya bila kelima syarat terpenuhi.</div></div>
+<p style="font-size:14.5px;margin:12px 0 0"><b>Mengapa sekarang?</b> Volume gas Andaman sedang dialokasikan, pesaing menuju FID, dan pembeli biodiesel mencari pasokan untuk B50. <b>Mengapa PIM?</b> Dekat klaster biodiesel Sumatra, fasilitas bersama menurunkan CAPEX, CO₂ dari unit amonia, dan fasilitas KEK Arun.</p></div>
+</div>
+
+<div class="two" style="margin-top:16px">
+<div class="card"><h3>Lima syarat sebelum FID</h3><div id="stFid"></div><div id="stFidT" class="insight" style="margin-top:10px"></div></div>
+<div class="card"><h3>Rekomendasi kepada Direksi Pupuk Indonesia</h3><ol class="rec" id="stRec" style="padding-left:20px;font-size:14.5px"></ol></div>
+</div>
+
+<div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Gerbang keputusan 2027 (Tabel 13.11): jalankan jalurnya</h3><button class="btn" id="gpReset">Ulang</button></div><p class="mute" style="font-size:14px">Tandai setiap gerbang lolos atau gagal untuk melihat ke mana proyek bergerak.</p><div class="gpath" id="stGates"></div><div id="stGateT" class="insight" style="margin-top:12px"></div></div>
+</div></section>
 <section id="v-peta" class="view">
 <header class="pb" style="--img:url(img/kapal.webp);--pos:center 60%"><div class="band"><span class="eye">Modul D · Peta 3D</span><h2>Dari impor nasional ke tapak PIM Lhokseumawe</h2><p>Sebelas babak: dari jendela impor yang menutup, rute kapal, aliran gas Andaman, uji bobot lokasi, bahaya alam, sampai jalan di Gerbang 2027. Seret untuk memutar, scroll atau cubit untuk zoom, klik lokasi untuk rincian skor. Garis pantai Natural Earth 1:10m; lokasi pesaing, jalur kapal, dan zona subduksi bersifat perkiraan.</p></div></header>
 <div class="band">
@@ -391,7 +533,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="sitepick" id="pick"><svg id="pickmap" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet"></svg><div class="side" id="pickSide"></div></div>
 <div class="gpanel" id="gpanel"></div>
 </div>
-<p class="src">Ekonomi memakai model arus kas Bab 11 (dasar: NPV −US$386 jt). Skenario pasar tahunan, kejadian acak, denda take-or-pay, opsi 0,5 Mtpa dan risiko cost-plus adalah ASUMSI simulasi untuk pembelajaran. Foto: Company Profile Pupuk Indonesia 2024.</p>
+<p class="src">Ekonomi memakai model arus kas Bab 11 (dasar V37: NPV −US$345 jt pada CAPEX US$1.050 jt). Skenario pasar tahunan, kejadian acak, denda take-or-pay, opsi 0,5 Mtpa dan risiko cost-plus adalah ASUMSI simulasi untuk pembelajaran. Foto: Company Profile Pupuk Indonesia 2024.</p>
 </div></section>
 
 <!-- ================= Q&A ================= -->
@@ -407,4 +549,4 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="qa" id="qaList"></div>
 </div></section>
 
-<footer class="band src" style="border-top:1px solid var(--line);margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" style="height:32px;width:auto">Action Learning Project · Kelompok 33 | SBM ITB × PT Pupuk Indonesia (Persero) · Data: Laporan FS V24, 4 Desember 2026 · Angka indikatif untuk diskusi.</footer>
+<footer class="band src" style="border-top:1px solid var(--line);margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" style="height:32px;width:auto">Action Learning Project · Kelompok 33 | SBM ITB × PT Pupuk Indonesia (Persero) · Data: Laporan FS V37 (Des 2026) · Angka indikatif untuk diskusi.</footer>

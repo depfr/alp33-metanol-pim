@@ -213,7 +213,7 @@
  $('#pReset').onclick=()=>{t0=Date.now()};
  $('#dFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#deckwrap').requestFullscreen()}catch(e){$('#dFull').textContent='Tidak didukung'}};
  document.addEventListener('keydown',e=>{if(!$('#v-presentasi').classList.contains('act')||e.target.matches('input'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}else if(e.key==='p'||e.key==='P')$('#dPres').click();else if(e.key==='f'||e.key==='F')$('#dFull').click()});
- deck.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(b){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});go('simulator',{gas:7,nb:400,capex:1100,kek:false,delay:0,stabil:900,...JSON.parse(b.dataset.sim)})}});
+ deck.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(b){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});go('simulator',{gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0,...JSON.parse(b.dataset.sim)})}});
  new ResizeObserver(()=>deck.scrollTo({left:cur*deck.clientWidth})).observe(deck);
  onShow.presentasi=()=>{upd();slides[cur].classList.add('seen')};
 })();

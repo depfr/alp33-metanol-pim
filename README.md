@@ -25,5 +25,5 @@ python3 src/build.py
 ```
 
 ## Catatan data
-Angka berasal dari Laporan FS V24 (4 Des 2026) dan dek kelompok v1 (7 Des 2026). Angka yang ditandai *ASUMSI* atau *indikatif* (skenario pasar di game, lokasi pesaing, jalur kapal) bersifat ilustratif untuk diskusi.
+Angka berasal dari Laporan FS V37 (4 Des 2026) dan dek kelompok v1 (7 Des 2026). Angka yang ditandai *ASUMSI* atau *indikatif* (skenario pasar di game, lokasi pesaing, jalur kapal) bersifat ilustratif untuk diskusi.
 Logo dan foto Pupuk Indonesia hanya untuk keperluan internal ALP; konfirmasi izin sebelum dibagikan ke publik.
