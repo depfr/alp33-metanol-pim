@@ -1,7 +1,7 @@
 # FS Metanol PIM — ALP Kelompok 33
 
 Website presentasi interaktif studi kelayakan **Pabrik Metanol Berbasis Gas Bumi 1 Mtpa** di PIM, KEK Arun, Lhokseumawe.
-Action Learning Project, Accelerated Leadership Program PT Pupuk Indonesia (Persero) × SBM ITB.
+Action Learning Program (ALP) PT Pupuk Indonesia (Persero) × SBM ITB.
 
 ## Isi
 | Tab | Isi |
