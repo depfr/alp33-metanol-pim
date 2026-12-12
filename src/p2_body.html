@@ -716,6 +716,29 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <section id="v-eksplorasi" class="view">
 <header class="pb" style="--img:url(img/dermaga.webp);--pos:center 55%"><div class="band"><span class="eye">Modul C · Eksplorasi</span><h2>Simulasi bisnis: bangun dan jalankan pabrik metanol</h2><p>Enam keputusan sebelum FID (lokasi, kapasitas, gas, pasar, EPC, pajak), tiga tahun konstruksi, lalu 25 tahun operasi sesuai umur pabrik (bisa dipercepat 5 tahun sekaligus): atur produksi, pilih jual domestik atau ekspor sesuai permintaan, kelola biaya. Jalan ke titik quest kuning (WASD/panah + E di laptop, joystick + Aksi di HP) untuk membuka setiap keputusan.</p></div></header>
 <div class="band">
+<div class="gdemo" id="gDemo">
+<style>
+.gdemo{border-radius:20px;padding:18px;margin-bottom:18px;background:linear-gradient(150deg,#163d75,#0b2149);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.gdemo .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.gddirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:760px){.gddirs{grid-template-columns:1fr}}
+.gdd{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.gdd>b{font:800 16px var(--hf);color:var(--c)}.gdd ul{margin:6px 0 10px;padding-left:1.1em;font-size:13.5px;color:#d5e1f3}.gdd li{margin:2px 0}
+.gdr:empty{display:none}.gdr{margin-top:10px}.gdr.in{animation:kin .5s both}
+.gdk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}@media(max-width:480px){.gdk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gdk div{background:rgba(0,0,0,.25);border-radius:10px;padding:8px}.gdk small{display:block;font-size:11.5px;color:#a9b8d3}.gdk b{font:800 15px var(--hf)}
+.gdc{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px}.gdc li{font-size:12px;padding:3px 8px;border-radius:99px}.gdc li.y{background:rgba(61,170,74,.25);color:#bff3c6}.gdc li.n{background:rgba(229,72,77,.22);color:#ffc2c4}
+.gdw{font-size:12.5px;color:#ffb3b5;margin:6px 0 0}
+.gdln{stroke-dasharray:2000;stroke-dashoffset:2000;animation:gdl 1.6s ease-out forwards}@keyframes gdl{to{stroke-dashoffset:0}}
+@keyframes kin{from{opacity:0;transform:translateY(10px)}}
+</style>
+<div class="hd"><div><span class="eye">Mode Demo Penguji · ±2 menit</span><h3 style="margin:6px 0 0;font:800 20px var(--hf)">Dua direktur, pasar yang sama, keputusan berbeda</h3></div><div class="row" style="gap:6px"><button class="btn pri" id="gdBoth">▶ Jalankan keduanya</button><button class="btn" id="gdPlay">Main sendiri ↓</button></div></div>
+<div class="gddirs" id="gdDirs"></div>
+<div id="gdChart" style="margin-top:12px"></div>
+<p class="mute" id="gdScen" style="font-size:12.5px;margin:4px 0 0"></p>
+<div class="insight" id="gdMsg" style="display:none;margin-top:10px"></div>
+<div style="margin-top:12px"><button class="btn" id="gdMany">Uji 500 dunia pasar: keputusan atau keberuntungan?</button><div id="gdManyOut" style="margin-top:8px"></div></div>
+<p class="src" style="margin-top:8px">Model game (arus kas Bab 11 + asumsi simulasi: skenario pasar, kejadian acak, peluang overrun cost-plus 40%, COD mundur 30%, gangguan gas spot 25%/th, GMT 30%). Produksi penuh, pemeliharaan normal, sisa produk dijual domestik sesuai permintaan lalu ekspor.</p>
+</div>
 <div class="gw" id="gw"><canvas id="gc"></canvas>
 <div class="hud" id="hud"><div class="card"><h4 id="hudSite"></h4><p id="hudQ" style="margin:2px 0 6px;color:#f5b700;font-weight:700;font-size:12.5px"></p><ul class="ms" id="hudMs"></ul><div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="hudDec" style="min-height:38px;padding:6px 10px;font-size:13px">Ruang keputusan</button><button class="btn" id="hudExit" style="min-height:38px;padding:6px 10px;font-size:13px">Ganti lokasi</button></div></div><canvas id="mini" width="264" height="200"></canvas></div>
 <div class="gzoom" id="gzoom"><button class="btn" data-z="1" aria-label="Perbesar">+</button><button class="btn" data-z="-1" aria-label="Perkecil">−</button></div><div class="joy" id="joy"><i></i></div><button class="btn abtn" id="abtn">Aksi</button>

@@ -792,6 +792,29 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <section id="v-eksplorasi" class="view">
 <header class="pb" style="--img:url(img/dermaga.webp);--pos:center 55%"><div class="band"><span class="eye">Modul C · Eksplorasi</span><h2>Simulasi bisnis: bangun dan jalankan pabrik metanol</h2><p>Enam keputusan sebelum FID (lokasi, kapasitas, gas, pasar, EPC, pajak), tiga tahun konstruksi, lalu 25 tahun operasi sesuai umur pabrik (bisa dipercepat 5 tahun sekaligus): atur produksi, pilih jual domestik atau ekspor sesuai permintaan, kelola biaya. Jalan ke titik quest kuning (WASD/panah + E di laptop, joystick + Aksi di HP) untuk membuka setiap keputusan.</p></div></header>
 <div class="band">
+<div class="gdemo" id="gDemo">
+<style>
+.gdemo{border-radius:20px;padding:18px;margin-bottom:18px;background:linear-gradient(150deg,#163d75,#0b2149);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.gdemo .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.gddirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:760px){.gddirs{grid-template-columns:1fr}}
+.gdd{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.gdd>b{font:800 16px var(--hf);color:var(--c)}.gdd ul{margin:6px 0 10px;padding-left:1.1em;font-size:13.5px;color:#d5e1f3}.gdd li{margin:2px 0}
+.gdr:empty{display:none}.gdr{margin-top:10px}.gdr.in{animation:kin .5s both}
+.gdk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}@media(max-width:480px){.gdk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gdk div{background:rgba(0,0,0,.25);border-radius:10px;padding:8px}.gdk small{display:block;font-size:11.5px;color:#a9b8d3}.gdk b{font:800 15px var(--hf)}
+.gdc{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px}.gdc li{font-size:12px;padding:3px 8px;border-radius:99px}.gdc li.y{background:rgba(61,170,74,.25);color:#bff3c6}.gdc li.n{background:rgba(229,72,77,.22);color:#ffc2c4}
+.gdw{font-size:12.5px;color:#ffb3b5;margin:6px 0 0}
+.gdln{stroke-dasharray:2000;stroke-dashoffset:2000;animation:gdl 1.6s ease-out forwards}@keyframes gdl{to{stroke-dashoffset:0}}
+@keyframes kin{from{opacity:0;transform:translateY(10px)}}
+</style>
+<div class="hd"><div><span class="eye">Mode Demo Penguji · ±2 menit</span><h3 style="margin:6px 0 0;font:800 20px var(--hf)">Dua direktur, pasar yang sama, keputusan berbeda</h3></div><div class="row" style="gap:6px"><button class="btn pri" id="gdBoth">▶ Jalankan keduanya</button><button class="btn" id="gdPlay">Main sendiri ↓</button></div></div>
+<div class="gddirs" id="gdDirs"></div>
+<div id="gdChart" style="margin-top:12px"></div>
+<p class="mute" id="gdScen" style="font-size:12.5px;margin:4px 0 0"></p>
+<div class="insight" id="gdMsg" style="display:none;margin-top:10px"></div>
+<div style="margin-top:12px"><button class="btn" id="gdMany">Uji 500 dunia pasar: keputusan atau keberuntungan?</button><div id="gdManyOut" style="margin-top:8px"></div></div>
+<p class="src" style="margin-top:8px">Model game (arus kas Bab 11 + asumsi simulasi: skenario pasar, kejadian acak, peluang overrun cost-plus 40%, COD mundur 30%, gangguan gas spot 25%/th, GMT 30%). Produksi penuh, pemeliharaan normal, sisa produk dijual domestik sesuai permintaan lalu ekspor.</p>
+</div>
 <div class="gw" id="gw"><canvas id="gc"></canvas>
 <div class="hud" id="hud"><div class="card"><h4 id="hudSite"></h4><p id="hudQ" style="margin:2px 0 6px;color:#f5b700;font-weight:700;font-size:12.5px"></p><ul class="ms" id="hudMs"></ul><div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="hudDec" style="min-height:38px;padding:6px 10px;font-size:13px">Ruang keputusan</button><button class="btn" id="hudExit" style="min-height:38px;padding:6px 10px;font-size:13px">Ganti lokasi</button></div></div><canvas id="mini" width="264" height="200"></canvas></div>
 <div class="gzoom" id="gzoom"><button class="btn" data-z="1" aria-label="Perbesar">+</button><button class="btn" data-z="-1" aria-label="Perkecil">−</button></div><div class="joy" id="joy"><i></i></div><button class="btn abtn" id="abtn">Aksi</button>
@@ -1815,7 +1838,8 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
 
  /* =================== MODEL BISNIS =================== */
  const G={site:null,phase:'intro',util:1,shipU:0,lastExp:0,lastDom:0};
- const rnd=()=>Math.random();
+ let _rg=null,_rs=null;const rnd=()=>_rg?_rg():Math.random(),rndS=()=>_rs?_rs():rnd();
+ const mulb=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
  const SCEN={Ketat:{pD0:450,pDl:400,a0:900,aL:750},Normal:{pD0:420,pDl:365,a0:800,aL:520},Sesak:{pD0:385,pDl:325,a0:600,aL:360}};
  function setup(){const cap=G.cap,pim=G.site==='PIM';
   G.capexPlan=cap===1?(G.epc==='lstk'&&pim?1050:1100):726;if(G.epc==='cp')G.capexPlan=Math.round(G.capexPlan*.95);
@@ -1906,7 +1930,7 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
   else if(G.delay&&G.bi===3){G.buildCF.push(0);showWorld(G.site,3);hud();panel(`<span class="tag">Konstruksi · ${G.year}</span><h3 style="margin-top:8px">COD mundur satu tahun</h3><p>Kontrak cost-plus tidak memindahkan risiko jadwal ke kontraktor: commissioning terlambat. Satu tahun tanpa pendapatan (sekitar −US$50 jt NPV).</p><button class="btn pri" id="bNext" style="width:100%">Lanjut →</button>`);$('#bNext').onclick=()=>{G.bi++;G.year++;quest('Commissioning & COD',62,52,stepBuild,'Berjalan ke control room untuk COD')}}
   else{showWorld(G.site,4);G.phase='ops';G.oi=0;G.d={util:1,dom:9999,maint:11};G.domPref=9999;toast('COD! Pabrik mulai beroperasi','#f5b700');setTimeout(()=>quest(`Control room: rencana ${2031+G.delay}`,62,52,stepYear,'Setiap tahun: ke control room untuk menetapkan produksi & penjualan'),900)}}
  function eventFor(i){const ev={txt:'Tahun relatif tenang.'};const r=rnd();
-  if(G.gas==='spot'&&rnd()<.25){ev.cut=.2;ev.txt='Pasokan gas spot terganggu: produksi maksimum turun 20%.';return ev}
+  if(G.gas==='spot'&&rndS()<.25){ev.cut=.2;ev.txt='Pasokan gas spot terganggu: produksi maksimum turun 20%.';return ev}
   if(G.outage){ev.cut=.15;ev.txt='Gangguan pabrik tak terencana: produksi maksimum turun 15% (peluangnya 30% bila pemeliharaan hemat, 10% normal, 3% ekstra).';G.outage=false;return ev}
   if(!G.b60&&i>=2&&r<.15){G.b60=true;G.adjA+=150;G.adjP+=15;ev.txt='Pemerintah mengumumkan B60: permintaan domestik naik ±150 ribu t.';return ev}
   if(r<.32&&r>=.15&&(G.nComp||0)<2){G.nComp=(G.nComp||0)+1;G.adjA-=120;G.adjP-=15;ev.txt='Pabrik metanol pesaing mulai beroperasi: pasar domestik yang bisa Anda raih turun ±120 ribu t.';return ev}
@@ -1963,6 +1987,48 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
   $('#again').onclick=()=>{reset();stepIntro()};$('#toSim').onclick=()=>go('simulator',{gas:G.gas==='p65'?6.5:G.gas==='p7'?7:G.gas==='spot'?9:6.5,nb:Math.round(h10.reduce((s,h)=>s+h.rev*1000/Math.max(1,h.v),0)/h10.length),capex:G.capex>=1075?1100:1050,kek:!!G.kekOn,delay:G.delay,stabil:Math.min(900,Math.max(800,G.maxOut))})}
  function reset(){Object.assign(pl,{x:58,y:74,vx:0,vy:0});Object.assign(G,{quest:null,qNo:0,site:null,cap:undefined,gas:undefined,top:undefined,epc:undefined,kek:false,buildCF:null,hist:[],year:null,util:1,lastExp:0,lastDom:0,delay:0});showWorld('PIM',0);look(52,40)}
  let curW='';function showWorld(site,stage){const key=site+stage;if(curW===key)return;const rebuild=!curW||curW[0]+curW.slice(1,3)!==site;BS=stage;if(!curW.startsWith(site)){buildWorld(site)}else renderCache(site);curW=key}
+
+ /* ===== Mode Demo Penguji: dua direktur, dunia pasar yang sama ===== */
+ const DIR={A:{nama:'Direktur A · terburu-buru',c:'#e5484d',site:'PIM',cap:1,gas:'spot',top:0,epc:'cp',kek:false,ket:['Gas spot/LNG US$9, tanpa PJBG','0% offtake terkunci (jual ke pasar)','EPC cost-plus agar cepat mulai','Tanpa fasilitas KEK','FID sekarang tanpa menunggu syarat']},
+  B:{nama:'Direktur B · Opsi D',c:'#3daa4a',site:'PIM',cap:1,gas:'p65',top:.6,epc:'lstk',kek:true,ket:['PJBG 20 th US$6,5 (HGBT) terikat','Take-or-pay 60% di US$460/t','EPC lump-sum + fasilitas bersama PIM','PPh KEK 10 tahun','FID setelah syarat kontrak terkunci']}};
+ function runSim(k,seed){const keep={};['site','cap','gas','top','epc','kek','capex','capexPlan','over','delay','kekOn','kekRate','buildCF','hist','scen','adjP','adjA','noiseD','noiseE','b60','nComp','log','d','outage','maxOut','fixed','mk','gasTop','vC','domPref','oi','year','phase'].forEach(x=>keep[x]=G[x]);
+  const D=DIR[k];Object.assign(G,{site:D.site,cap:D.cap,gas:D.gas,top:D.top,epc:D.epc,kek:D.kek});setup();
+  _rg=mulb(seed*7919+11);G.capex=G.capexPlan;G.over=G.epc==='cp'&&_rg()<.4;if(G.over)G.capex=Math.round(G.capex*1.15);G.delay=G.epc==='cp'&&_rg()<.3?1:0;G.kekOn=G.kek;G.kekRate=G.kek&&_rg()<.3?.15/.22:0;
+  _rg=mulb(seed*104729+3);G.scen=(r=>r<.3?'Ketat':r<.75?'Normal':'Sesak')(_rg());G.adjP=0;G.adjA=0;G.noiseD=Array.from({length:30},()=>(_rg()-.5)*30);G.noiseE=Array.from({length:30},()=>(_rg()-.5)*50);G.b60=false;G.nComp=0;G.log=[];G.outage=false;
+  const sp=[.2,.45,.35];G.buildCF=sp.map(x=>-G.capex*x);if(G.delay)G.buildCF.push(0);G.hist=[];G.delay=G.delay||0;
+  for(let i=0;i<25;i++){_rg=mulb(seed*1299709+i*31+7);_rs=mulb(seed*15485863+i*17+5);const mk=market(i),ev=eventFor(i);if(ev.txt!=='Tahun relatif tenang.')G.log.push(`${2031+G.delay+i}: ${ev.txt}`);
+   const d={util:1,dom:Math.min(9999,mk.acc),maint:11};const r=yearCF(i,d,mk,ev);G.hist.push(r);G.outage=_rg()<.1}
+  const cf=flows(),n=npvOf(cf),ir=irr(cf);let cum=0;const cc=cf.map((c,t)=>cum+=c/Math.pow(1.1,t));
+  const out={k,n,ir,cc,capex:G.capex,over:G.over,delay:G.delay,scen:G.scen,log:G.log.slice(),kekGmt:G.kekOn&&G.kekRate>0,
+   conds:[G.gas==='p65'||G.gas==='idx',G.top>=.6,G.epc!=='cp',G.kek,null]};
+  _rg=null;_rs=null;Object.assign(G,keep);return out}
+ window.gameDemo={runSim,DIR};
+ (()=>{const box=document.getElementById('gDemo');if(!box)return;
+  const SEED=4;let res={};
+  const q=s=>box.querySelector(s);
+  q('#gdDirs').innerHTML=['A','B'].map(k=>{const D=DIR[k];return `<div class="gdd" style="--c:${D.c}"><b>${D.nama}</b><ul>${D.ket.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn ${k==='B'?'pri':''}" data-run="${k}">▶ Jalankan ${k==='A'?'Direktur A':'Direktur B'}</button><div class="gdr" id="gdr${k}"></div></div>`}).join('');
+  function chart(){const lines=Object.values(res);const W=box.clientWidth<600?380:640,H=box.clientWidth<600?220:230,L=52,B=26,T=12,R=12;const all=lines.flatMap(r=>r.cc);const mn=Math.min(-1300,...all),mx=Math.max(200,...all)+120;const n=Math.max(28,...lines.map(r=>r.cc.length));
+   const X=i=>L+i/(n-1)*(W-L-R),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);let o=`<line x1="${L}" x2="${W-R}" y1="${Y(0)}" y2="${Y(0)}" stroke="rgba(255,255,255,.45)"/>`;
+   [-1000,-500,0,500].forEach(t=>{if(t>=mn&&t<=mx)o+=`<text x="${L-6}" y="${Y(t)+4}" font-size="11" fill="#8fa3c2" text-anchor="end">${fmt(t)}</text>`});
+   [[0,'2028'],[3,'2031'],[13,'2041'],[23,'2051'],[n-1,String(2027+n)]].forEach(([i,t])=>o+=`<text x="${X(i)}" y="${H-6}" font-size="11" fill="#8fa3c2" text-anchor="middle">${t}</text>`);
+   lines.forEach(r=>{const c=DIR[r.k].c,d=r.cc.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('');o+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" class="gdln"/><text x="${X(r.cc.length-1)-4}" y="${Y(r.cc.at(-1))-8}" font-size="12" font-weight="700" fill="${c}" text-anchor="end">${r.k}: ${usd(r.cc.at(-1))}</text>`});
+   q('#gdChart').innerHTML=`<p style="margin:0 0 4px;font:700 13px var(--hf);color:#c4d3ea">Nilai kini kumulatif @10% (US$ jt): titik akhir = NPV</p><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${o}</svg>`}
+  function card(r){const D=DIR[r.k],ok=r.n>=0;const cn=['Gas terikat ≤US$6,5','Offtake ToP ≥60%','Biaya tervalidasi (lump-sum)','Tapak & insentif (KEK)'];
+   return `<div class="gdk"><div><small>NPV @10%</small><b style="color:${ok?'#7fe08b':'#ff8a8d'}">${usd(r.n)}</b></div><div><small>IRR</small><b>${isFinite(r.ir)?pct(r.ir):'negatif'}</b></div><div><small>CAPEX akhir</small><b>US$${fmt(r.capex)} jt</b></div><div><small>COD</small><b>${r.delay?'Mei 2032 (mundur)':'Mei 2031'}</b></div></div>
+   <ul class="gdc">${cn.map((c,i)=>`<li class="${r.conds[i]?'y':'n'}">${r.conds[i]?'✓':'✗'} ${c}</li>`).join('')}</ul>
+   ${r.over||r.delay?`<p class="gdw">Cost-plus: ${r.over?'CAPEX membengkak 15%':''}${r.over&&r.delay?' dan ':''}${r.delay?'COD mundur 1 tahun':''}.</p>`:''}`}
+  function run(k){const r=runSim(k,SEED);res[k]=r;const el=q('#gdr'+k);el.innerHTML=card(r);el.classList.remove('in');void el.offsetWidth;el.classList.add('in');chart();
+   q('#gdScen').textContent=`Dunia pasar yang sama untuk kedua direktur: skenario ${r.scen}, kejadian tahunan identik (benih acak tetap, hasil selalu sama setiap diputar).`;
+   if(res.A&&res.B){const d=res.B.n-res.A.n;q('#gdMsg').innerHTML=`<b>Selisih keputusan: ${usd(d)}</b> pada pasar yang sama. Direktur B ${res.B.n>=0?'menciptakan nilai':'tetap di bawah biaya modal, tetapi kerugiannya jauh lebih kecil'}; Direktur A menanggung harga gas US$9 dan risiko EPC tanpa kontrak. Pesan Bab 13: <b>kunci kontrak dulu, baru modal masuk</b>.`;q('#gdMsg').style.display=''}}
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-run]');if(b)run(b.dataset.run)});
+  q('#gdBoth').onclick=()=>{run('A');setTimeout(()=>run('B'),650)};
+  q('#gdMany').onclick=()=>{const N=500,st={};['A','B'].forEach(k=>{const v=[];for(let s=1;s<=N;s++)v.push(runSim(k,1000+s).n);v.sort((a,b)=>a-b);st[k]={p:v.filter(x=>x>=0).length/N,med:v[N>>1],p10:v[N*.1|0],p90:v[N*.9|0]}});
+   const W=box.clientWidth<600?380:640,H=120,mn=Math.min(st.A.p10,st.B.p10,-1200),mx=Math.max(st.A.p90,st.B.p90,300),X=v=>40+(v-mn)/(mx-mn)*(W-60);
+   let o=`<line x1="${X(0)}" x2="${X(0)}" y1="6" y2="${H-18}" stroke="rgba(255,255,255,.5)" stroke-dasharray="4 3"/><text x="${X(0)+4}" y="16" font-size="11" fill="#c9d7ee">NPV = 0</text>`;
+   ['A','B'].forEach((k,i)=>{const s=st[k],c=DIR[k].c,y=36+i*40;o+=`<text x="6" y="${y+5}" font-size="13" font-weight="800" fill="${c}">${k}</text><line x1="${X(s.p10)}" x2="${X(s.p90)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="10" stroke-linecap="round" opacity=".55"/><circle cx="${X(s.med)}" cy="${y}" r="8" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${X(s.med)}" y="${y-12}" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">median ${usd(s.med)}</text>`});
+   q('#gdManyOut').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${o}</svg><p style="font-size:14px;margin:6px 0 0">Dari ${N} dunia pasar acak: peluang NPV ≥ 0 Direktur A <b style="color:#ff8a8d">${Math.round(st.A.p*100)}%</b>, Direktur B <b style="color:#7fe08b">${Math.round(st.B.p*100)}%</b>. Batang = rentang P10–P90. Satu kali main bisa beruntung; kualitas keputusan terlihat dari sebarannya.</p>`};
+  q('#gdPlay').onclick=()=>{document.getElementById('gw').scrollIntoView({behavior:'smooth',block:'center'})};
+ })();
  window.gameTest={G,pl,act:()=>act(),tp:(x,y)=>{pl.x=x;pl.y=y},quest:()=>G.quest,free,start:()=>{reset();stepIntro()},pick:k=>{const b=PAN.querySelector(`[data-k="${k}"]`);b&&b.click()},yearCF,flows,npvOf,setup,forecast,market};
  onShow.eksplorasi=()=>{$('#pick').style.display='none';$('#hud').style.display='flex';$('#gzoom').style.display='flex';gw.classList.add('play');size();if(!world){reset();stepIntro();const p=P(52,40,10);cam.x=cam.tx=p[0];cam.y=cam.ty=p[1]}if(!raf){last=0;raf=requestAnimationFrame(frame)}};
  $('#hudExit').style.display='none';$('#hudDec').textContent='Panel keputusan';$('#hudDec').onclick=()=>PAN.classList.add('on');$('#hudSite').onclick=()=>$('#hud').classList.toggle('open');
