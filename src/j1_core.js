@@ -58,7 +58,7 @@ const fmt=(n,d=0)=>(n<0?'−':'')+Math.abs(n).toLocaleString('id-ID',{minimumFra
 const usd=n=>(n<0?'−':'+')+'US$'+fmt(Math.abs(n))+' jt';
 const pct=x=>isNaN(x)?'negatif':fmt(x*100,2)+'%';
 const S={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0,fid:[false,false,false,false,false]};
-const VIEWS=['beranda','laporan','kerangka','presentasi','simulator','risiko','strategi','peta','eksplorasi','qa'];
+const VIEWS=['beranda','kerangka','presentasi','simulator','risiko','strategi','peta','eksplorasi','qa','laporan'];
 const onShow={};
 function show(v){if(!VIEWS.includes(v))v='beranda';$$('.view').forEach(e=>e.classList.toggle('act',e.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===v));if(onShow[v])onShow[v]();window.scrollTo({top:0});const a=$(`.nav a[data-v=${v}]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'});}
 function go(v,params){if(params){Object.assign(S,params);if(window.simSync)simSync()}if(location.hash==='#'+v)show(v);else location.hash=v}
