@@ -1,4 +1,4 @@
-/* ===== Presentasi · Perhitungan Keuangan Bab 11 (V37) ===== */
+/* ===== Presentasi · Perhitungan Keuangan Bab 11 (V38) ===== */
 (()=>{
  const sec=document.getElementById('v-presentasi');if(!sec||!document.getElementById('kScene'))return;
  const B={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0};

@@ -110,7 +110,7 @@ RISKS.forEach(r=>r.rpn=[r.pre[0]*r.pre[1],r.post[0]*r.post[1]]);
  }
  $('#mcRun').onclick=mc;
  $('#mcMode').onclick=e=>{const b=e.target.closest('.btn');if(!b)return;MCM=+b.dataset.v;$$('#mcMode .btn').forEach(x=>x.classList.toggle('on',x===b));mc()};
- /* V37: profil kategori, perlakuan, pendorong, gate, pra-FID */
+ /* V38: profil kategori, perlakuan, pendorong, gate, pra-FID */
  (()=>{
   const C=[['Eksternal',7,0,5,1],['Manajemen',4,2,2,1],['Komersial',4,2,1,2],['HSSE',3,0,2,0],['Skenario Bisnis',1,0,1,0],['Teknis',1,0,0,0]];
   $('#rkCat').innerHTML=`<div style="overflow-x:auto"><table class="ft"><thead><tr><th>Kategori</th><th>Risiko</th><th>Ekstrem sebelum</th><th>Tinggi sebelum</th><th>Tinggi sesudah</th></tr></thead><tbody>${C.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td>${c[2]?`<b style="color:#ff8a8d">${c[2]}</b>`:'0'}</td><td>${c[3]}</td><td>${c[4]}</td></tr>`).join('')}<tr><td><b>Total</b></td><td><b>20</b></td><td><b style="color:#ff8a8d">4</b></td><td><b>11</b></td><td><b>4</b></td></tr></tbody></table></div><p class="mute" style="font-size:14px">Sesudah mitigasi: 0 Ekstrem, 4 Tinggi (R02, R03, R04, R09), sisanya Sedang atau Rendah.</p>`;

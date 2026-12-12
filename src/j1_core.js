@@ -1,4 +1,4 @@
-/* ============ DATA (Laporan FS V37) ============ */
+/* ============ DATA (Laporan FS V38) ============ */
 const DATA={
  proyek:{kapasitas_mtpa:1,produksi_stabil_kt:900,capex_acuan:1050,capex_pembanding:1100,capex_pim:1050,gas_mmbtu_per_t:30,fid:"Des 2027",cod:"Mei 2031",umur_tahun:25,wacc_ambang:.10,pasar_rata_siklus:360,netback_acuan:400,gas_acuan:7},
  pasar:{neraca:[{th:2025,kap:.66,lo:1.9,hi:1.9},{th:2027,kap:.66,lo:2.5,hi:2.9},{th:2029,kap:1.66,lo:2.5,hi:2.9},{th:2030,kap:3.66,lo:2.5,hi:2.9},{th:2031,kap:5.66,lo:2.6,hi:3.0}],fame_share:{Sumatra:45,Kalimantan:27,Jawa:26}},
@@ -19,7 +19,7 @@ const DATA={
  impas:{"7,00":{c1100:476,c1050:468,kek:448},"6,50":{c1100:461,c1050:453,kek:432},"6,00":{c1100:446,c1050:438},"9,00":{c1100:537,c1050:529}}
 };
 
-/* ============ MODEL ARUS KAS BAB 11 (V37, tervalidasi) ============ */
+/* ============ MODEL ARUS KAS BAB 11 (V38, tervalidasi) ============ */
 // gas US$/MMBtu · nb netback US$/t · capex US$ jt · kek=pembebasan PPh 10 th · int MMBtu/t · r diskonto · life umur operasi
 // ekspor: porsi volume dijual ekspor pada nbEx (Subbab 11.7)
 function model({gas=7,nb=400,capex=1050,kek=false,delay=0,stabil=900,int=30,r=.10,life=25,ekspor=0,nbEx=350}={}){
@@ -47,7 +47,7 @@ const npvAt=(cf,r)=>cf.reduce((s,c,t)=>s+c/Math.pow(1+r,t),0);
 function irr(cf){let lo=-.5,hi=.5;if(npvAt(cf,lo)*npvAt(cf,hi)>0)return NaN;for(let i=0;i<80;i++){const m=(lo+hi)/2;npvAt(cf,lo)*npvAt(cf,m)<=0?hi=m:lo=m}return(lo+hi)/2}
 function impas(p){let lo=200,hi=900;for(let i=0;i<60;i++){const m=(lo+hi)/2;model({...p,nb:m}).npv<0?lo=m:hi=m}return(lo+hi)/2}
 function payback(cf){let c=0;for(let t=0;t<cf.length;t++){const p=c;c+=cf[t];if(c>=0&&t>0)return t-1+(-p)/cf[t]}return NaN}
-/* uji wajib: angka Bab 11 V37 */
+/* uji wajib: angka Bab 11 V38 */
 (()=>{const T=[[{},-345.00],[{kek:true},-287.61],[{capex:1100},-386.05],[{capex:945},-258.80],[{gas:6.3},-237.43],[{nb:440},-142.00],[{life:20},-378.31],[{gas:6,nb:480},214.68],[{gas:9,nb:480},-246.33],[{nb:450,kek:true},14.39],[{nb:467.98},0]];
  T.forEach(([p,e])=>{const v=model(p).npv;console.log((Math.abs(v-e)<=.5?'LULUS':'GAGAL'),JSON.stringify(p),v.toFixed(2),'harapan',e)});
  console.log('IRR kasus dasar',(irr(model().cf)*100).toFixed(2)+'% (harapan 5,41%)')})();
@@ -58,7 +58,7 @@ const fmt=(n,d=0)=>(n<0?'−':'')+Math.abs(n).toLocaleString('id-ID',{minimumFra
 const usd=n=>(n<0?'−':'+')+'US$'+fmt(Math.abs(n))+' jt';
 const pct=x=>isNaN(x)?'negatif':fmt(x*100,2)+'%';
 const S={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0,fid:[false,false,false,false,false]};
-const VIEWS=['beranda','kerangka','presentasi','simulator','risiko','strategi','peta','eksplorasi','qa'];
+const VIEWS=['beranda','laporan','kerangka','presentasi','simulator','risiko','strategi','peta','eksplorasi','qa'];
 const onShow={};
 function show(v){if(!VIEWS.includes(v))v='beranda';$$('.view').forEach(e=>e.classList.toggle('act',e.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===v));if(onShow[v])onShow[v]();window.scrollTo({top:0});const a=$(`.nav a[data-v=${v}]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'});}
 function go(v,params){if(params){Object.assign(S,params);if(window.simSync)simSync()}if(location.hash==='#'+v)show(v);else location.hash=v}
@@ -74,7 +74,7 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
  onShow.beranda=()=>K.forEach((k,i)=>{const el=$('#hk'+i);el.dataset.v=0;countUp(el,k[0],k[1],1300)});
  const A=[['Strategis','Layak','Masuk peta jalan PI 2026–2029; substitusi impor ±US$400 juta','g'],['Teknis & lokasi','Layak','Teknologi matang (30 MMBtu/t); PIM didahulukan, Bontang alternatif','g'],['Pasar','Bersyarat','Celah impor nyata, tetapi bisa tertutup setelah 2030','w'],['Gas','Belum','MoU tanpa volume; sisa gas Andaman diberitakan ±US$9','b'],['Keuangan','Belum','NPV −US$345 jt; IRR 5,41%; impas US$468/t; DSCR th-1 ±0,55×','b']];
  $('#homeAspek').innerHTML=A.map(a=>`<div class="pill ${a[3]==='g'?'':a[3]}"><span class="st">${a[1]}</span><h4>${a[0]}</h4><p>${a[2]}</p></div>`).join('');
- const M=[['kerangka','Kerangka Pikir','Empathize → Define → Ideate → Validate: benang merah A–D ke syarat FID','#f37021','#fbac40',1],['presentasi','Presentasi','Dek PPT Bab 1–13 dan perhitungan keuangan Bab 11 langkah demi langkah, dengan mode presenter','#0a9a48','#8bc53f',0,1],['simulator','Simulator FID','Geser harga gas, netback, CAPEX, KEK: kapan NPV menjadi positif?','#f7b52a','#f9ec31'],['risiko','Analisis Risiko','20 risiko, heat map sebelum–sesudah mitigasi, KRI, Monte Carlo','#e85d14','#fbb35a'],['strategi','Strategic Thinking','Tujuh I Bab 13: lingkar R1/B1, bobot multikriteria opsi A–D, peta jalan 2045, gerbang 2027','#0a9a48','#6fd0ff'],['peta','Peta 3D','11 babak: jendela impor, rute kapal, aliran gas Andaman, gerbang 2027','#1f7fc4','#29a8e0'],['eksplorasi','Game Keputusan','Jadi direktur proyek: pilih lokasi, kontrak, pasar, lalu jalankan pabrik','#2fa84f','#6fd0ff'],['qa','Tanya Jawab','Pertanyaan umum tentang proyek dengan jawaban tim','#7d8fd6','#c3cdf7']];
+ const M=[['kerangka','Kerangka Pikir','Empathize → Define → Ideate → Validate: benang merah A–D ke syarat FID','#f37021','#fbac40',1],['presentasi','Presentasi','Dek PPT Bab 1–13 dan perhitungan keuangan Bab 11 langkah demi langkah, dengan mode presenter','#0a9a48','#8bc53f',0,1],['simulator','Simulator FID','Geser harga gas, netback, CAPEX, KEK: kapan NPV menjadi positif?','#f7b52a','#f9ec31'],['risiko','Analisis Risiko','20 risiko, heat map sebelum–sesudah mitigasi, KRI, Monte Carlo','#e85d14','#fbb35a'],['laporan','Laporan V38','Sampul dan unduhan laporan lengkap (PDF, 196 hlm.), daftar isi yang terhubung ke setiap menu','#1f7fc4','#f5b700'],['strategi','Strategic Thinking','Tujuh I Bab 13: lingkar R1/B1, bobot multikriteria opsi A–D, peta jalan 2045, gerbang 2027','#0a9a48','#6fd0ff'],['peta','Peta 3D','11 babak: jendela impor, rute kapal, aliran gas Andaman, gerbang 2027','#1f7fc4','#29a8e0'],['eksplorasi','Game Keputusan','Jadi direktur proyek: pilih lokasi, kontrak, pasar, lalu jalankan pabrik','#2fa84f','#6fd0ff'],['qa','Tanya Jawab','Pertanyaan umum tentang proyek dengan jawaban tim','#7d8fd6','#c3cdf7']];
  $('#homeMods').innerHTML=M.map(m=>`<button class="mod${m[5]?' ring':''}${m[6]?' wide':''}" data-go="${m[0]}" style="--c:${m[3]};--c2:${m[4]}"><i class="sph"></i><b>${m[1]}</b><span>${m[2]}</span></button>`).join('');
  const R=[['Des 2026','Studi kelayakan','#24a3dd','#6fd0ff',1],['Mar 2027','Gerbang 1: HoA gas, persil KEK','#24a3dd','#6fd0ff'],['Jun 2027','Gerbang 2: PJBG, offtake, lokasi final','#2fa84f','#8bc53f'],['Des 2027','FID: NPV ≥0, DSCR ≥1,3×','#f7b52a','#f9ec31'],['2028–2030','EPCC LSTK ±40 bulan','#f37021','#fbac40'],['Mei 2031','COD 1 Mtpa','#f37021','#fbac40']];
  $('#homeRoad').innerHTML=R.map(r=>`<div class="${r[4]?'now':''}" style="--c:${r[2]};--c2:${r[3]}"><i></i><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');

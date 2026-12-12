@@ -1,4 +1,4 @@
-/* ============ MODUL A: SIMULATOR (Bab 11 V37) ============ */
+/* ============ MODUL A: SIMULATOR (Bab 11 V38) ============ */
 (()=>{
  const BASE={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0};
  const segs={sInt:'int',sKek:'kek',sDel:'delay',sLife:'life',sR:'r'};
