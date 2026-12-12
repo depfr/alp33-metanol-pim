@@ -320,9 +320,39 @@ h2{letter-spacing:-.01em}
 .hbar{display:flex;align-items:center;gap:8px;margin:4px 0}.hbar span{width:9em;flex:none;font-size:.9em}.hbar i{height:1.3em;border-radius:4px;display:block}
 @media(max-width:700px){.pres{grid-template-columns:1fr}.slide{aspect-ratio:auto;min-height:80vh}.slide .body{grid-template-columns:1fr;font-size:13px}.slide .ph{min-height:180px}}
 </style>
-<section id="v-presentasi" class="view" data-mode="ppt"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Dek asli kelompok (halaman 18–51) dengan catatan pembicara di mode presenter, ditambah <b>Perhitungan Keuangan Bab 11</b>: langkah demi langkah dari CAPEX sampai NPV, IRR, dan titik impas.</p></div></header><div class="band">
+<section id="v-presentasi" class="view" data-mode="home"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Pilih format paparan: presentasi interaktif bertema ITB, presentasi berbasis grafik dan data, atau perhitungan keuangan Bab 11 langkah demi langkah. Semuanya punya mode presenter.</p></div></header><div class="band">
 <style>
-.pmode{display:flex;gap:6px;max-width:520px;margin-bottom:14px}.pmode .btn{flex:1;font-weight:700}
+.pmode{display:none}
+#v-presentasi[data-mode="home"] .ppt,#v-presentasi[data-mode="home"] .keu,#v-presentasi[data-mode="home"] .itb{display:none}
+#v-presentasi:not([data-mode="home"]) .phome{display:none}
+#v-presentasi[data-mode="itb"] .ppt,#v-presentasi[data-mode="itb"] .keu{display:none}
+#v-presentasi:not([data-mode="itb"]) .itb{display:none}
+.phome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:6px 0 4px}
+@media(max-width:900px){.phome{grid-template-columns:1fr}}
+.pcard{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:0;overflow:hidden;cursor:pointer;color:inherit;font:inherit;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;display:flex;flex-direction:column;animation:pcIn .7s cubic-bezier(.2,.8,.2,1) both}
+.pcard:nth-child(2){animation-delay:.1s}.pcard:nth-child(3){animation-delay:.2s}
+@keyframes pcIn{from{opacity:0;transform:translateY(18px)}}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-6px);box-shadow:0 22px 60px rgba(0,0,0,.5);outline:none;border-color:var(--ac)}
+.pcard .art{height:200px;position:relative;border-bottom:1px solid rgba(255,255,255,.1)}
+.pcard .art svg{position:absolute;inset:0;width:100%;height:100%}
+.pcard .tx{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column;gap:6px}
+.pcard .no{font:800 12px var(--hf);letter-spacing:.08em;color:var(--ac)}
+.pcard h3{margin:0;font:800 20px/1.2 var(--hf)}
+.pcard p{margin:0;color:#c9d7ee;font-size:14px;line-height:1.45}
+.pcard .go{margin-top:auto;padding-top:10px;font:700 14px var(--hf);color:var(--ac)}
+.pcard .bd{position:absolute;top:12px;right:12px;font:700 11px var(--hf);padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2)}
+.pback{display:inline-flex;margin-bottom:12px}
+.pa-sl{animation:paSl 3.6s ease-in-out infinite}.pa-sl.b{animation-delay:-1.2s}.pa-sl.c{animation-delay:-2.4s}
+@keyframes paSl{0%,100%{transform:translate(0,0)}50%{transform:translate(0,-6px)}}
+.pa-cur{animation:paCur 3s ease-in-out infinite}@keyframes paCur{0%,100%{transform:translate(0,0)}45%,55%{transform:translate(-26px,-18px)}}
+.pa-rip{transform-box:fill-box;transform-origin:center;animation:paRip 3s ease-out infinite}@keyframes paRip{0%,45%{opacity:0;transform:scale(.2)}55%{opacity:.9}100%{opacity:0;transform:scale(2.4)}}
+.pa-bar{transform-box:fill-box;transform-origin:bottom;animation:paBar 2.8s cubic-bezier(.2,.8,.2,1) infinite alternate}
+@keyframes paBar{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.pa-ln{stroke-dasharray:420;stroke-dashoffset:420;animation:paLn 3.2s ease-in-out infinite}@keyframes paLn{0%{stroke-dashoffset:420}60%,100%{stroke-dashoffset:0}}
+.pa-dn{transform-box:fill-box;transform-origin:center;animation:paSpin 9s linear infinite}@keyframes paSpin{to{transform:rotate(360deg)}}
+.pa-pulse{animation:paP 2s ease-in-out infinite}@keyframes paP{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.pcard,.pa-sl,.pa-cur,.pa-rip,.pa-bar,.pa-ln,.pa-dn,.pa-pulse{animation:none!important}.pa-ln{stroke-dashoffset:0}}
+.itbw{border-radius:20px;padding:40px 24px;text-align:center;background:linear-gradient(160deg,#123a7a,#0b2149);border:1px dashed rgba(255,255,255,.25)}
 #v-presentasi[data-mode="keu"] .ppt{display:none}#v-presentasi[data-mode="ppt"] .keu{display:none}
 .kst{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
 .kst button{flex:0 0 auto;display:flex;gap:7px;align-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;border-radius:99px;padding:6px 12px 6px 6px;cursor:pointer;font:inherit;font-size:13px}
@@ -355,6 +385,29 @@ h2{letter-spacing:-.01em}
 #keuwrap:fullscreen{background:#0b1f44;padding:16px;overflow:auto}
 @media(max-width:600px){.kctl .prog{order:9;flex-basis:100%}#kFull{display:none}}
 </style>
+<div class="phome" id="pHome">
+<button class="pcard" data-m="itb" style="--c1:#143f86;--c2:#0b2149;--ac:#f2b632"><div class="art"><svg viewBox="0 0 360 200" aria-hidden="true"><defs><linearGradient id="gI1" x1="0" x2="1"><stop offset="0" stop-color="#1d4f9c"/><stop offset="1" stop-color="#2e6fd1"/></linearGradient></defs>
+<g class="pa-sl c"><rect x="92" y="34" width="190" height="112" rx="10" fill="#0f2d63" stroke="rgba(255,255,255,.25)" transform="rotate(-8 187 90)"/></g>
+<g class="pa-sl b"><rect x="84" y="40" width="190" height="112" rx="10" fill="#163f86" stroke="rgba(255,255,255,.3)" transform="rotate(-3 179 96)"/></g>
+<g class="pa-sl"><rect x="78" y="48" width="196" height="116" rx="10" fill="url(#gI1)" stroke="rgba(255,255,255,.45)"/><rect x="78" y="48" width="196" height="22" rx="10" fill="#f2b632"/><rect x="78" y="60" width="196" height="10" fill="#f2b632"/>
+<rect x="92" y="82" width="104" height="10" rx="4" fill="#fff"/><rect x="92" y="98" width="78" height="7" rx="3" fill="rgba(255,255,255,.6)"/><rect x="92" y="111" width="90" height="7" rx="3" fill="rgba(255,255,255,.6)"/>
+<circle cx="236" cy="118" r="24" fill="rgba(255,255,255,.14)"/><path d="M229 106 L249 118 L229 130 Z" fill="#fff"/>
+<rect x="92" y="148" width="40" height="5" rx="2" fill="#f2b632"/><rect x="138" y="148" width="14" height="5" rx="2" fill="rgba(255,255,255,.35)"/><rect x="156" y="148" width="14" height="5" rx="2" fill="rgba(255,255,255,.35)"/></g>
+<circle class="pa-rip" cx="262" cy="150" r="10" fill="none" stroke="#f2b632" stroke-width="2.5"/>
+<g class="pa-cur"><path d="M288 168 l0 -26 l19 19 l-9 1 l5 11 l-5 2 l-5 -11 z" fill="#fff" stroke="#0b2149" stroke-width="1.5"/></g></svg><span class="bd">Segera</span></div><div class="tx"><span class="no">01</span><h3>Interactive Presentation</h3><p>Dek bertema template ITB dengan navigasi interaktif, animasi per slide, dan mode presenter.</p><span class="go">Buka presentasi →</span></div></button>
+<button class="pcard" data-m="ppt" style="--c1:#0f4a5f;--c2:#0b2149;--ac:#6fd0ff"><div class="art"><svg viewBox="0 0 360 200" aria-hidden="true"><line x1="30" y1="160" x2="220" y2="160" stroke="rgba(255,255,255,.35)"/>
+<g><rect class="pa-bar" x="40" y="108" width="18" height="52" rx="3" fill="#2ba3e0" style="animation-delay:0.0s"/><rect class="pa-bar" x="70" y="82" width="18" height="78" rx="3" fill="#2ba3e0" style="animation-delay:0.12s"/><rect class="pa-bar" x="100" y="96" width="18" height="64" rx="3" fill="#3daa4a" style="animation-delay:0.24s"/><rect class="pa-bar" x="130" y="56" width="18" height="104" rx="3" fill="#3daa4a" style="animation-delay:0.36s"/><rect class="pa-bar" x="160" y="68" width="18" height="92" rx="3" fill="#f7b52a" style="animation-delay:0.48s"/><rect class="pa-bar" x="190" y="34" width="18" height="126" rx="3" fill="#f7b52a" style="animation-delay:0.6s"/></g>
+<path class="pa-ln" d="M40 118 L70 96 L100 104 L130 72 L160 80 L190 44 L214 36" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(286 92)"><circle r="44" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/><circle class="pa-ln" r="44" fill="none" stroke="#f7b52a" stroke-width="16" stroke-dasharray="188 277" transform="rotate(-90)" style="stroke-dasharray:188 277;animation:none"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#fff">68%</text></g>
+<text x="250" y="168" font-size="11" fill="#c9d7ee">impor metanol</text></svg></div><div class="tx"><span class="no">02</span><h3>Graphic and Data Based Presentation</h3><p>Paparan Bab 1–13 berbasis grafik dan data: pasar, gas, lokasi, keuangan, risiko, dan rekomendasi.</p><span class="go">Buka presentasi →</span></div></button>
+<button class="pcard" data-m="keu" style="--c1:#1d4a2c;--c2:#0b2149;--ac:#7fe08b"><div class="art"><svg viewBox="0 0 360 200" aria-hidden="true"><line x1="24" y1="100" x2="340" y2="100" stroke="rgba(255,255,255,.4)"/>
+<g><rect class="pa-bar" x="30" y="100" width="10" height="24" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.0s"/><rect class="pa-bar" x="44" y="100" width="10" height="54" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.06s"/><rect class="pa-bar" x="58" y="100" width="10" height="42" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.12s"/><rect class="pa-bar" x="72" y="90" width="10" height="10" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.18s"/><rect class="pa-bar" x="86" y="82" width="10" height="18" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.24s"/><rect class="pa-bar" x="100" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.3s"/><rect class="pa-bar" x="114" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.36s"/><rect class="pa-bar" x="128" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.42s"/><rect class="pa-bar" x="142" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.48s"/><rect class="pa-bar" x="156" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.54s"/><rect class="pa-bar" x="170" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.6s"/><rect class="pa-bar" x="184" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.6599999999999999s"/><rect class="pa-bar" x="198" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.72s"/><rect class="pa-bar" x="212" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.78s"/><rect class="pa-bar" x="226" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.84s"/><rect class="pa-bar" x="240" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.8999999999999999s"/><rect class="pa-bar" x="254" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.96s"/><rect class="pa-bar" x="268" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.02s"/><rect class="pa-bar" x="282" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.08s"/><rect class="pa-bar" x="296" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.14s"/><rect class="pa-bar" x="310" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.2s"/><rect class="pa-bar" x="324" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.26s"/></g>
+<path class="pa-ln" d="M35 124 L49 154 L63 176 L77 172 L91 166 L105 158 L119 151 L133 143 L147 136 L161 128 L175 121 L189 113 L203 106 L217 98 L231 91 L245 83 L259 76 L273 68 L287 61 L301 53 L315 46" fill="none" stroke="#f5b700" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(250 150)"><rect x="-6" y="-20" width="96" height="40" rx="10" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.2)"/><text x="42" y="-3" text-anchor="middle" font-size="11" fill="#c9d7ee">NPV @10%</text><text class="pa-pulse" x="42" y="13" text-anchor="middle" font-size="14" font-weight="800" fill="#ff8a8d">−US$345 jt</text></g>
+<text x="30" y="26" font-size="12" font-weight="700" fill="#fff">CAPEX → FCF → NPV · IRR · Impas</text></svg></div><div class="tx"><span class="no">03</span><h3>Perhitungan Keuangan</h3><p>Berdasarkan Bab 11: sebelas langkah dari CAPEX, pendapatan, dan biaya sampai NPV −US$345 jt, IRR 5,41%, dan titik impas.</p><span class="go">Mulai perhitungan →</span></div></button>
+</div>
+<button class="btn pback" id="pBack" style="display:none">← Menu presentasi</button>
+<div class="itb"><div class="itbw"><div style="font:800 22px var(--hf);margin-bottom:6px">Interactive Presentation (ITB Template)</div><p class="mute" style="max-width:52ch;margin:0 auto">Dek bertema ITB akan ditampilkan di sini setelah file presentasinya dikirim. Sementara itu, gunakan Graphic and Data Based Presentation atau Perhitungan Keuangan.</p><div class="row" style="justify-content:center;gap:8px;margin-top:16px"><button class="btn" data-m="ppt">Graphic and Data Based →</button><button class="btn" data-m="keu">Perhitungan Keuangan →</button></div></div></div>
 <div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="ppt" role="tab">Dek PPT</button><button class="btn" data-m="keu" role="tab">Perhitungan Keuangan Bab 11</button></div>
 <div class="keu" id="keuwrap">
 <div class="kst" id="kSteps" aria-label="Langkah perhitungan"></div>
@@ -2434,7 +2487,10 @@ show(location.hash.slice(1)||'beranda');
  let sx=null;$('#kScene').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#kScene').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)to(cur+(d<0?1:-1));sx=null});
  document.addEventListener('keydown',e=>{if(!sec.classList.contains('act')||sec.dataset.mode!=='keu'||e.target.matches('input,textarea'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}else if(e.key==='p'||e.key==='P')$('#kPresB').click();else if(e.key==='f'||e.key==='F')$('#kFull').click()});
- $('#pMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;sec.dataset.mode=b.dataset.m;$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.m==='keu')draw();else{const d=$('#deck');if(d)window.dispatchEvent(new Event('resize'))}};
+ function setMode(m){sec.dataset.mode=m;$('#pBack').style.display=m==='home'?'none':'';$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x.dataset.m===m));if(m==='keu')draw();else if(m==='ppt')setTimeout(()=>window.dispatchEvent(new Event('resize')),30);if(m!=='home')sec.scrollIntoView({block:'start'})}
+ sec.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!sec.contains(b))return;setMode(b.dataset.m)});
+ $('#pBack').onclick=()=>setMode('home');
+ onShow.presentasiHome=setMode;
  draw(false);
 })();
 

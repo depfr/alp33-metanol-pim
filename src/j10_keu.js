@@ -114,6 +114,9 @@
  let sx=null;$('#kScene').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#kScene').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)to(cur+(d<0?1:-1));sx=null});
  document.addEventListener('keydown',e=>{if(!sec.classList.contains('act')||sec.dataset.mode!=='keu'||e.target.matches('input,textarea'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}else if(e.key==='p'||e.key==='P')$('#kPresB').click();else if(e.key==='f'||e.key==='F')$('#kFull').click()});
- $('#pMode').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;sec.dataset.mode=b.dataset.m;$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x===b));if(b.dataset.m==='keu')draw();else{const d=$('#deck');if(d)window.dispatchEvent(new Event('resize'))}};
+ function setMode(m){sec.dataset.mode=m;$('#pBack').style.display=m==='home'?'none':'';$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x.dataset.m===m));if(m==='keu')draw();else if(m==='ppt')setTimeout(()=>window.dispatchEvent(new Event('resize')),30);if(m!=='home')sec.scrollIntoView({block:'start'})}
+ sec.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!sec.contains(b))return;setMode(b.dataset.m)});
+ $('#pBack').onclick=()=>setMode('home');
+ onShow.presentasiHome=setMode;
  draw(false);
 })();
