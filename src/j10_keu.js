@@ -118,5 +118,8 @@
  sec.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!sec.contains(b))return;setMode(b.dataset.m)});
  $('#pBack').onclick=()=>setMode('home');
  onShow.presentasiHome=setMode;
+ (()=>{const im=[...document.querySelectorAll('#pTz img')],cap=['Slide 18 · Pembuka','Slide 19 · Impor metanol tinggi, pasar berisiko jenuh','Slide 32 · Bontang unggul skor, PIM punya dokumen gas','Slide 47 · Kelayakan PIM bergantung pada harga kontrak','Slide 49 · Perencanaan skenario 2026–2031','Slide 51 · Rekomendasi dan gerbang keputusan 2027'];if(!im.length)return;let k=0;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(()=>{if(sec.dataset.mode!=='home'||!sec.classList.contains('act'))return;const a=im[k];k=(k+1)%im.length;a.classList.remove('on');a.classList.add('out');const b=im[k];b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),900);$('#pTzC').textContent=cap[k]},2600)})();
  draw(false);
 })();
