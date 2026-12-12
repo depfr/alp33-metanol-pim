@@ -131,22 +131,32 @@
 .lpt a{color:inherit;text-decoration:none;font-size:13px;padding:5px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.16);white-space:nowrap;display:inline-block;margin:2px 0}
 .lpt a:hover{border-color:var(--y);color:var(--y)}.lpt a.w{border-color:rgba(43,163,224,.5);color:#8fd3ff}
 .lpt tr:hover td{background:rgba(255,255,255,.03)}
+.rd{position:fixed;inset:0;z-index:2000;background:#061733;display:none;flex-direction:column}.rd.on{display:flex}
+.rdb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.12);background:#0b1f44}
+.rdb .btn{padding:7px 11px}.rdb input{width:3.6em;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#132e5c;color:#fff;font:inherit;text-align:center}
+.rdb select{max-width:min(46vw,260px);padding:7px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:#132e5c;color:#fff;font:inherit}
+.rdv{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:12px;touch-action:pan-y pinch-zoom}
+.rdv img{max-height:calc(100vh - 90px);max-width:100%;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.6);border-radius:3px;transition:opacity .2s}
+.rd.zoom .rdv img{max-height:none;width:min(1100px,100%)}
+.rdv img.ld{opacity:.35}
+@media(max-width:600px){.rdb .hm{display:none}.rdv{padding:6px}.rdv img{max-height:none;width:100%}}
 @media(max-width:600px){.lpt td.pg{display:none}.lpt td{padding:8px 4px}}
 </style>
 <div class="band">
 <div class="lp">
-<div class="lpc"><div class="glow"></div><a class="bk" href="laporan/ALP_33_Laporan_FS_Final_V38.pdf" target="_blank" rel="noopener" aria-label="Buka laporan PDF"><img src="img/cover-v38.webp" alt="Sampul Laporan Studi Kelayakan Pabrik Metanol Berbasis Gas Bumi 1 Mtpa, Kelompok 33" width="900" height="1272"></a></div>
+<div class="lpc"><div class="glow"></div><a class="bk" href="#laporan" data-rd="1" aria-label="Baca laporan"><img src="img/cover-v38.webp" alt="Sampul Laporan Studi Kelayakan Pabrik Metanol Berbasis Gas Bumi 1 Mtpa, Kelompok 33" width="900" height="1272"></a></div>
 <div>
 <span class="eye">Laporan Studi Kelayakan · Versi Final V38</span>
 <h2 style="font:800 clamp(26px,3.6vw,40px)/1.12 var(--hf);margin:8px 0 6px">Pabrik Metanol Berbasis Gas Bumi 1 Mtpa</h2>
 <p style="font-size:16px;color:#cfe0f7;margin:0">Kompleks PT Pupuk Iskandar Muda, KEK Arun, Lhokseumawe · Action Learning Program Kelompok 33 · PT Pupuk Indonesia (Persero) × SBM ITB × P3MDI</p>
 <div class="lpm"><span>196 halaman</span><span>PDF · 9,1 MB</span><span>13 bab + 5 lampiran</span><span>Desember 2026</span></div>
-<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V38.pdf" download="ALP_33_Laporan_FS_Final_V38.pdf">⬇ Unduh laporan (PDF)</a><a class="btn" href="laporan/ALP_33_Laporan_FS_Final_V38.pdf" target="_blank" rel="noopener">Buka di tab baru</a><button class="btn" id="lpCp">Salin tautan</button></div>
+<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V38.pdf" download="ALP_33_Laporan_FS_Final_V38.pdf">⬇ Unduh laporan (PDF)</a><button class="btn" data-rd="1">📖 Baca di sini</button><button class="btn" id="lpCp">Salin tautan</button></div>
 <p class="mute" id="lpMsg" style="font-size:13px;min-height:1.2em;margin:8px 0 0"></p>
 </div></div>
 <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Daftar isi: buka halaman laporan atau lihat versi interaktifnya</h3><span class="src">Seluruh menu website memakai angka laporan ini</span></div>
 <div style="overflow-x:auto;margin-top:8px"><table class="lpt" id="lpToc"></table></div></div>
-<p class="src" style="margin-top:10px">Tautan "Hlm." membuka PDF langsung di halaman bab tersebut pada penampil PDF peramban. Studi meja berbasis data sekunder hingga 2 Desember 2026; CAPEX AACE Kelas 5.</p>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-label="Pembaca laporan"><div class="rdb"><button class="btn" id="rdX" aria-label="Tutup">✕</button><button class="btn" id="rdP" aria-label="Halaman sebelumnya">←</button><input id="rdN" inputmode="numeric" aria-label="Nomor halaman"><span class="mute">/ 196</span><button class="btn" id="rdF" aria-label="Halaman berikutnya">→</button><select id="rdC" aria-label="Lompat ke bab"></select><button class="btn hm" id="rdZ">Perbesar</button><span style="flex:1"></span><button class="btn pri" id="rdD">⬇ Unduh</button></div><div class="rdv" id="rdV"><img id="rdI" alt="Halaman laporan"></div></div>
+<p class="src" style="margin-top:10px">Tautan "Hlm." membuka pembaca laporan langsung di halaman bab tersebut. Studi meja berbasis data sekunder hingga 2 Desember 2026; CAPEX AACE Kelas 5.</p>
 </div></section>
 
 <section id="v-kerangka" class="view"><header class="pb" style="--img:url(img/kolom.webp);--pos:center 40%"><div class="band"><span class="eye">Kerangka pikir · Bagian A–D</span><h2>Dari empati ke keputusan bersyarat</h2><p>Cara Kelompok 33 berpikir: memahami proses bisnis (A), mendefinisikan masalah yang sebenarnya (B), memilih langkah pertama yang bisa diuji (C), lalu menguji syarat kelayakannya dalam studi Bab 1–13 (D). Ketuk setiap fase dan alat untuk melihat temuannya.</p></div></header>
