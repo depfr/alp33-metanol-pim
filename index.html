@@ -1577,6 +1577,39 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
  function villa(x,y){const wl=['#f6f4ef','#efe6d6','#e9eef3'][(x+y|0)%3];box(x,y,1.8,1.6,7,wl,{win:'#5fb0e0',fl:4,roof:'#d9dde2',rooftop:1});box(x+.3,y+.2,1.2,1.1,11,wl,{win:'#5fb0e0',fl:4,roof:(x|0)%2?'#c0392b':'#7f8c8d'});pool(x+2,y+.2,1,1.4);add(x+y+2,c=>{const q=P(x+1.8,y+1.6,7);px(c,q[0]-10,q[1]-1,10,1,'#ffffff')})}
  function parking(x,y,w,d){add(x+y-1,c=>{poly(c,[P(x,y),P(x+w,y),P(x+w,y+d),P(x,y+d)],'#6a6f77');c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=1;for(let u=.5;u<w;u+=.7){const a=P(x+u,y+.1),bq=P(x+u,y+d*.42);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(bq[0],bq[1]);c.stroke();const a2=P(x+u,y+d*.58),b2=P(x+u,y+d-.1);c.beginPath();c.moveTo(a2[0],a2[1]);c.lineTo(b2[0],b2[1]);c.stroke()}});for(let u=.6;u<w-.4;u+=.7){if(hash(x+u*3|0,y|0)>.35)car(x+u,y+.15,['#e5484d','#2ba3e0','#f2f4f7','#3daa4a','#f5b700','#5b6573'][(u*7|0)%6],0);if(hash(y|0,x+u*5|0)>.45)car(x+u,y+d-1.15,['#f2f4f7','#5b6573','#e5484d','#2b6cb0'][(u*5|0)%4],0)}}
  function flower(x,y){add(x+y,c=>{const p=P(x,y);px(c,p[0]-5,p[1]-1,10,3,'#5a3b22');for(let i=0;i<6;i++)px(c,p[0]-4+i*1.6,p[1]-2-(i%2),1,1,['#ff4d6d','#ffd23f','#ffffff','#c77dff'][i%4])})}
+
+ /* ---------- landmark kota ---------- */
+ function latDome(c,X,Y,R,hR){// kubah biru-putih bermotif kisi
+  const g=c.createLinearGradient(X-R,Y-hR,X+R,Y);g.addColorStop(0,'#eaf6ff');g.addColorStop(.45,'#7cc4ec');g.addColorStop(1,'#1d4f9c');
+  c.fillStyle=g;c.beginPath();c.ellipse(X,Y,R,hR,0,Math.PI,0);c.fill();
+  c.save();c.beginPath();c.ellipse(X,Y,R,hR,0,Math.PI,0);c.clip();c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=.5;
+  for(let k=-6;k<=6;k++){c.beginPath();c.moveTo(X+k*R/3,Y);c.lineTo(X+k*R/3+hR*1.2,Y-hR*1.3);c.stroke();c.beginPath();c.moveTo(X+k*R/3,Y);c.lineTo(X+k*R/3-hR*1.2,Y-hR*1.3);c.stroke()}
+  c.fillStyle='#173f86';c.fillRect(X-R,Y-hR*.28,R*2,hR*.28);c.fillStyle='rgba(255,255,255,.8)';for(let u=-R+2;u<R-1;u+=3)c.fillRect(X+u,Y-hR*.22,1,hR*.14);c.restore();
+  c.strokeStyle='rgba(10,20,40,.45)';c.lineWidth=.6;c.beginPath();c.ellipse(X,Y,R,hR,0,Math.PI,0);c.stroke();
+  c.fillStyle='#d6b25a';c.fillRect(X-.5,Y-hR-5,1,5);c.beginPath();c.arc(X,Y-hR-5.5,1.2,0,7);c.fill()}
+ function drum(c,X,Y,R,H,col){c.fillStyle=sh(col,.8);c.fillRect(X-R,Y-H,R*2,H);c.fillStyle=sh(col,.62);c.fillRect(X,Y-H,R,H);
+  c.fillStyle='rgba(40,30,15,.55)';for(let u=-R+1.5;u<R-1;u+=3){c.fillRect(X+u,Y-H+2,1.4,H-4)}c.fillStyle=sh(col,1.08);c.beginPath();c.ellipse(X,Y-H,R,R*.35,0,0,7);c.fill()}
+ function islamicCenter(x,y){// Masjid Islamic Center Lhokseumawe (bergaya, bukan replika)
+  const tan='#d8c096';box(x,y,7,6,12,tan,{win:'#5e4a2b',fl:6,roof:'#cdb78f'});
+  for(const [a,bb] of [[-.5,-.5],[6.4,-.5],[-.5,5.4],[6.4,5.4]])box(x+a,y+bb,1.1,1.1,22,'#cfb487',{win:'#5e4a2b',fl:7,roof:'#c4a979'});
+  box(x+2.3,y+6,2.4,1.2,16,'#cfb487',{win:'#5e4a2b',fl:8});
+  add(x+y+14.5,c=>{const z=12;
+   for(const [a,bb] of [[-.5,-.5],[6.4,-.5],[-.5,5.4],[6.4,5.4]]){const q=P(x+a+.55,y+bb+.55,22);latDome(c,q[0],q[1],8,10)}
+   const q2=P(x+3.5,y+6.6,16);latDome(c,q2[0],q2[1],10,12);
+   for(const [a,bb] of [[1.6,1.6],[5.4,1.6],[1.6,4.4],[5.4,4.4]]){const q=P(x+a,y+bb,z);drum(c,q[0],q[1],10,6,tan);latDome(c,q[0],q[1]-6,11,15)}
+   const q=P(x+3.5,y+3,z);drum(c,q[0],q[1],17,12,tan);latDome(c,q[0],q[1]-12,19,26);});
+  solid(x-.5,y-.5,8,8)}
+ function nameSign(x,y,txt,face,edge,plinth){// huruf nama kota 3D di atas alas
+  const n=txt.length,w=n*.78+.6;box(x,y,w,.9,3,plinth,{flat:0,roof:sh(plinth,1.2)});
+  add(x+w+y+1.2,c=>{const o=P(x+.4,y+.55,3);c.save();c.translate(o[0],o[1]);c.transform(1,.5,0,1,0,0);c.font='900 13px Fira Sans,Arial,sans-serif';c.textBaseline='alphabetic';
+   for(let k=0;k<n;k++){const xx=k*.78*TW;for(let d=3;d>0;d--){c.fillStyle=edge;c.fillText(txt[k],xx-d*.5,-d*.2)}c.fillStyle=face;c.fillText(txt[k],xx,0)}c.restore()});solid(x,y,w,.9)}
+ function tuguBontang(x0,x1,y){// tugu lengkung kembar (bergaya)
+  box(x0-1.2,y-.4,1,.8,6,'#2b2f36',{roof:'#3a3f47'});
+  add(x1+y+3,c=>{const a=P(x0-.7,y,6),b=P(x1,y,0),b2=P(x1-.8,y-.9,0);const top=Math.min(a[1],b[1])-78;
+   const arc=(p0,p1,h,col,w)=>{c.strokeStyle='rgba(60,50,10,.55)';c.lineWidth=w+1.6;c.beginPath();c.moveTo(p0[0],p0[1]);c.quadraticCurveTo((p0[0]+p1[0])/2,h,p1[0],p1[1]);c.stroke();c.strokeStyle=col;c.lineWidth=w;c.stroke();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=.8;c.beginPath();c.moveTo(p0[0],p0[1]-w*.3);c.quadraticCurveTo((p0[0]+p1[0])/2,h-w*.3,p1[0],p1[1]-w*.3);c.stroke()};
+   arc([a[0]-2,a[1]+2],b2,top-6,'#f3d23b',4.2);arc([a[0]+3,a[1]+3],b,top,'#f7dc4a',5);
+   c.fillStyle='#efd24a';c.beginPath();c.moveTo(a[0]-3,a[1]+4);c.lineTo(a[0]-1,a[1]-34);c.lineTo(a[0]+2,a[1]-32);c.lineTo(a[0]+2.5,a[1]+5);c.fill();c.strokeStyle='rgba(60,50,10,.5)';c.lineWidth=.6;c.stroke()});
+  solid(x0-1.2,y-.4,1,.8)}
  function mosque(x,y){box(x,y,3,3,9,'#f3efe4',{win:'#4fa3d1',fl:5});add(x+y+7,c=>{const p=P(x+1.5,y+1.5,9);c.fillStyle='#2f9e6e';c.beginPath();c.ellipse(p[0],p[1],10,7,0,Math.PI,0);c.fill();px(c,p[0],p[1]-11,1,4,'#f5b700');const m=P(x+3.4,y+3.4,0);px(c,m[0]-1,m[1]-26,3,26,'#e9e3d3');px(c,m[0]-2,m[1]-28,5,2,'#2f9e6e')})}
  function pipe(pts,z,col,w=2){add(-1e3+Math.min(...pts.map(p=>p[0]+p[1])),c=>{c.strokeStyle=col;c.lineWidth=w;c.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1],z);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1;c.beginPath();pts.forEach((p,i)=>{const q=P(p[0],p[1],z+1);i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1])});c.stroke()})}
  function rack(x0,x1,y,z){for(let x=x0;x<=x1;x+=2){add(x+y+.5,c=>{const a=P(x,y,0),bq=P(x,y+1,0);px(c,a[0],a[1]-z,1,z,'#5b6573');px(c,bq[0],bq[1]-z,1,z,'#4a525e');c.strokeStyle='#6b7684';c.lineWidth=1;c.beginPath();const t1=P(x,y,z),t2=P(x,y+1,z);c.moveTo(t1[0],t1[1]);c.lineTo(t2[0],t2[1]);c.stroke()})}}
@@ -1669,13 +1702,13 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
   for(let x=2;x<39;x+=8)ruko(x,57.6,6,1+(x%3),0);for(let x=44;x<58;x+=8)ruko(x,57.6,6,2,0);for(let x=63;x<82;x+=8)ruko(x,57.6,6,1+((x/8|0)%3),0);for(let x=88;x<108;x+=8)ruko(x,57.6,6,2,0);
   for(let y=60;y<69;y+=8)ruko(43.6,y,6,2,1);for(let y=60;y<69;y+=8)ruko(62.6,y,6,1,1);
   tower(46,61,3,3,7,'#dfe6ee');tower(51,62,3,2.5,5,'#c9d6e3','#7fc0ea');tower(66,61,3.5,3,9,'#e6e0d4','#a8d4f0');tower(72,62,3,3,6,'#d0d8e0');box(66,66,6,2.5,8,'#f6f1e9',{win:'#4fa3d1',sign:'#e5484d',rooftop:2});
-  for(let x=2;x<108;x+=3)for(let y=62;y<84;y+=3){if((x<30&&y<68)||(x>=28&&x<=38&&y>=71&&y<=80)||(x>=40&&x<=48)||(x>=83&&x<=86)||(x>=59&&x<=75&&y<70)||(y>=69&&y<=71)||(x>=44&&x<=58&&y<70))continue;const r=hash(x,y);if(r<.14)villa(x,y);else if(r<.18)flower(x+1,y+1);else if(r<.5)house(x+r*.6,y+.3,walls[(x+y)%4],roofs[(x*3+y)%5]);else if(r<.85)tree(x+.6+r,y+.6,1+r*.3,x+y);else palm(x+.8,y+.8)}
-  mosque(52,72);box(22,72,7,4,8,'#f6f1e9',{win:'#4fa3d1',sign:'#e87722'});
+  for(let x=2;x<108;x+=3)for(let y=62;y<84;y+=3){if((x>=44&&x<=60&&y>=70&&y<=83)||(x<30&&y<68)||(x>=28&&x<=38&&y>=71&&y<=80)||(x>=40&&x<=48)||(x>=83&&x<=86)||(x>=59&&x<=75&&y<70)||(y>=69&&y<=71)||(x>=44&&x<=58&&y<70))continue;const r=hash(x,y);if(r<.14)villa(x,y);else if(r<.18)flower(x+1,y+1);else if(r<.5)house(x+r*.6,y+.3,walls[(x+y)%4],roofs[(x*3+y)%5]);else if(r<.85)tree(x+.6+r,y+.6,1+r*.3,x+y);else palm(x+.8,y+.8)}
+  islamicCenter(49.5,72.5);nameSign(46.8,81.2,'LHOKSEUMAWE','#ffffff','#1d6b3a','#3a3f47');for(const [fx,fy] of [[47.6,71.6],[58.2,71.6],[47.6,80.4],[58.4,80.4]])palm(fx,fy);box(22,72,7,4,8,'#f6f1e9',{win:'#4fa3d1',sign:'#e87722'});
   }else{
   // Bontang: kota kecil, perumahan karyawan, hutan & bukit
   {const roofs=['#c0392b','#2f6f9f','#d35400','#7f8c8d'],walls=['#f3efe4','#e8dcc6','#f6f1e9','#dfe6ee'];
-  for(let x=44;x<82;x+=8)ruko(x,57.6,6,1+((x/8|0)%2),0);tower(64,60,3,3,6,'#e6e0d4','#a8d4f0');box(70,60,6,3,8,'#f6f1e9',{win:'#4fa3d1',sign:'#2ba3e0',rooftop:2});mosque(52,64);
-  for(let x=32;x<88;x+=2.6)for(let y=62;y<73;y+=2.6){if((x>=77&&x<=85&&y>=63&&y<=69)||(x>=40&&x<=44)||(x>=59&&x<=62)||(y>=69&&y<=71)||(x>=50&&x<=56&&y<68)||(x>=63&&x<=77&&y<64))continue;(hash(x*9|0,y*7|0)<.15?villa(x,y):house(x,y,walls[(x*2+y|0)%4],roofs[(x+y|0)%4]))}
+  for(let x=44;x<82;x+=8)ruko(x,57.6,6,1+((x/8|0)%2),0);tower(64,60,3,3,6,'#e6e0d4','#a8d4f0');box(70,60,6,3,8,'#f6f1e9',{win:'#4fa3d1',sign:'#2ba3e0',rooftop:2});mosque(52,64);tuguBontang(39.6,44.6,61.2);nameSign(32.6,62.6,'BONTANG','#ffd84a','#8a5a00','#2b2f36');flower(31.6,61);flower(38.4,61);
+  for(let x=32;x<88;x+=2.6)for(let y=62;y<73;y+=2.6){if((x>=31&&x<=40&&y>=60&&y<=65.5)||(x>=77&&x<=85&&y>=63&&y<=69)||(x>=40&&x<=44)||(x>=59&&x<=62)||(y>=69&&y<=71)||(x>=50&&x<=56&&y<68)||(x>=63&&x<=77&&y<64))continue;(hash(x*9|0,y*7|0)<.15?villa(x,y):house(x,y,walls[(x*2+y|0)%4],roofs[(x+y|0)%4]))}
   for(let x=0;x<GX;x++)for(let y=56;y<GY;y++)if(T[x][y]===11&&hash(x*7,y*3)>.25)tree(x+.5,y+.5,1.1+hash(x,y)*.5,x+y+1);}
   }
   // ---- detail pengisi ala kota padat ----
@@ -1713,7 +1746,7 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
   const lab=(x,y,t,col='#0b2a5b',bg='rgba(255,255,255,.9)')=>{const p=P(x,y,0);b.font='bold 10px Fira Sans,sans-serif';const w=b.measureText(t).width+8;b.fillStyle=bg;b.fillRect(Math.round(p[0]-w/2),p[1]-6,w,12);b.fillStyle=col;b.textAlign='center';b.fillText(t,p[0],p[1]+3.5)};
   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const cv2=document.createElement('canvas');cv2.width=cw*RES;cv2.height=chh*RES;b=cv2.getContext('2d');b.imageSmoothingEnabled=false;b.setTransform(RES,0,0,RES,-i*cw*RES,-j*chh*RES);
    b.fillStyle='#0d4a86';b.fillRect(i*cw,j*chh,cw,chh);b.save();b.beginPath();b.rect(i*cw,j*chh,cw,chh);b.clip();drawGround(b);items.forEach(o=>o.fn(b));
-   lab(14,13,SITE[site].fpso,'#fff','rgba(6,24,54,.85)');lab(16,50,SITE[site].lng);lab(98,54,SITE[site].old);lab(56,79,SITE[site].town);lab(26,18,SITE[site].pipe,'#fff','rgba(43,163,224,.9)');lab(79,9,SITE[site].port,'#fff','rgba(6,24,54,.85)');lab(10,66.6,'Pusat distribusi & daur ulang');
+   lab(14,13,SITE[site].fpso,'#fff','rgba(6,24,54,.85)');lab(16,50,SITE[site].lng);lab(98,54,SITE[site].old);lab(site==='PIM'?72:56,79,SITE[site].town);if(site==='PIM')lab(53,70.6,'Masjid Islamic Center Lhokseumawe','#fff','rgba(29,107,58,.9)');else lab(42.4,59.4,'Tugu Kota Bontang','#0b2149','rgba(247,220,74,.95)');lab(26,18,SITE[site].pipe,'#fff','rgba(43,163,224,.9)');lab(79,9,SITE[site].port,'#fff','rgba(6,24,54,.85)');lab(10,66.6,'Pusat distribusi & daur ulang');
    b.restore();CH.push({cv:cv2,x0:i*cw,y0:j*chh,w:cw,h:chh})}
   miniCv=document.createElement('canvas');miniCv.width=264;miniCv.height=200;const m=miniCv.getContext('2d');m.imageSmoothingEnabled=true;m.imageSmoothingQuality='high';CH.forEach(ch=>m.drawImage(ch.cv,ch.x0/WW*264,ch.y0/WH*200,ch.w/WW*264,ch.h/WH*200));
   world=CH;wc=b;
@@ -2029,7 +2062,7 @@ const GASSRC=[{n:'South Andaman (Tangkulo)',lon:97.5,lat:5.95,to:'PIM'},{n:'Nort
    q('#gdManyOut').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${o}</svg><p style="font-size:14px;margin:6px 0 0">Dari ${N} dunia pasar acak: peluang NPV ≥ 0 Direktur A <b style="color:#ff8a8d">${Math.round(st.A.p*100)}%</b>, Direktur B <b style="color:#7fe08b">${Math.round(st.B.p*100)}%</b>. Batang = rentang P10–P90. Satu kali main bisa beruntung; kualitas keputusan terlihat dari sebarannya.</p>`};
   q('#gdPlay').onclick=()=>{document.getElementById('gw').scrollIntoView({behavior:'smooth',block:'center'})};
  })();
- window.gameTest={G,pl,act:()=>act(),tp:(x,y)=>{pl.x=x;pl.y=y},quest:()=>G.quest,free,start:()=>{reset();stepIntro()},pick:k=>{const b=PAN.querySelector(`[data-k="${k}"]`);b&&b.click()},yearCF,flows,npvOf,setup,forecast,market};
+ window.gameTest={world:(s,st=4)=>showWorld(s,st),look:(x,y)=>look(x,y),G,pl,act:()=>act(),tp:(x,y)=>{pl.x=x;pl.y=y},quest:()=>G.quest,free,start:()=>{reset();stepIntro()},pick:k=>{const b=PAN.querySelector(`[data-k="${k}"]`);b&&b.click()},yearCF,flows,npvOf,setup,forecast,market};
  onShow.eksplorasi=()=>{$('#pick').style.display='none';$('#hud').style.display='flex';$('#gzoom').style.display='flex';gw.classList.add('play');size();if(!world){reset();stepIntro();const p=P(52,40,10);cam.x=cam.tx=p[0];cam.y=cam.ty=p[1]}if(!raf){last=0;raf=requestAnimationFrame(frame)}};
  $('#hudExit').style.display='none';$('#hudDec').textContent='Panel keputusan';$('#hudDec').onclick=()=>PAN.classList.add('on');$('#hudSite').onclick=()=>$('#hud').classList.toggle('open');
 })();
