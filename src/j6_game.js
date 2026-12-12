@@ -550,7 +550,7 @@
   <div class="row"><button class="btn pri" id="again">Main lagi</button><button class="btn" id="toSim">Bandingkan di Simulator</button></div>`);
   $('#again').onclick=()=>{reset();stepIntro()};$('#toSim').onclick=()=>go('simulator',{gas:G.gas==='p65'?6.5:G.gas==='p7'?7:G.gas==='spot'?9:6.5,nb:Math.round(h10.reduce((s,h)=>s+h.rev*1000/Math.max(1,h.v),0)/h10.length),capex:G.capex>=1075?1100:1050,kek:!!G.kekOn,delay:G.delay,stabil:Math.min(900,Math.max(800,G.maxOut))})}
  function reset(){Object.assign(pl,{x:58,y:74,vx:0,vy:0});Object.assign(G,{quest:null,qNo:0,site:null,cap:undefined,gas:undefined,top:undefined,epc:undefined,kek:false,buildCF:null,hist:[],year:null,util:1,lastExp:0,lastDom:0,delay:0});showWorld('PIM',0);look(52,40)}
- let curW='';function showWorld(site,stage){const key=site+stage;if(curW===key)return;const rebuild=!curW||curW[0]+curW.slice(1,3)!==site;BS=stage;if(!curW.startsWith(site)){buildWorld(site)}else renderCache(site);curW=key}
+ let curW='';function showWorld(site,stage){const key=site+stage;if(curW===key)return;const rebuild=!curW||curW[0]+curW.slice(1,3)!==site;BS=stage;if(!curW.startsWith(site)){buildWorld(site)}else renderCache(site);curW=key;if(collide(pl.x,pl.y)){const s=spot(pl.x,pl.y);pl.x=s[0];pl.y=s[1];pl.vx=pl.vy=0}}
 
  /* ===== Mode Demo Penguji: dua direktur, model arus kas Bab 11 & skenario Bab 12 ===== */
  (()=>{const box=document.getElementById('gDemo');if(!box)return;const q=s=>box.querySelector(s);
