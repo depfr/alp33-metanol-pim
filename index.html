@@ -226,7 +226,7 @@ h2{letter-spacing:-.01em}
 <h2 style="font:800 clamp(26px,3.6vw,40px)/1.12 var(--hf);margin:8px 0 6px">Pabrik Metanol Berbasis Gas Bumi 1 Mtpa</h2>
 <p style="font-size:16px;color:#cfe0f7;margin:0">Kompleks PT Pupuk Iskandar Muda, KEK Arun, Lhokseumawe · Action Learning Program Kelompok 33 · PT Pupuk Indonesia (Persero) × SBM ITB × P3MDI</p>
 <div class="lpm"><span>196 halaman</span><span>PDF · 9,1 MB</span><span>13 bab + 5 lampiran</span><span>Desember 2026</span></div>
-<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V38.pdf" download="ALP_33_Laporan_FS_Final_V38.pdf">⬇ Unduh laporan (PDF)</a><button class="btn" data-rd="1">📖 Baca di sini</button><button class="btn" id="lpCp">Salin tautan</button></div>
+<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V39.pdf" download="ALP_33_Laporan_FS_Final_V39.pdf">⬇ Unduh laporan (PDF)</a><button class="btn" data-rd="1">📖 Baca di sini</button><button class="btn" id="lpCp">Salin tautan</button></div>
 <p class="mute" id="lpMsg" style="font-size:13px;min-height:1.2em;margin:8px 0 0"></p>
 </div></div>
 <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Daftar isi: buka halaman laporan atau lihat versi interaktifnya</h3><span class="src">Seluruh menu website memakai angka laporan ini</span></div>
@@ -2418,7 +2418,7 @@ show(location.hash.slice(1)||'beranda');
 /* ===== Laporan V38: sampul & unduhan ===== */
 (()=>{
  if(!document.getElementById('v-laporan'))return;
- const PDF='laporan/ALP_33_Laporan_FS_Final_V38.pdf';
+ const PDF='laporan/ALP_33_Laporan_FS_Final_V39.pdf';
  const L=[['—','Ringkasan Eksekutif',2,null],['Bab 1','Pendahuluan',12,'kerangka'],['Bab 2','Kesesuaian Strategis',21,'kerangka'],['Bab 3','Gambaran Proyek',24,'beranda'],['Bab 4','Analisis Pasar',28,'peta'],['Bab 5','Kajian Bahan Baku Gas Bumi',53,'peta'],['Bab 6','Aspek Teknis',71,'eksplorasi'],['Bab 7','Kajian Lokasi dan Lahan',88,'peta'],['Bab 8','Aspek Regulasi, Kebijakan, dan Perizinan',100,'risiko'],['Bab 9','Aspek Lingkungan, Sosial, dan K3',122,'risiko'],['Bab 10','Aspek Organisasi dan Implementasi',132,'strategi'],['Bab 11','Aspek Keuangan',154,'simulator'],['Bab 12','Analisis Risiko dan Skenario',161,'risiko'],['Bab 13','Kesimpulan dan Rekomendasi',176,'strategi'],['—','Daftar Pustaka',185,null],['—','Lampiran 1A–8A',191,null]];
  const NM={kerangka:'Kerangka Pikir',beranda:'Beranda',peta:'Peta 3D',eksplorasi:'Game',risiko:'Risiko',strategi:'Strategic Thinking',simulator:'Simulator'};
  $('#lpToc').innerHTML=L.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="pg">hlm. PDF ${r[2]}</td><td style="text-align:right"><a href="#laporan" data-pg="${r[2]}">Hlm. ${r[2]} ↗</a>${r[3]?` <a class="w" href="#${r[3]}" data-go="${r[3]}">${NM[r[3]]} →</a>`:''}${r[0]==='Bab 11'?` <a class="w" href="#presentasi" data-keu="1">Perhitungan →</a>`:''}</td></tr>`).join('');
@@ -2442,7 +2442,7 @@ show(location.hash.slice(1)||'beranda');
  let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
  const msg=t=>{$('#lpMsg').textContent=t};
  $('#lpDl').addEventListener('click',async e=>{if(!DL)return;e.preventDefault();msg('Menyiapkan unduhan…');
-  try{const r=await fetch(PDF);if(!r.ok)throw{code:'unavailable'};const blob=await r.blob();await DL.save({filename:'ALP_33_Laporan_FS_Final_V38.pdf',data:blob});msg('Laporan tersimpan.')}
+  try{const r=await fetch(PDF);if(!r.ok)throw{code:'unavailable'};const blob=await r.blob();await DL.save({filename:'ALP_33_Laporan_FS_Final_V39.pdf',data:blob});msg('Laporan tersimpan.')}
   catch(err){const c=err&&err.code;msg(c==='declined'?'Unduhan dibatalkan.':c==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':c==='host_unavailable'?'Aplikasi ini tidak bisa menyimpan file; buka website di peramban atau komputer.':'Unduhan tidak tersedia di tampilan ini; laporan tetap bisa dibaca lewat "Baca di sini".')}});
  $('#lpCp').onclick=async()=>{const u=new URL(PDF,location.href).href;try{await navigator.clipboard.writeText(u);$('#lpMsg').textContent='Tautan laporan tersalin: '+u}catch(e){$('#lpMsg').textContent=u}};
 })();
