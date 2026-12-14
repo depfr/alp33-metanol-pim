@@ -60,7 +60,7 @@ const pct=x=>isNaN(x)?'negatif':fmt(x*100,2)+'%';
 const S={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0,fid:[false,false,false,false,false]};
 const VIEWS=['beranda','kerangka','presentasi','simulator','risiko','strategi','peta','eksplorasi','qa','laporan'];
 const onShow={};
-function show(v){if(!VIEWS.includes(v))v='beranda';$$('.view').forEach(e=>e.classList.toggle('act',e.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===v));if(onShow[v])onShow[v]();window.scrollTo({top:0});const a=$(`.nav a[data-v=${v}]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'});}
+function show(v){if(!VIEWS.includes(v)&&!(/^bab-\d+$/.test(v)&&document.getElementById('v-'+v)))v='beranda';$$('.view').forEach(e=>e.classList.toggle('act',e.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('act',a.dataset.v===v));if(onShow[v])onShow[v]();window.scrollTo({top:0});const a=$(`.nav a[data-v=${v}]`);if(a)a.scrollIntoView({inline:'center',block:'nearest'});}
 function go(v,params){if(params){Object.assign(S,params);if(window.simSync)simSync()}if(location.hash==='#'+v)show(v);else location.hash=v}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
@@ -70,14 +70,14 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
 (()=>{
  const base=model(),ir=irr(base.cf);
  const K=[[base.npv,v=>'−US$'+fmt(Math.abs(v))+' jt','NPV kasus dasar (diskonto 10%, netback US$400/t, gas US$7)'],[ir*100,v=>fmt(v,2)+'%','IRR proyek (CAPEX US$1.050 jt), di bawah ambang 10%'],[impas({}),v=>'US$'+fmt(v)+'/t','Netback impas; rata-rata siklus pasar ±US$360/t'],[0,v=>'0 MMSCFD','Gas terkontrak untuk metanol; baru MoU penjajakan']];
- $('#homeKpi').innerHTML=K.map((k,i)=>`<div class="kpi"><b id="hk${i}">0</b><small>${k[2]}</small></div>`).join('');
- onShow.beranda=()=>K.forEach((k,i)=>{const el=$('#hk'+i);el.dataset.v=0;countUp(el,k[0],k[1],1300)});
+ if($('#homeKpi'))$('#homeKpi').innerHTML=K.map((k,i)=>`<div class="kpi"><b id="hk${i}">0</b><small>${k[2]}</small></div>`).join('');
+ onShow.beranda=()=>K.forEach((k,i)=>{const el=$('#hk'+i);if(!el)return;el.dataset.v=0;countUp(el,k[0],k[1],1300)});
  const A=[['Strategis','Layak','Masuk peta jalan PI 2026–2029; substitusi impor ±US$400 juta','g'],['Teknis & lokasi','Layak','Teknologi matang (30 MMBtu/t); PIM didahulukan, Bontang alternatif','g'],['Pasar','Bersyarat','Celah impor nyata, tetapi bisa tertutup setelah 2030','w'],['Gas','Belum','MoU tanpa volume; sisa gas Andaman diberitakan ±US$9','b'],['Keuangan','Belum','NPV −US$345 jt; IRR 5,41%; impas US$468/t; DSCR th-1 ±0,55×','b']];
- $('#homeAspek').innerHTML=A.map(a=>`<div class="pill ${a[3]==='g'?'':a[3]}"><span class="st">${a[1]}</span><h4>${a[0]}</h4><p>${a[2]}</p></div>`).join('');
+ if($('#homeAspek'))$('#homeAspek').innerHTML=A.map(a=>`<div class="pill ${a[3]==='g'?'':a[3]}"><span class="st">${a[1]}</span><h4>${a[0]}</h4><p>${a[2]}</p></div>`).join('');
  const M=[['kerangka','Kerangka Pikir','Empathize → Define → Ideate → Validate: benang merah A–D ke syarat FID','#f37021','#fbac40',1],['presentasi','Presentasi','Interactive Presentation (ITB), Graphic and Data Based, dan perhitungan keuangan Bab 11, dengan mode presenter','#0a9a48','#8bc53f',0,1],['simulator','Simulator FID','Geser harga gas, netback, CAPEX, KEK: kapan NPV menjadi positif?','#f7b52a','#f9ec31'],['risiko','Analisis Risiko','20 risiko, heat map sebelum–sesudah mitigasi, KRI, Monte Carlo','#e85d14','#fbb35a'],['laporan','Laporan V39','Sampul dan unduhan laporan lengkap (PDF, 196 hlm.), daftar isi yang terhubung ke setiap menu','#1f7fc4','#f5b700'],['strategi','Strategic Thinking','Tujuh I Bab 13: lingkar R1/B1, bobot multikriteria opsi A–D, peta jalan 2045, gerbang 2027','#0a9a48','#6fd0ff'],['peta','Peta 3D','11 babak: jendela impor, rute kapal, aliran gas Andaman, gerbang 2027','#1f7fc4','#29a8e0'],['eksplorasi','Game Keputusan','Jadi direktur proyek: pilih lokasi, kontrak, pasar, lalu jalankan pabrik','#2fa84f','#6fd0ff'],['qa','Tanya Jawab','Pertanyaan umum tentang proyek dengan jawaban tim','#7d8fd6','#c3cdf7']];
  $('#homeMods').innerHTML=M.map(m=>`<button class="mod${m[5]?' ring':''}${m[6]?' wide':''}" data-go="${m[0]}" style="--c:${m[3]};--c2:${m[4]}"><i class="sph"></i><b>${m[1]}</b><span>${m[2]}</span></button>`).join('');
  const R=[['Des 2026','Studi kelayakan','#24a3dd','#6fd0ff',1],['Mar 2027','Gerbang 1: HoA gas, persil KEK','#24a3dd','#6fd0ff'],['Jun 2027','Gerbang 2: PJBG, offtake, lokasi final','#2fa84f','#8bc53f'],['Des 2027','FID: NPV ≥0, DSCR ≥1,3×','#f7b52a','#f9ec31'],['2028–2030','EPCC LSTK ±40 bulan','#f37021','#fbac40'],['Mei 2031','COD 1 Mtpa','#f37021','#fbac40']];
- $('#homeRoad').innerHTML=R.map(r=>`<div class="${r[4]?'now':''}" style="--c:${r[2]};--c2:${r[3]}"><i></i><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
+ if($('#homeRoad'))$('#homeRoad').innerHTML=R.map(r=>`<div class="${r[4]?'now':''}" style="--c:${r[2]};--c2:${r[3]}"><i></i><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
  // molekul navigasi bergaya logo Pupuk Indonesia
  const s=.385,ox=70,oy=15,P=(x,y)=>[ox+x*s,oy+y*s];
  const N=[{k:'ring',c:[640,100],r:98,go:'kerangka',t:'Keputusan',d:'Go bersyarat · 5 syarat FID',lx:1},
@@ -87,7 +87,8 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
   {k:'org',c:[617,1013],r:122,go:'risiko',t:'Risiko',d:'4 tetap Tinggi setelah mitigasi',lx:1}];
  const G={blue:['#2bb0e6','#1f7fc4'],yel:['#f9ec31','#f7b52a'],grn:['#8bc53f','#0a9a48'],org:['#fbac40','#f26f21']};
  const bonds=[[[600,190],[578,240],'#f07f33',22],[[495,455],[470,520],'#1a7fc0',24],[[230,560],[290,580],'#f9b54a',24],[[520,860],[550,925],'#f26f21',24]];
- const svg=$('#mol');
+ // molekul navigasi tidak lagi tampil di hero (diganti video); dirender ke SVG lepas agar kode lain tetap aman
+ const svg=$('#mol')||document.createElementNS('http://www.w3.org/2000/svg','svg');
  svg.innerHTML=`<defs>${Object.entries(G).map(([k,v])=>`<radialGradient id="mg${k}" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="${v[0]}"/><stop offset="1" stop-color="${v[1]}"/></radialGradient>`).join('')}<radialGradient id="mgl" cx="35%" cy="28%" r="40%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="mgs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".35"/></filter></defs>
   <g fill="none" stroke="rgba(255,255,255,.07)"><circle cx="242" cy="281" r="150"/><circle cx="242" cy="281" r="205" stroke-dasharray="2 8"><animateTransform attributeName="transform" type="rotate" from="0 242 281" to="360 242 281" dur="90s" repeatCount="indefinite"/></circle></g>
   <g id="molp">
@@ -99,5 +100,5 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
   ${[0,1,2,3,4,5].map(i=>`<circle r="${3+i%3}" fill="${['#6fd0ff','#f9ec31','#fbac40','#8bc53f'][i%4]}" opacity=".85"><animateMotion dur="${9+i*2}s" repeatCount="indefinite" begin="${-i*1.7}s" path="M ${242+150} 281 a 150 150 0 1 1 -300 0 a 150 150 0 1 1 300 0"/></circle>`).join('')}
   </g>`;
  svg.querySelectorAll('.nd').forEach(g=>g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(g.dataset.go)}}));
- const hero=$('.hero');if(hero&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;$('#molp').setAttribute('transform',`translate(${dx*-14} ${dy*-10})`)});
+ const hero=$('#mol')&&$('.hero');if(hero&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;$('#molp').setAttribute('transform',`translate(${dx*-14} ${dy*-10})`)});
 })();

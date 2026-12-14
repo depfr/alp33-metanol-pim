@@ -14,6 +14,7 @@
  function show(n){pg=Math.max(1,Math.min(N,n));const im=$('#rdI');im.classList.add('ld');im.onload=()=>im.classList.remove('ld');im.src=src(pg);im.alt='Halaman '+pg+' laporan';$('#rdN').value=pg;
   let c=L[0][2];L.forEach(r=>{if(r[2]<=pg)c=r[2]});$('#rdC').value=c;[pg+1,pg-1,pg+2].forEach(k=>{if(k>=1&&k<=N){const i=new Image();i.src=src(k)}});$('#rdV').scrollTop=0}
  function openRd(n){$('#rd').classList.add('on');document.body.style.overflow='hidden';show(n||1);$('#rdX').focus()}
+ window.BAB_FS=L;window.bukaLaporan=n=>openRd(n);
  function closeRd(){$('#rd').classList.remove('on');document.body.style.overflow=''}
  document.querySelectorAll('#v-laporan [data-rd]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();openRd(1)}));
  $('#rdX').onclick=closeRd;$('#rdP').onclick=()=>show(pg-1);$('#rdF').onclick=()=>show(pg+1);
