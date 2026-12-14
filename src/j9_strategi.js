@@ -1,4 +1,4 @@
-/* ===== Strategic Thinking · Bab 13 V38 ===== */
+/* ===== Strategic Thinking · Bab 13 V39 ===== */
 (()=>{
  const st=document.getElementById('v-strategi');if(!st)return;
  /* 7I */
