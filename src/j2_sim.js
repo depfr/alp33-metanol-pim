@@ -22,26 +22,34 @@
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
 
- /* ---------- Checklist kriteria → Tabel 12.9 (V41) ---------- */
+ /* ---------- Checklist kriteria → Tabel 12.9 (V41), keempat skenario ---------- */
  const num=t=>(t||'').replace(/\./g,'').replace(/−/g,'-').match(/[+-]?\d+(?:,\d+)?/g)?.map(x=>+x.replace(',','.'))||[];
- function ck(){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
-  const G=gt?[6,6.5]:[9,9],N=pk?[450,480]:[300,360],base={...BASE,kek,delay:del?2:0,stabil:del?800:900};
+ const sgn=v=>(v>=0?'+':'−')+fmt(Math.abs(v)),neg=x=>isNaN(x)||x<0;
+ const SK4=[['Jalan Mulus',1,1],['Pasar Sesak',1,0],['Terganjal Gas',0,1],['Terdampar',0,0]];
+ function hitung(gt,pk,kek,del){const G=gt?[6,6.5]:[9,9],N=pk?[450,480]:[300,360],base={...BASE,kek,delay:del?2:0,stabil:del?800:900};
   const pts=[];for(const g of G)for(const n of N){const m=model({...base,gas:g,nb:n});pts.push({g,n,npv:m.npv,ir:irr(m.cf)})}
-  pts.sort((a,b)=>a.npv-b.npv);const lo=pts[0],hi=pts[pts.length-1];
-  const be=G.map(g=>impas({...base,gas:g})),beTxt=[...new Set(be.map(v=>fmt(v)))].join('–');
+  pts.sort((x,y)=>x.npv-y.npv);const lo=pts[0],hi=pts[pts.length-1];
+  const be=[...new Set(G.map(g=>fmt(impas({...base,gas:g}))))].join('–');
   const s=DATA.skenario.find(x=>x.nama===(gt?(pk?'Jalan Mulus':'Pasar Sesak'):(pk?'Terganjal Gas':'Terdampar')));
-  const ref=del?(kek?s.extraK:s.extra):(kek?s.npvK+(s.irrK?' / '+s.irrK:''):s.npv+' / '+s.irr);
-  const r0=Math.round(lo.npv),r1=Math.round(hi.npv),same=kek&&s.nama==='Terdampar',refN=same?(del?s.extra:s.npv):ref,rn=num((refN||'').replace(/^bila COD mundur 2 th & utilisasi 80%: /,'').split(' / ')[0]);
-  const cocok=rn.length>=2&&Math.abs(rn[0]-r0)<=1&&Math.abs(rn[1]-r1)<=1;
-  const sgn=v=>(v>=0?'+':'−')+fmt(Math.abs(v));const neg=x=>isNaN(x)||x<0;
+  const same=kek&&s.nama==='Terdampar';
+  const ref=same?'Tidak berubah: tidak ada laba kena pajak selama masa pembebasan':del?(kek?s.extraK:s.extra):(kek?s.npvK+(s.irrK?' / '+s.irrK:''):s.npv+' / '+s.irr);
+  const refN=same?(del?s.extra:s.npv):ref,rn=num((refN||'').replace(/^bila COD mundur 2 th & utilisasi 80%: /,'').split(' / ')[0]);
+  const r0=Math.round(lo.npv),r1=Math.round(hi.npv),cocok=rn.length>=2&&Math.abs(rn[0]-r0)<=1&&Math.abs(rn[1]-r1)<=1;
   const irrTxt=neg(lo.ir)&&neg(hi.ir)?'negatif':neg(lo.ir)?`negatif s.d. ${fmt(hi.ir*100,1)}%`:`${fmt(lo.ir*100,1)}–${fmt(hi.ir*100,1)}%`;
-  $('#ckOut').innerHTML=`<div class="ckr" style="--c:${s.c}"><span class="k">${s.kode}${kek?' · bebas PPh 10 th':' · tanpa insentif'}${del?' · COD mundur 2 th, utilisasi 80%':''}</span><h4>${s.nama}</h4>
-   <div class="ckn"><div><small>NPV 10% (juta US$)</small><b style="color:${hi.npv>=0?(lo.npv>=0?'#8bd66a':'#f2b75a'):'#ef7a64'}">${r0===r1?sgn(lo.npv):sgn(lo.npv)+' s.d. '+sgn(hi.npv)}</b><span>terendah: gas ${fmt(lo.g,1)}, netback ${lo.n} · tertinggi: gas ${fmt(hi.g,1)}, netback ${hi.n}</span></div>
-    <div><small>IRR proyek</small><b>${irrTxt}</b><span>ambang FID 10% nominal USD</span></div>
-    <div><small>Netback impas (US$/t)</small><b>${beTxt}</b><span>pada gas ${G[0]===G[1]?fmt(G[0],1):fmt(G[0],1)+'–'+fmt(G[1],1)}</span></div></div>
-   <p class="ckm">${ref||same?`Tabel 12.9: <b>${same?'Tidak berubah: tidak ada laba kena pajak selama masa pembebasan'+(del?' ('+s.extra.replace(/^bila COD mundur 2 th & utilisasi 80%: /,'')+')':''):ref.replace(/^bila COD mundur 2 th & utilisasi 80%: /,'')}</b> ${cocok||same?'<span class="ok">✓ sama dengan model</span>':'<span class="nt">berbeda dari model</span>'}`:`<span class="nt">Kombinasi ini tidak tercantum di Tabel 12.9</span>; angka di atas adalah perhitungan model Bab 11 dengan cara yang sama.`} · Respons: ${s.respons}</p>
-   <div class="ckb"><button class="btn" data-ap="lo">Terapkan titik terendah ke simulator</button><button class="btn pri" data-ap="hi">Terapkan titik tertinggi</button></div></div>`;
-  $('#ckOut').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const p=b.dataset.ap==='lo'?lo:hi;Object.assign(S,{...base,gas:p.g,nb:p.n});sync();$('#v-simulator header.pb, #simLight')&&document.getElementById('simLight').scrollIntoView({behavior:'smooth',block:'center'})};
+  return {s,G,N,base,lo,hi,be,ref:ref?ref.replace(/^bila COD mundur 2 th & utilisasi 80%: /,''):'',cocok,irrTxt,npvTxt:r0===r1?sgn(lo.npv):sgn(lo.npv)+' s.d. '+sgn(hi.npv),col:hi.npv>=0?(lo.npv>=0?'#8bd66a':'#f2b75a'):'#ef7a64'}}
+ function ck(){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
+  const R=hitung(gt,pk,kek,del),s=R.s,kond=`${kek?'bebas PPh 10 th':'tanpa insentif'}${del?' · COD mundur 2 th, utilisasi 80%':''}`;
+  const all=SK4.map(([n,g,p])=>({n,g,p,r:hitung(!!g,!!p,kek,del)}));
+  $('#ckOut').innerHTML=`<div class="ckr" style="--c:${s.c}"><span class="k">${s.kode} · ${kond}</span><h4>${s.nama}</h4>
+   <div class="ckn"><div><small>NPV 10% (juta US$)</small><b style="color:${R.col}">${R.npvTxt}</b><span>terendah: gas ${fmt(R.lo.g,1)}, netback ${R.lo.n} · tertinggi: gas ${fmt(R.hi.g,1)}, netback ${R.hi.n}</span></div>
+    <div><small>IRR proyek</small><b>${R.irrTxt}</b><span>ambang FID 10% nominal USD</span></div>
+    <div><small>Netback impas (US$/t)</small><b>${R.be}</b><span>pada gas ${R.G[0]===R.G[1]?fmt(R.G[0],1):fmt(R.G[0],1)+'–'+fmt(R.G[1],1)}</span></div></div>
+   <p class="ckm">${R.ref?`Tabel 12.9: <b>${R.ref}</b> ${R.cocok?'<span class="ok">✓ sama dengan model</span>':'<span class="nt">berbeda dari model</span>'}`:`<span class="nt">Kombinasi ini tidak tercantum di Tabel 12.9</span>; angka di atas adalah perhitungan model Bab 11 dengan cara yang sama.`} · Respons: ${s.respons}</p>
+   <div class="ckb"><button class="btn" data-ap="lo">Terapkan titik terendah ke simulator</button><button class="btn pri" data-ap="hi">Terapkan titik tertinggi</button></div></div>
+   <h4 class="ck4h">Keempat skenario dengan kondisi yang sama <span>(${kond})</span></h4>
+   <div class="ck4">${all.map(x=>`<button class="ck4c${x.n===s.nama?' on':''}" data-pick="${x.g}${x.p}" style="--c:${x.r.s.c}"><b>${x.n}</b><small>${x.r.s.kode}</small><strong style="color:${x.r.col}">${x.r.npvTxt}</strong><span>IRR ${x.r.irrTxt} · impas ${x.r.be}</span><em>${x.r.ref?(x.r.cocok?'✓ Tabel 12.9':'≠ Tabel 12.9'):'tidak ada di Tabel 12.9'}</em></button>`).join('')}</div>`;
+  $('#ckOut').onclick=e=>{const pk2=e.target.closest('[data-pick]');if(pk2){const [g,p]=pk2.dataset.pick.split('');document.querySelector(`input[name=ckGas][value=${g==='1'?'t':'m'}]`).checked=true;document.querySelector(`input[name=ckPas][value=${p==='1'?'k':'l'}]`).checked=true;ck();return}
+   const b=e.target.closest('[data-ap]');if(!b)return;const q=b.dataset.ap==='lo'?R.lo:R.hi;Object.assign(S,{...R.base,gas:q.g,nb:q.n});sync();document.getElementById('simLight').scrollIntoView({behavior:'smooth',block:'center'})};
  }
  $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck()});ck();
 
