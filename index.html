@@ -747,6 +747,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .tor .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
 .tor .t{position:relative;height:26px;background:rgba(255,255,255,.04);border-radius:5px}
 .tor .t i{position:absolute;top:3px;bottom:3px;border-radius:3px}.tor .t em{position:absolute;top:4px;font-style:normal;font-size:11.5px;white-space:nowrap}
+.slide12{position:relative;overflow:hidden;border-radius:22px;padding:clamp(18px,3vw,34px);background:radial-gradient(circle at 92% 8%,rgba(239,122,100,.28),transparent 42%),linear-gradient(160deg,#0f1f45,#0a1736 70%);border:1px solid rgba(255,255,255,.08)}
+.slide12 .s12n{position:absolute;right:-10px;top:-40px;font:900 clamp(140px,20vw,260px)/1 var(--hf);color:rgba(239,122,100,.14);pointer-events:none;user-select:none}
+.slide12 .s12e{position:relative;margin:0;font:600 14px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:#d6e0f0;display:flex;align-items:center;gap:10px}.slide12 .s12e i{width:10px;height:10px;border-radius:50%;background:#ef7a64}.slide12 .s12e b{color:#ef7a64}
+.slide12 h2{position:relative;margin:10px 0 6px;font:800 clamp(24px,3.4vw,44px)/1.1 var(--hf);color:#fff}
+.slide12 .s12l{position:relative;margin:0 0 6px;color:#d6e0f0;font-size:clamp(14px,1.4vw,18px)}
+.slide12 .s12l::after{content:"";display:block;width:min(420px,60%);height:3px;margin:14px 0 18px;background:linear-gradient(90deg,#ef7a64 0 12%,rgba(239,122,100,.35) 12%,transparent)}
+.slide12 #mx{position:relative}
 .q2w{container-type:inline-size}
 .q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
 .q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -907,15 +914,17 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 </div>
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Kekuatan pendorong hingga 2031 (Gambar 12.2, Tabel 12.6)</h3><span class="src">Ketuk titik untuk rinciannya</span></div>
 <div class="two" style="margin-top:8px"><div class="fig" id="dfFig" style="min-height:330px"><svg id="dfSvg"></svg></div><div id="dfTxt" class="insight" style="align-self:start"></div></div></div>
-<div class="two" style="margin-top:16px">
-<div class="card"><h3>Matriks skenario 2031 (Tabel 12.7, 12.9, 12.11)</h3><div id="mx"></div></div>
-<div class="card"><h3>Rambu peringatan (KRI)</h3><p class="mute" style="font-size:14px;margin-top:0">Klik lampu untuk mengubah status (hijau → kuning → merah). Pemilik dan indikator mengikuti Tabel 12.5.</p><div class="kri" id="kri"></div><div class="insight" id="kriOut" style="margin-top:12px"></div></div>
-</div>
+<section class="slide12" style="margin-top:16px"><span class="s12n" aria-hidden="true">12</span>
+<p class="s12e"><i></i><b>Bab 12</b> Perencanaan skenario</p>
+<h2>Hanya Jalan Mulus yang bisa bernilai positif</h2>
+<p class="s12l">Empat skenario 2026–2031 dari persilangan gas × pasar · NPV US$ jt pada diskonto 10%</p>
+<div id="mx"></div></section>
 <div class="card" style="margin-top:16px" id="scDet"></div>
 <div class="two" style="margin-top:16px">
-<div class="card"><h3>Gate review: tiga uji dasar investasi</h3><div id="gateRv"></div></div>
+<div class="card"><h3>Rambu peringatan (KRI)</h3><p class="mute" style="font-size:14px;margin-top:0">Klik lampu untuk mengubah status (hijau → kuning → merah). Pemilik dan indikator mengikuti Tabel 12.5.</p><div class="kri" id="kri"></div><div class="insight" id="kriOut" style="margin-top:12px"></div></div>
 <div class="card"><h3>Syarat sebelum FID (Tabel 12.10)</h3><p class="mute" style="font-size:14px;margin-top:0">Centang syarat yang sudah terpenuhi untuk melihat risiko mana yang tertangani.</p><div id="preFid"></div><div class="insight" id="preOut" style="margin-top:10px"></div></div>
 </div>
+<details class="card" style="margin-top:16px"><summary style="cursor:pointer;font:700 16px var(--hf)">Rincian gate review: tiga uji dasar investasi</summary><div id="gateRv" style="margin-top:10px"></div></details>
 <div class="card" style="margin-top:16px">
 <div class="row" style="justify-content:space-between"><h3 style="margin:0">Simulasi Monte Carlo (2.000 iterasi)</h3><div class="row" style="gap:6px"><div class="seg" id="mcMode" style="margin:0"><button class="btn on" data-v="0">Tanpa kontrak</button><button class="btn" data-v="1">Dengan syarat FID 1–2</button></div><button class="btn" id="mcRun">Jalankan ulang</button></div></div>
 <p class="note">ASUMSI DISTRIBUSI, bukan data laporan: gas ~ segitiga(6,0; 7,0; 9,5) US$/MMBtu, netback ~ segitiga(300; 380; 480) US$/t; CAPEX US$1.050 jt. Mode "dengan syarat FID 1–2": gas dikunci ≤US$6,5 dan 60% volume take-or-pay pada netback impas US$453/t, sisanya pasar.</p>
