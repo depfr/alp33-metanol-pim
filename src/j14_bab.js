@@ -517,7 +517,7 @@
  const bpInfo={};PFD.forEach((p,i)=>bpInfo['p'+i]=`<b>U-${String(i+1).padStart(2,'0')}0 · ${p[0]}</b><p><span class="mute">Peralatan tipikal:</span> ${p[1]}</p><p><span class="mute">Isu desain:</span> ${p[2]}</p>`);
  ZONA.forEach((z,i)=>bpInfo['z'+i]=`<b>${z[0]} · ${z[1]}</b><p><span class="mute">Unit utama:</span> ${z[2]}</p><p><span class="mute">Prinsip penempatan:</span> ${z[3]}</p>`);
 
- halaman(6,{eye:'Bab 6 · Aspek Teknis',img:'img/proses.webp',pos:'center 50%',
+ halaman(6,{eye:'Bab 6 · Aspek Teknis',img:'img/control-room.webp',pos:'center 50%',
   judul:'Teknologinya matang; basis desainnya yang belum terkunci',
   lead:'Rute gas alam ke metanol sudah mapan secara industri. SMR, ATR, dan Combined Reforming dipertahankan sebagai kandidat. Kajian ini setingkat prefeasibility berbasis data sekunder, sehingga angka konsumsi, utilitas, lahan, dan konfigurasi baru indikasi awal.',
   sek:[
@@ -528,6 +528,8 @@
    lead:'Delapan tahap dari penerimaan gas sampai dermaga. Pembeda utama antarteknologi ada di tahap pembentukan syngas. Ketuk blok untuk melihat peralatan dan isu desainnya.',
    isi:`<div class="bp"><div class="bp-sc">${gambarPFD()}</div><div class="bp-info" aria-live="polite">${bpInfo.p0}</div></div>
     <p class="src">Gambar konseptual disusun dari Tabel 6.2 dan 6.4. ${src('Tabel 6.2',65)}</p>
+    <figure class="pfdimg"><a href="img/proses.webp" target="_blank" rel="noopener" title="Buka gambar ukuran penuh"><img src="img/proses.webp" alt="Diagram alir proses pabrik metanol 1 Mtpa di kompleks PIM Lhokseumawe: gas bumi South Andaman, desulfurisasi, SMR dan ATR, pemulihan panas, kompresor syngas, reaktor sintesis, separator, kolom topping dan refining, tangki metanol, dan pengapalan" loading="lazy"></a>
+     <figcaption><b>Gambar 6.1</b> Diagram alir proses pabrik metanol 1 Mtpa, kompleks PIM Lhokseumawe (SMR + ATR, loop sintesis, distilasi dua kolom; CO₂ dari amonia PIM sebagai opsi). Ketuk gambar untuk ukuran penuh. ${src('Gambar 6.1',67)}</figcaption></figure>
     <div style="margin-top:6px">${kosong('Tag peralatan, jumlah unit, kapasitas, tekanan/temperatur desain, material, dimensi, dan berat peralatan belum dapat ditetapkan tanpa PFD, H&MB, dan data licensor. Karena itu gambar ini tidak memuat ukuran.')}</div>
     <h4 style="margin:18px 0 8px">Tiga konfigurasi pembentukan syngas</h4>
     <div class="g3">

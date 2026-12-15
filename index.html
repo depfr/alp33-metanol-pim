@@ -788,6 +788,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 @keyframes flashRes{0%{box-shadow:0 0 0 0 rgba(245,183,0,.0)}30%{box-shadow:0 0 0 4px rgba(245,183,0,.8)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
 .flash{animation:flashRes 1.2s ease}
 .q2w{container-type:inline-size}
+.pfdimg{margin:16px 0 0;background:#fff;border-radius:14px;padding:10px;overflow:hidden}.pfdimg img{display:block;width:100%;height:auto;border-radius:8px}.pfdimg figcaption{color:#334;font-size:13px;margin:8px 4px 2px;line-height:1.5}.pfdimg figcaption .sbr{color:#1d4f9a}
 .q8{margin-top:6px}.q8 .q2c{opacity:.82;transition:.2s}.q8 .q2c.q8on{opacity:1;box-shadow:0 0 0 2px var(--c)}.q8 .q2n{padding-top:6px;padding-bottom:6px}.q8 .q2n.on{background:rgba(245,183,0,.16);outline:2px solid #f5b700;outline-offset:-2px}.q8 em.q8m{color:#9fb0cc;font-size:10.5px}.q8 .q2n small{white-space:normal}
 .q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
 .q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -3533,7 +3534,7 @@ show(location.hash.slice(1)||'beranda');
  const bpInfo={};PFD.forEach((p,i)=>bpInfo['p'+i]=`<b>U-${String(i+1).padStart(2,'0')}0 · ${p[0]}</b><p><span class="mute">Peralatan tipikal:</span> ${p[1]}</p><p><span class="mute">Isu desain:</span> ${p[2]}</p>`);
  ZONA.forEach((z,i)=>bpInfo['z'+i]=`<b>${z[0]} · ${z[1]}</b><p><span class="mute">Unit utama:</span> ${z[2]}</p><p><span class="mute">Prinsip penempatan:</span> ${z[3]}</p>`);
 
- halaman(6,{eye:'Bab 6 · Aspek Teknis',img:'img/proses.webp',pos:'center 50%',
+ halaman(6,{eye:'Bab 6 · Aspek Teknis',img:'img/control-room.webp',pos:'center 50%',
   judul:'Teknologinya matang; basis desainnya yang belum terkunci',
   lead:'Rute gas alam ke metanol sudah mapan secara industri. SMR, ATR, dan Combined Reforming dipertahankan sebagai kandidat. Kajian ini setingkat prefeasibility berbasis data sekunder, sehingga angka konsumsi, utilitas, lahan, dan konfigurasi baru indikasi awal.',
   sek:[
@@ -3544,6 +3545,8 @@ show(location.hash.slice(1)||'beranda');
    lead:'Delapan tahap dari penerimaan gas sampai dermaga. Pembeda utama antarteknologi ada di tahap pembentukan syngas. Ketuk blok untuk melihat peralatan dan isu desainnya.',
    isi:`<div class="bp"><div class="bp-sc">${gambarPFD()}</div><div class="bp-info" aria-live="polite">${bpInfo.p0}</div></div>
     <p class="src">Gambar konseptual disusun dari Tabel 6.2 dan 6.4. ${src('Tabel 6.2',65)}</p>
+    <figure class="pfdimg"><a href="img/proses.webp" target="_blank" rel="noopener" title="Buka gambar ukuran penuh"><img src="img/proses.webp" alt="Diagram alir proses pabrik metanol 1 Mtpa di kompleks PIM Lhokseumawe: gas bumi South Andaman, desulfurisasi, SMR dan ATR, pemulihan panas, kompresor syngas, reaktor sintesis, separator, kolom topping dan refining, tangki metanol, dan pengapalan" loading="lazy"></a>
+     <figcaption><b>Gambar 6.1</b> Diagram alir proses pabrik metanol 1 Mtpa, kompleks PIM Lhokseumawe (SMR + ATR, loop sintesis, distilasi dua kolom; CO₂ dari amonia PIM sebagai opsi). Ketuk gambar untuk ukuran penuh. ${src('Gambar 6.1',67)}</figcaption></figure>
     <div style="margin-top:6px">${kosong('Tag peralatan, jumlah unit, kapasitas, tekanan/temperatur desain, material, dimensi, dan berat peralatan belum dapat ditetapkan tanpa PFD, H&MB, dan data licensor. Karena itu gambar ini tidak memuat ukuran.')}</div>
     <h4 style="margin:18px 0 8px">Tiga konfigurasi pembentukan syngas</h4>
     <div class="g3">
@@ -4013,7 +4016,7 @@ show(location.hash.slice(1)||'beranda');
  const g=$('#babGrid');if(!g||!window.BAB_FS)return;
  const B=window.BAB_FS.filter(r=>/^Bab /.test(r[0]));
  // gambar sama dengan sampul tiap halaman bab
- const IMG={1:['pabrik-senja','center 60%'],2:['kolom','center 40%'],3:['landing-poster','center 45%'],4:['kapal','center 55%'],5:['pabrik-malam','center 50%'],6:['proses','center 50%'],7:['dermaga','center 60%'],8:['control-room','center 45%'],9:['pabrik-malam','center 55%'],10:['pekerja','center 40%'],11:['kolom','center 35%'],12:['kapal','center 50%'],13:['pabrik-senja','center 60%']};
+ const IMG={1:['pabrik-senja','center 60%'],2:['kolom','center 40%'],3:['landing-poster','center 45%'],4:['kapal','center 55%'],5:['pabrik-malam','center 50%'],6:['control-room','center 50%'],7:['dermaga','center 60%'],8:['control-room','center 45%'],9:['pabrik-malam','center 55%'],10:['pekerja','center 40%'],11:['kolom','center 35%'],12:['kapal','center 50%'],13:['pabrik-senja','center 60%']};
  const MODB={7:'Buka Peta 3D →',11:'Buka Perhitungan Keuangan →',12:'Buka Simulator Risiko →',13:'Buka Strategic Thinking →'};
  g.classList.add('bab-grid2');
  g.innerHTML=B.map(([kode,judul,hal],i)=>{const n=i+1,[im,pos]=IMG[n]||['kolom','center'],ada=!!document.getElementById('v-bab-'+n),mb=MODB[n];

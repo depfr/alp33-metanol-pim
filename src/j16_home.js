@@ -3,7 +3,7 @@
  const g=$('#babGrid');if(!g||!window.BAB_FS)return;
  const B=window.BAB_FS.filter(r=>/^Bab /.test(r[0]));
  // gambar sama dengan sampul tiap halaman bab
- const IMG={1:['pabrik-senja','center 60%'],2:['kolom','center 40%'],3:['landing-poster','center 45%'],4:['kapal','center 55%'],5:['pabrik-malam','center 50%'],6:['proses','center 50%'],7:['dermaga','center 60%'],8:['control-room','center 45%'],9:['pabrik-malam','center 55%'],10:['pekerja','center 40%'],11:['kolom','center 35%'],12:['kapal','center 50%'],13:['pabrik-senja','center 60%']};
+ const IMG={1:['pabrik-senja','center 60%'],2:['kolom','center 40%'],3:['landing-poster','center 45%'],4:['kapal','center 55%'],5:['pabrik-malam','center 50%'],6:['control-room','center 50%'],7:['dermaga','center 60%'],8:['control-room','center 45%'],9:['pabrik-malam','center 55%'],10:['pekerja','center 40%'],11:['kolom','center 35%'],12:['kapal','center 50%'],13:['pabrik-senja','center 60%']};
  const MODB={7:'Buka Peta 3D →',11:'Buka Perhitungan Keuangan →',12:'Buka Simulator Risiko →',13:'Buka Strategic Thinking →'};
  g.classList.add('bab-grid2');
  g.innerHTML=B.map(([kode,judul,hal],i)=>{const n=i+1,[im,pos]=IMG[n]||['kolom','center'],ada=!!document.getElementById('v-bab-'+n),mb=MODB[n];
