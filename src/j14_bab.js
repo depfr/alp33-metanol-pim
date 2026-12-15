@@ -302,6 +302,21 @@
      <p>Pada produksi stabil, margin EBITDA ±30%. Namun proyek baru mencapai titik impas pada netback ±US$468 per ton, sehingga harga gas dan harga jual kontrak menjadi penentu kelayakan. Lihat ${keBab(11)}.</p>${src('Subbab 3.4',27)}</div>`}
  ]});
 
+
+ /* ---------- Bab 5: peta skematik Laut Andaman (dek Design & Data V42, slide 8) ---------- */
+ const ADM=[
+  {n:'Tangkulo-1',b:'South Andaman',o:'Mubadala 80% (op.) · Harbour 20%',d:'GIIP >2 TCF; cadangan terambil ±1 TCF; ±300 MMSCFD',st:'POD I 9 Mar 2026 · gas pertama target akhir 2028 · PLN 160 + 140 petrokimia',tag:'Siap',c:'#5bc0f0',x:175,y:360,r:34,l:'Tangkulo',s:'>2 TCF · 65 km'},
+  {n:'Layaran-1/-2',b:'South Andaman',o:'Mubadala 80% (op.) · Harbour 20%',d:'GIIP 6–8 TCF; uji alir >30 MMSCFD',st:'Appraisal selesai 2024 · fase lanjutan, belum POD → kandidat kontrak 25 tahun',tag:'Kunci',c:'#5b8cf0',x:235,y:215,r:56,l:'Layaran',s:'6–8 TCF · ±100 km'},
+  {n:'Timpan-1',b:'Andaman II',o:'Harbour 40% (op.) · bp · Mubadala 30%',d:'Multi-TCF; potensi blok 5–6 TCF (ESDM); uji alir 27 MMSCFD',st:'Penemuan 2022 · laut dalam ±1.300 m · belum POD',tag:'Potensi',c:'#a78bfa',x:345,y:95,r:46,l:'Timpan',s:'multi-TCF · ±150 km'},
+  {n:'Andaman I',b:'Blok eksplorasi',o:'Mubadala 80% (op.) · Harbour 20%',d:'Prospek; belum ada penemuan komersial diumumkan',st:'Eksplorasi',tag:'Eksplorasi',c:'#8a99b8',x:90,y:130,r:20,l:'Andaman I',s:'eksplorasi'},
+  {n:'Central & SW',b:'Andaman (blok baru)',o:'Harbour/Mubadala · Mubadala 100%',d:'Kelanjutan play Bampo (DHI)',st:'Blok baru 2024 dan 2026 · pengeboran pada fase eksplorasi berikutnya',tag:'Eksplorasi',c:'#8a99b8',x:345,y:300,r:20,l:'Central / SW',s:'eksplorasi'}];
+ function admPeta(){const ox=62,oy=470;let g='';
+  [90,180,270,360].forEach(r=>g+=`<path d="M ${ox+r} ${oy} A ${r} ${r} 0 0 0 ${ox} ${oy-r}" fill="none" stroke="rgba(139,214,106,.18)" stroke-dasharray="2 5"/>`);
+  ADM.forEach((a,i)=>{g+=`<line x1="${ox}" y1="${oy}" x2="${a.x}" y2="${a.y}" stroke="${a.c}" stroke-opacity=".7" stroke-width="1.6" stroke-dasharray="6 5"/>`});
+  ADM.forEach((a,i)=>{g+=`<g class="adm-b" data-adm="${i}" style="cursor:pointer"><circle cx="${a.x}" cy="${a.y}" r="${a.r+7}" fill="${a.c}" opacity=".15"/><circle cx="${a.x}" cy="${a.y}" r="${a.r}" fill="${a.c}" opacity=".85"/><text x="${a.x}" y="${a.y+a.r+20}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${a.l}</text><text x="${a.x}" y="${a.y+a.r+37}" text-anchor="middle" font-size="12" fill="#c6d3e8">${a.s}</text></g>`});
+  g+=`<circle cx="${ox}" cy="${oy}" r="20" fill="#8bd66a" opacity=".25"/><circle cx="${ox}" cy="${oy}" r="11" fill="#8bd66a"/><text x="${ox}" y="${oy+40}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">KEK Arun · ORF</text>`;
+  return `<svg viewBox="0 0 440 520" role="img" aria-label="Peta skematik lapangan gas Laut Andaman dan jaraknya ke KEK Arun" style="width:100%;height:auto">${g}</svg>`}
+ document.addEventListener('click',e=>{const t=e.target.closest('#admBox [data-adm]');if(!t)return;const i=t.dataset.adm,box=document.getElementById('admBox');box.querySelectorAll('[data-adm]').forEach(x=>x.classList.toggle('on',x.dataset.adm===i))});
  /* ---------- grafik kecil tambahan ---------- */
  const negbars=(rows,max)=>`<div class="bars">${rows.map(([l,v,teks])=>`<div class="bar"><span>${l}</span><div class="tr"><i class="fl" style="width:${Math.max(2,Math.abs(v)/max*100)}%;--c:${v<0?'#e5484d':'#2fa84f'}"></i><em>${teks}</em></div></div>`).join('')}</div>`;
  function neraca(){ // Tabel 4.11: kapasitas terpasang vs pita kebutuhan
@@ -417,6 +432,13 @@
     <h4 style="margin:18px 0 8px">Data kualitas gas yang harus diminta</h4>
     ${tabel(['Parameter','Relevansi proses'],[['CH₄ dan C₂+','Kandungan karbon, nilai kalor, karakter pembentukan syngas'],['H₂S, COS, merkaptan, total sulfur','Sulfur dapat meracuni katalis; kadar tinggi menambah pengolahan'],['CO₂ dan N₂','Nilai kalor, inert, rasio syngas, purge'],['Air dan hydrocarbon dew point','Kondensasi, korosi, keandalan pipa'],['HHV/LHV','Dasar konversi MMSCFD ke BBTUD dan kuantitas komersial'],['Tekanan, temperatur, laju alir','Kebutuhan kompresi, kapasitas pipa, stabilitas proses']])}${src('Tabel 5.3',49)}
     <div style="margin-top:12px">${kosong('Komposisi gas Andaman, HHV, H₂S/total sulfur, CO₂, tekanan, volume firm, harga delivered ke plant gate, dan kapasitas pipa serta ORF Arun belum dibuktikan dengan dokumen primer. Sertifikat kualitas gas Andaman belum tersedia.')}</div>`},
+  {id:'b5-andaman',no:'5.1',judul:'Laut Andaman kaya gas, tetapi baru Tangkulo yang siap produksi',pendek:'Peta Andaman',
+   lead:'Peta pemasok potensial lepas pantai Aceh: kontrak 25 tahun harus bertumpu pada Layaran dan blok tetangga, bukan Tangkulo saja.',
+   isi:`<div class="adm" id="admBox"><div class="adm-map"><p class="adm-h">Peta skematik · jarak dari pantai Aceh</p>${admPeta()}<p class="adm-n">Lingkaran sebanding potensi gas · garis = jalur pipa bawah laut ke darat (indikatif)</p></div>
+    <div class="adm-tb"><p class="adm-h">Penghasil gas yang bisa memasok dari Laut Andaman</p>${ADM.map((r,i)=>`<div class="adm-r" data-adm="${i}" style="--c:${r.c}"><div><b>${r.n}</b><span>${r.b}</span></div><div><em style="color:${r.c}">${r.o}</em><p>${r.d}</p></div><div><p class="mute">${r.st}</p></div><span class="adm-p" style="background:${r.c}">${r.tag}</span></div>`).join('')}</div></div>
+    <div class="g3" style="margin-top:14px">${stat('±11','TCF','Gas in place ditemukan: Tangkulo + Layaran + Timpan',null,'#8bd66a')}${stat('0,7–0,8','TCF','Kebutuhan pabrik metanol selama 25 tahun (30 MMBtu/t)',null,'#f2b75a')}${stat('Darat','','Blok A 54 · Blok B 45 · Gebang ±100 BBTUD, untuk pupuk',src('Tabel 4.8',37),'#ef7a64')}</div>
+    <p class="src">Sumber: Mubadala Energy (2025–2026); Harbour Energy (2022); Ditjen Migas ESDM (2022); Wood Mackenzie via Offshore (2024); Bab 4 Tabel 4.8; Bab 7. GIIP = gas in place, bukan cadangan terambil. Disusun dari dek Design &amp; Data V42 (slide 8).</p>
+    <div style="margin-top:12px">${info('Kenapa penting','Cadangan terambil Tangkulo ±1 TCF hanya cukup sekitar sembilan tahun produksi 300 MMSCFD, dan 160 MMSCFD sudah dikontrak PLN. Pasokan 25 tahun untuk metanol bergantung pada pengembangan lanjutan Layaran dan blok tetangga.')}</div>`},
   {id:'b5-kuantitas',no:'5.2',judul:'Berapa gas yang dibutuhkan, dan risiko kontrak tetap',pendek:'Kuantitas',
    lead:'30 MMBtu/t × 1.000.000 t ÷ 330 hari = 90,9 BBTUD. Namun produksi naik bertahap, sehingga kontrak konstan 90 BBTUD berisiko membayar gas yang belum terpakai.',
    isi:`<div class="g2"><div class="cd"><h4>Kebutuhan rata-rata kalender vs kontrak 90 BBTUD</h4>${bars([['Tahun 1 · 700 ribu t',57.5,'#24a3dd','57,5 BBTUD · kontrak +56,4%'],['Tahun 2 · 850 ribu t',69.9,'#24a3dd','69,9 BBTUD · kontrak +28,8%'],['Tahun 3–25 · 900 ribu t',74,'#24a3dd','74,0 BBTUD · kontrak +21,7%'],['Kontrak tetap',90,'#f37021','90 BBTUD · 32,85 juta MMBtu/th']],90)}${src('Tabel 5.5',51)}</div>
