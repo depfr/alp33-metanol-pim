@@ -303,7 +303,7 @@
  ]});
 
 
- /* ---------- Bab 5: peta skematik Laut Andaman (dek Design & Data V42, slide 8) ---------- */
+ /* ---------- Bab 5: peta skematik Laut Andaman (dek Design & Data V43, slide 8) ---------- */
  const ADM=[
   {n:'Tangkulo-1',b:'South Andaman',o:'Mubadala 80% (op.) · Harbour 20%',d:'GIIP >2 TCF; cadangan terambil ±1 TCF; ±300 MMSCFD',st:'POD I 9 Mar 2026 · gas pertama target akhir 2028 · PLN 160 + 140 petrokimia',tag:'Siap',c:'#5bc0f0',x:175,y:360,r:34,l:'Tangkulo',s:'>2 TCF · 65 km'},
   {n:'Layaran-1/-2',b:'South Andaman',o:'Mubadala 80% (op.) · Harbour 20%',d:'GIIP 6–8 TCF; uji alir >30 MMSCFD',st:'Appraisal selesai 2024 · fase lanjutan, belum POD → kandidat kontrak 25 tahun',tag:'Kunci',c:'#5b8cf0',x:235,y:215,r:56,l:'Layaran',s:'6–8 TCF · ±100 km'},
