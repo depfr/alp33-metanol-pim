@@ -176,7 +176,7 @@
 .jl small{font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
 .jl b{font:800 22px/1.15 var(--hf)}.jl span{color:#d7e3f7;font-size:14.5px}.jl em{font-style:normal;font-weight:700;color:var(--c);margin-top:4px}
 @media(max-width:760px){.jalur{grid-template-columns:1fr}.jl{min-height:190px}}
-#homeMods{grid-template-columns:repeat(3,minmax(0,1fr))}
+#homeMods{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1200px){#homeMods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){#homeMods{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#homeMods{grid-template-columns:1fr}}
 .mod .mtag{display:inline-block;position:static;margin:10px 0 2px;font:700 11px var(--hf);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.1);color:#c6d3e8}
 .mod .mtag.in{background:rgba(242,182,50,.2);color:#ffe3a1;border:1px solid rgba(242,182,50,.6)}
@@ -191,11 +191,11 @@
 <button class="jl" data-go="eksplorasi" style="--img:url(img/pabrik-malam.webp);--c:#24a3dd"><span class="jn">03</span><small>±10 menit</small><b>Rasakan keputusannya</b><span>Jadi direktur proyek dan jalankan pabrik selama 25 tahun operasi.</span><em>Main sekarang →</em></button>
 </div></div>
 <div class="band bab rv" id="bab">
-<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V39 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Setiap bab punya dashboard sendiri. Bab 7, 11, dan 13 juga memuat modul interaktif.</p></div>
+<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V39 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Setiap bab punya halaman sendiri. Bab 7, 11, 12, dan 13 langsung berupa modul interaktif.</p></div>
 <div class="bab-grid" id="babGrid"></div>
 <p class="src" style="margin-top:10px">Sumber: Laporan FS Metanol 1 Mtpa PIM, V39. Nomor halaman mengikuti berkas PDF.</p>
 </div>
-<div class="band rv"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh menu di atas, ditambah tiga modul interaktif yang kini berada langsung di dalam bab yang membahasnya.</p></div><div class="mods" id="homeMods"></div></div>
+<div class="band rv"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh menu di atas, ditambah empat bab yang isinya langsung berupa modul interaktif.</p></div><div class="mods" id="homeMods"></div></div>
 </section>
 
 <!-- ================= HALAMAN BAB (diisi j14_bab.js) ================= -->
@@ -225,7 +225,7 @@
 .emb-hd h3{margin:4px 0 6px}.emb-hd .ld{margin:0 0 6px;max-width:70ch}
 .emb-tag{display:inline-block;font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:#1b1300;background:var(--y,#f2b632);padding:4px 10px;border-radius:99px}
 .emb>header.pb{display:none}.emb{display:block}
-.btoc .emb-go{background:rgba(242,182,50,.16);border-color:#f2b632;color:#ffe3a1}
+
 .bsec>h3{font-size:clamp(20px,2.2vw,26px);display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
 .bsec>h3 .nn{font:800 14px var(--hf);color:var(--s)}
 .bsec>p.ld{color:var(--mute);max-width:72ch;margin:0 0 14px}
@@ -529,14 +529,14 @@
 .hbar{display:flex;align-items:center;gap:8px;margin:4px 0}.hbar span{width:9em;flex:none;font-size:.9em}.hbar i{height:1.3em;border-radius:4px;display:block}
 @media(max-width:700px){.pres{grid-template-columns:1fr}.slide{aspect-ratio:auto;min-height:80vh}.slide .body{grid-template-columns:1fr;font-size:13px}.slide .ph{min-height:180px}}
 </style>
-<section id="v-presentasi" class="view" data-mode="home"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Pilih format paparan: presentasi interaktif bertema ITB, presentasi berbasis grafik dan data, atau perhitungan keuangan Bab 11 langkah demi langkah. Semuanya punya mode presenter.</p></div></header><div class="band">
+<section id="v-presentasi" class="view" data-mode="home"><header class="pb" style="--img:url(img/pabrik-senja.webp);--pos:center 60%"><div class="band"><span class="eye">Modul B · Presentasi</span><h2>Paparan Bagian D: studi kelayakan Bab 1–13</h2><p>Pilih format paparan: presentasi interaktif bertema ITB, atau presentasi berbasis grafik dan data. Keduanya punya mode presenter. Perhitungan keuangan langkah demi langkah kini ada di Bab 11.</p></div></header><div class="band">
 <style>
 .pmode{display:none}
 #v-presentasi[data-mode="home"] .ppt,#v-presentasi[data-mode="home"] .keu,#v-presentasi[data-mode="home"] .itb{display:none}
 #v-presentasi:not([data-mode="home"]) .phome{display:none}
 #v-presentasi[data-mode="itb"] .ppt,#v-presentasi[data-mode="itb"] .keu{display:none}
 #v-presentasi:not([data-mode="itb"]) .itb{display:none}
-.phome{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:6px 0 4px}
+.phome{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:6px 0 4px}
 @media(max-width:900px){.phome{grid-template-columns:1fr}}
 .pcard{position:relative;text-align:left;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:0;overflow:hidden;cursor:pointer;color:inherit;font:inherit;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;display:flex;flex-direction:column;animation:pcIn .7s cubic-bezier(.2,.8,.2,1) both}
 .pcard:nth-child(2){animation-delay:.1s}.pcard:nth-child(3){animation-delay:.2s}
@@ -605,11 +605,6 @@
 <div class="phome" id="pHome">
 <button class="pcard" data-m="ppt" style="--c1:#143f86;--c2:#0b2149;--ac:#f2b632"><div class="art tz" id="pTz"><div class="tzs"><img src="img/ipt/19.webp" alt="" loading="lazy" class="on"><img src="img/ipt/20.webp" alt="" loading="lazy" class=""><img src="img/ipt/23.webp" alt="" loading="lazy" class=""><img src="img/ipt/27.webp" alt="" loading="lazy" class=""><img src="img/ipt/34.webp" alt="" loading="lazy" class=""><img src="img/ipt/37.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0b2149"/></svg></span><span class="bd">20 slide</span><span class="tzc" id="pTzC">Slide 19 · Studi Kelayakan Pabrik Metanol 1 Mtpa</span></div><div class="tx"><span class="no">01</span><h3>Interactive Presentation</h3><p>Dek resmi bertema ITB: output ALP dan studi kelayakan Bab 1–13, dengan mode presenter, catatan pembicara, dan tautan ke menu terkait.</p><span class="go">Mulai presentasi →</span></div></button>
 <button class="pcard" data-m="itb" style="--c1:#0f4a5f;--c2:#0b2149;--ac:#6fd0ff"><div class="art tz" id="pTz2"><div class="tzs"><img src="img/gdt/02.webp" alt="" loading="lazy" class="on"><img src="img/gdt/03.webp" alt="" loading="lazy" class=""><img src="img/gdt/07.webp" alt="" loading="lazy" class=""><img src="img/gdt/14.webp" alt="" loading="lazy" class=""><img src="img/gdt/16.webp" alt="" loading="lazy" class=""><img src="img/gdt/18.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true" style="background:#6fd0ff;box-shadow:0 0 0 0 rgba(111,208,255,.6)"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0b2149"/></svg></span><span class="bd">19 slide</span><span class="tzc" id="pTzC2">Slide 2 · Layak bersyarat</span></div><div class="tx"><span class="no">02</span><h3>Graphic and Data Based Presentation</h3><p>Satu slide per bab, penuh grafik dan angka: impor 68%, matriks NPV gas × netback, heat map risiko, empat skenario, dan Opsi D.</p><span class="go">Mulai presentasi →</span></div></button>
-<button class="pcard" data-m="keu" style="--c1:#1d4a2c;--c2:#0b2149;--ac:#7fe08b"><div class="art"><svg viewBox="0 0 360 200" aria-hidden="true"><line x1="24" y1="100" x2="340" y2="100" stroke="rgba(255,255,255,.4)"/>
-<g><rect class="pa-bar" x="30" y="100" width="10" height="24" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.0s"/><rect class="pa-bar" x="44" y="100" width="10" height="54" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.06s"/><rect class="pa-bar" x="58" y="100" width="10" height="42" rx="2" fill="#e5484d" style="transform-origin:top;animation-delay:0.12s"/><rect class="pa-bar" x="72" y="90" width="10" height="10" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.18s"/><rect class="pa-bar" x="86" y="82" width="10" height="18" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.24s"/><rect class="pa-bar" x="100" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.3s"/><rect class="pa-bar" x="114" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.36s"/><rect class="pa-bar" x="128" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.42s"/><rect class="pa-bar" x="142" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.48s"/><rect class="pa-bar" x="156" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.54s"/><rect class="pa-bar" x="170" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.6s"/><rect class="pa-bar" x="184" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.6599999999999999s"/><rect class="pa-bar" x="198" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.72s"/><rect class="pa-bar" x="212" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.78s"/><rect class="pa-bar" x="226" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.84s"/><rect class="pa-bar" x="240" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.8999999999999999s"/><rect class="pa-bar" x="254" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:0.96s"/><rect class="pa-bar" x="268" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.02s"/><rect class="pa-bar" x="282" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.08s"/><rect class="pa-bar" x="296" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.14s"/><rect class="pa-bar" x="310" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.2s"/><rect class="pa-bar" x="324" y="78" width="10" height="22" rx="2" fill="#3daa4a" style="transform-origin:bottom;animation-delay:1.26s"/></g>
-<path class="pa-ln" d="M35 124 L49 154 L63 176 L77 172 L91 166 L105 158 L119 151 L133 143 L147 136 L161 128 L175 121 L189 113 L203 106 L217 98 L231 91 L245 83 L259 76 L273 68 L287 61 L301 53 L315 46" fill="none" stroke="#f5b700" stroke-width="3" stroke-linecap="round"/>
-<g transform="translate(250 150)"><rect x="-6" y="-20" width="96" height="40" rx="10" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.2)"/><text x="42" y="-3" text-anchor="middle" font-size="11" fill="#c9d7ee">NPV @10%</text><text class="pa-pulse" x="42" y="13" text-anchor="middle" font-size="14" font-weight="800" fill="#ff8a8d">−US$345 jt</text></g>
-<text x="30" y="26" font-size="12" font-weight="700" fill="#fff">CAPEX → FCF → NPV · IRR · Impas</text></svg></div><div class="tx"><span class="no">03</span><h3>Perhitungan Keuangan</h3><p>Berdasarkan Bab 11: sebelas langkah dari CAPEX, pendapatan, dan biaya sampai NPV −US$345 jt, IRR 5,41%, dan titik impas.</p><span class="go">Mulai perhitungan →</span></div></button>
 </div>
 <button class="btn pback" id="pBack" style="display:none">← Menu presentasi</button>
 <div class="itb">
@@ -638,7 +633,7 @@
 </div>
 <script type="application/json" id="gdNotesData">["Pembuka: studi kelayakan pabrik metanol 1 juta ton per tahun berbasis gas bumi di kompleks PIM, KEK Arun.", "Jawaban singkat: layak bersyarat. Empat aspek layak, empat bersyarat, tiga belum: gas, keuangan, risiko. Semuanya bermuara pada kontrak gas dan offtake.", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]</script>
 </div>
-<div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="ppt" role="tab">Dek PPT</button><button class="btn" data-m="keu" role="tab">Perhitungan Keuangan Bab 11</button></div>
+<div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="ppt" role="tab">Dek PPT</button></div>
 <div class="keu" id="keuwrap">
 <div class="kst" id="kSteps" aria-label="Langkah perhitungan"></div>
 <article class="kscene" id="kScene" aria-live="polite"></article>

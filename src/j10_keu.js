@@ -112,12 +112,12 @@
  $('#kReset').onclick=()=>{t0=Date.now()};
  $('#kFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#keuwrap').requestFullscreen()}catch(e){$('#kFull').textContent='Tidak didukung'}};
  let sx=null;$('#kScene').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});$('#kScene').addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)to(cur+(d<0?1:-1));sx=null});
- document.addEventListener('keydown',e=>{if(!sec.classList.contains('act')||sec.dataset.mode!=='keu'||e.target.matches('input,textarea'))return;
+ document.addEventListener('keydown',e=>{if(!$('#keuwrap').closest('.view.act')||e.target.matches('input,textarea'))return;
   if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();to(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();to(cur-1)}else if(e.key==='p'||e.key==='P')$('#kPresB').click();else if(e.key==='f'||e.key==='F')$('#kFull').click()});
  function setMode(m){sec.dataset.mode=m;$('#pBack').style.display=m==='home'?'none':'';$$('#pMode .btn').forEach(x=>x.classList.toggle('on',x.dataset.m===m));if(m==='keu')draw();else if(m==='ppt')setTimeout(()=>window.dispatchEvent(new Event('resize')),30);if(m!=='home')sec.scrollIntoView({block:'start'})}
  sec.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||!sec.contains(b))return;setMode(b.dataset.m)});
  $('#pBack').onclick=()=>setMode('home');
- onShow.presentasiHome=setMode;
+ onShow.presentasiHome=setMode;onShow['bab-11']=()=>draw();
  (()=>{const im=[...document.querySelectorAll('#pTz img')],cap=['Slide 18 · Pembuka','Slide 19 · Impor metanol tinggi, pasar berisiko jenuh','Slide 32 · Bontang unggul skor, PIM punya dokumen gas','Slide 47 · Kelayakan PIM bergantung pada harga kontrak','Slide 49 · Perencanaan skenario 2026–2031','Slide 51 · Rekomendasi dan gerbang keputusan 2027'];if(!im.length)return;let k=0;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   setInterval(()=>{if(sec.dataset.mode!=='home'||!sec.classList.contains('act'))return;const a=im[k];k=(k+1)%im.length;a.classList.remove('on');a.classList.add('out');const b=im[k];b.classList.remove('out');b.classList.add('on');setTimeout(()=>a.classList.remove('out'),900);$('#pTzC').textContent=cap[k]},2600)})();

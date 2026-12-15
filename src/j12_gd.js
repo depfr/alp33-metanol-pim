@@ -15,7 +15,7 @@
    [cur+1,cur-1].forEach(k=>{if(k>=1&&k<=N){const i=new Image();i.src=src(k)}})}
   q('[data-n]').onclick=q('[data-r]').onclick=()=>show(cur+1);q('[data-p]').onclick=q('[data-l]').onclick=()=>show(cur-1);
   q('[data-th]').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
-  q('[data-go]').onclick=()=>{const t=q('[data-go]').dataset.t;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(t==='keu'){go('presentasi');const b=document.querySelector('#pMode [data-m="keu"]');if(b)b.click()}else if(t==='simulator')go('simulator',{gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0});else go(t)};
+  q('[data-go]').onclick=()=>{const t=q('[data-go]').dataset.t;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(t==='keu')go('keu');else if(t==='simulator')go('simulator',{gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0});else go(t)};
   q('[data-pres]').onclick=()=>{q('[data-presp]').classList.toggle('on');q('[data-pres]').classList.toggle('on');if(!tm){t0=Date.now();tm=setInterval(()=>{const s=(Date.now()-t0)/1000|0;q('[data-time]').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000)}};
   q('[data-reset]').onclick=()=>{t0=Date.now()};
   q('[data-full]').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await R.requestFullscreen()}catch(e){q('[data-full]').textContent='Tidak didukung'}};

@@ -1,23 +1,20 @@
-/* ===== Modul interaktif di dalam halaman bab: Peta 3D (Bab 7), Risiko (Bab 11), Strategic Thinking (Bab 13) =====
-   Bagian modul dipindah utuh ke halaman bab, jadi semua ID dan logika modul tetap sama. */
+/* ===== Halaman bab yang isinya langsung modul interaktif =====
+   Bab 7 = Peta 3D, Bab 11 = Perhitungan Keuangan, Bab 12 = Simulator Risiko, Bab 13 = Strategic Thinking.
+   Dashboard bab diganti; judul bab dan navigasi sebelumnya/berikutnya tetap. Modul dipindah utuh, jadi ID dan logikanya sama. */
 (()=>{
- const EMB=[[7,'peta','Peta 3D interaktif','Jelajahi koridor gas, rute kapal, dan tapak PIM dalam tiga dimensi.'],
-  [11,'risiko','Simulator risiko','20 risiko, heat map sebelum dan sesudah mitigasi, skenario, dan Monte Carlo atas model arus kas Bab 11.'],
-  [13,'strategi','Strategic Thinking','Tujuh I, lingkar R1/B1, bobot multikriteria opsi A–D, dan peta jalan menuju gerbang 2027.']];
- for(const[n,m,judul,lead]of EMB){
-  const bab=document.getElementById('v-bab-'+n),mod=document.getElementById('v-'+m);if(!bab||!mod)continue;
-  const band=bab.querySelector(':scope>.band'),nav=band&&band.querySelector('.bnav');if(!band)continue;
-  const h=mod.querySelector('header.pb'),eye=h&&h.querySelector('.eye'),h2=h&&h.querySelector('h2'),p=h&&h.querySelector('p');
-  const w=document.createElement('section');w.className='bsec embw';w.id='emb-'+m;
-  w.innerHTML=`<div class="emb-hd"><span class="emb-tag">Modul interaktif</span><h3>${judul}</h3><p class="ld">${h2?`<b>${h2.textContent}</b> `:''}${p?p.textContent:lead}</p></div>`;
-  mod.classList.remove('view');mod.classList.add('emb');w.appendChild(mod);
-  band.insertBefore(w,nav||null);
-  const toc=band.querySelector('.btoc');
-  if(toc)toc.insertAdjacentHTML('afterbegin',`<button class="emb-go" data-scroll="emb-${m}">★ ${judul}</button>`);
+ const EMB=[[7,'#v-peta','emb-peta'],[11,'#keuwrap','emb-keu'],[12,'#v-risiko','emb-risiko'],[13,'#v-strategi','emb-strategi']];
+ for(const[n,sel,id]of EMB){
+  const bab=document.getElementById('v-bab-'+n),mod=document.querySelector(sel);if(!bab||!mod)continue;
+  const hero=bab.querySelector(':scope>header.pb'),nav=bab.querySelector('.bnav');
+  // judul & ringkasan modul dipakai di sampul bab; label tetap menyebut nomor bab
+  const mh=mod.matches('section')?mod.querySelector(':scope>header.pb'):null;
+  if(hero&&mh){const eye=hero.querySelector('.eye'),h2=hero.querySelector('h2'),p=hero.querySelector('p'),mh2=mh.querySelector('h2'),mp=mh.querySelector('p');
+   if(eye)eye.textContent=eye.textContent.split(' · ').slice(0,2).join(' · ');if(h2&&mh2)h2.textContent=mh2.textContent;if(p&&mp)p.textContent=mp.textContent}
+  const w=document.createElement('div');w.id=id;w.className='embp';
+  if(mod.matches('section')){mod.classList.remove('view');mod.classList.add('emb');w.appendChild(mod)}
+  else{const band=document.createElement('div');band.className='band';band.appendChild(mod);w.appendChild(band)}
+  const tail=document.createElement('div');tail.className='band';if(nav)tail.appendChild(nav);
+  bab.replaceChildren(...[hero,w,tail].filter(Boolean));
  }
- // Bab 12 membahas risiko: arahkan ke simulator risiko yang kini ada di Bab 11
- const b12=document.querySelector('#v-bab-12 .btoc');
- if(b12)b12.insertAdjacentHTML('afterbegin',`<button class="emb-go" data-go="risiko">★ Simulator risiko (di Bab 11) →</button>`);
- // terapkan ulang tampilan aktif sekarang modul sudah pindah
  show(location.hash.slice(1)||'beranda');
 })();
