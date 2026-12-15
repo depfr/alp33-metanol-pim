@@ -22,11 +22,11 @@
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
 
- /* ---------- Empat skenario Bab 12 (Tabel 12.9 V41): tanpa dan dengan PPh 10 tahun ---------- */
- const PT=[[6.5,450],[6.5,360],[9,450],[9,360]];
- $('#plans').innerHTML=DATA.skenario.map((s,i)=>`<button class="plan" data-p="${i}" style="border-color:${s.c}55"><b style="color:${s.c}">${s.nama}</b><span class="q">${s.kode}</span><small>Tanpa insentif</small><span class="n" style="font-size:16px;color:${s.npv.includes('+')?'#7fe08b':'#ff8a8d'}">${s.npv}</span><small>Dengan PPh 10 th</small><span class="n" style="font-size:16px;color:${s.npvK.includes('+')?'#7fe08b':'#ff8a8d'}">${s.npvK}</span><small>IRR ${s.irr} → ${s.irrK} · impas ${s.be} → ${s.beK}</small></button>`).join('');
- $('#plans').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=DATA.skenario[+b.dataset.p];Object.assign(S,{...BASE,gas:s.gas,nb:s.nb,kek:true});$$('.plan').forEach(x=>x.classList.toggle('on',x===b));$('#scenTxt').textContent='';sync();
-  const m=model(P());$('#planOut').innerHTML=`<b style="color:${s.c}">${s.nama}</b> dengan pembebasan PPh 10 tahun. Laporan: NPV <b>${s.npvK}</b> jt (IRR ${s.irrK}). Simulator kini di gas US$${fmt(s.gas,1)} dan netback US$${s.nb}/t: NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}. Pembebasan PPh hanya berlaku bila tapak di dalam delineasi KEK Arun (R19) dan proyek punya laba kena pajak.`};
+ /* ---------- Empat skenario Bab 12: Tabel 12.9 V41 (tanpa insentif vs dengan PPh 10 tahun) ---------- */
+ $('#plans').innerHTML=tabel129({klik:true});
+ $('#plans').onclick=e=>{const tr=e.target.closest('[data-t9]');if(!tr)return;const s=DATA.skenario[+tr.dataset.t9],k=!!e.target.closest('td.t9f.k');
+  Object.assign(S,{...BASE,gas:s.gas,nb:s.nb,kek:k});$$('#plans tr').forEach(x=>x.classList.toggle('on',x===tr));$('#scenTxt').textContent='';sync();
+  const m=model(P());$('#planOut').innerHTML=`<b style="color:${s.c}">${s.nama}</b> ${k?'dengan pembebasan PPh 10 tahun':'tanpa insentif'}. Tabel 12.9: NPV <b>${k?s.npvK:s.npv}</b> jt${(k?s.irrK:s.irr)?` / IRR ${k?s.irrK:s.irr}`:''}. Simulator diterapkan pada satu titik (gas US$${fmt(s.gas,1)}, netback US$${s.nb}/t): NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}. Ketuk kolom "tanpa insentif" atau "dengan PPh" untuk berpindah.`};
 
  /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];
