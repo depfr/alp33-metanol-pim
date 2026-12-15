@@ -81,10 +81,9 @@ RISKS.forEach(r=>r.rpn=[r.pre[0]*r.pre[1],r.post[0]*r.post[1]]);
  $('#rkTog').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t==='KEK')R.kek=!R.kek;else R.on.has(t)?R.on.delete(t):R.on.add(t);wf()};
  $('#rkToSim').onclick=()=>go('simulator',{gas:7,nb:400,delay:0,stabil:900,capex:1050,kek:false,int:30,r:.1,life:25,ekspor:0,...R.combo});
  /* matriks 2x2 */
- const sk=DATA.skenario,q=i=>`<button class="q" data-q="${i}" style="border-top:5px solid ${sk[i].c}"><h4>${sk[i].nama}</h4><p class="mute">${sk[i].kode}</p><p>Tanpa insentif: <b>${sk[i].npv}</b> jt / IRR ${sk[i].irr}<br>Dengan PPh 10 th: <b>${sk[i].npvK}</b>${sk[i].irrK?' jt / IRR '+sk[i].irrK:''}</p><p>${sk[i].respons}</p></button>`;
- $('#mx').innerHTML=`<div class="yl"><span>Gas mahal/langka</span><span>Gas terjamin</span></div>${q(0)}${q(1)}<div class="yl" style="display:none"></div>${q(2)}${q(3)}<div></div><div class="xl"><span>Pasar ketat</span><span>Pasar kelebihan pasokan →</span></div>`;
- $('#mx .yl').style.gridRow='1/3';
- $('#mx').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const s=sk[+b.dataset.q];go('simulator',{gas:s.gas,nb:s.nb,delay:0,stabil:900,capex:1050,kek:false,int:30,r:.1,life:25,ekspor:0})};
+ const sk=DATA.skenario;
+ $('#mx').innerHTML=skenario2x2({klik:true});
+ $('#mx').onclick=e=>{const b=e.target.closest('[data-q2]');if(!b)return;const s=sk[+b.dataset.q2];go('simulator',{gas:s.gas,nb:s.nb,delay:0,stabil:900,capex:1050,kek:b.dataset.k==='1',int:30,r:.1,life:25,ekspor:0})};
  /* KRI */
  const K=[['PJBG & surat alokasi ESDM','Pengadaan gas'],['Harga gas kontrak vs US$6,5','Pengadaan gas / Keuangan'],['Harga metanol CFR ASEAN vs impas','Komersial / Keuangan'],['Deviasi kurva S EPC','Direktur proyek']];
  const KS=[1,2,1,0],COL=['#3daa4a','#f5b700','#e5484d'],TX=['Aman','Waspada','Kritis'];

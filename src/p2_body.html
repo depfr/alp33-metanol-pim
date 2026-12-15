@@ -673,6 +673,30 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .tor .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;align-items:center;gap:8px;margin:7px 0;font-size:13.5px}
 .tor .t{position:relative;height:26px;background:rgba(255,255,255,.04);border-radius:5px}
 .tor .t i{position:absolute;top:3px;bottom:3px;border-radius:3px}.tor .t em{position:absolute;top:4px;font-style:normal;font-size:11.5px;white-space:nowrap}
+.q2w{container-type:inline-size}
+.q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
+.q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
+.q2g{display:grid;grid-template-columns:30px repeat(2,minmax(0,1fr));gap:12px}
+.q2y{display:flex;align-items:center;justify-content:center}.q2y span{writing-mode:vertical-rl;transform:rotate(180deg);font:800 13px var(--hf);letter-spacing:.14em;text-transform:uppercase;color:#9fb0cc;white-space:nowrap}
+.q2x{padding-left:42px;display:flex;justify-content:center;gap:28px;font:700 13.5px var(--hf);color:#d6e0f0}.q2x b{letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.q2c{border-radius:18px;padding:16px 18px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,#14284f),#10224a 70%);display:flex;flex-direction:column;min-width:0}
+.q2c h4{margin:0 0 6px;font:800 22px var(--hf);color:var(--c)}
+.q2k{display:none;margin:-2px 0 6px;font:700 11.5px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:#9fb0cc}
+.q2s{margin:0 0 10px;font-size:13.5px;color:#d6e0f0}.q2s b{color:#fff}
+.q2v{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.q2n{padding:4px 10px 4px 0;min-width:0}.q2n.k{border-left:1.5px solid rgba(255,255,255,.18);padding-left:12px}
+.q2n small{display:block;font-size:11.5px;color:#9fb0cc;white-space:nowrap}.q2n b{display:block;font:800 min(30px,max(15px,calc((100cqi - 380px)/34)))/1.15 var(--hf);margin:4px 0;white-space:nowrap}
+.q2n span{font-size:12.5px;color:#d6e0f0}.q2n em{display:block;font-style:normal;font-size:11px;color:#ffb3b5;margin-top:3px}
+.q2n[role=button]{cursor:pointer;border-radius:10px}.q2n[role=button]:hover,.q2n.on{background:rgba(245,183,0,.12)}
+.q2a{margin:auto 0 0;padding-top:10px;font:700 14.5px var(--hf);color:#fff}
+.q2t{border-radius:18px;padding:18px;background:rgba(255,255,255,.05);border:1px solid rgba(239,122,100,.45);display:flex;flex-direction:column;gap:14px}
+.q2t h5{margin:0;font:800 14px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:#d6e0f0}
+.q2u p{margin:0 0 8px;font-size:14px}.q2p{display:block;text-align:center;border-radius:99px;padding:8px 10px;font:800 13px var(--hf);letter-spacing:.04em;text-transform:uppercase;color:#1a1300}
+.q2u small{display:block;margin-top:6px;font-size:12px;color:#9fb0cc}
+@container (max-width:1060px){.q2{grid-template-columns:1fr}.q2t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.q2t h5{grid-column:1/-1}.q2n b{font-size:min(28px,max(15px,calc((100cqi - 70px)/36)))}}
+
+@container (max-width:600px){.q2g{grid-template-columns:1fr}.q2y{display:none}.q2x{padding-left:0;font-size:12px;gap:12px}.q2k{display:block}.q2t{grid-template-columns:1fr}
+ .q2g .q2c:nth-of-type(1){order:2}.q2g .q2c:nth-of-type(2){order:1}.q2g .q2c:nth-of-type(3){order:4}.q2g .q2c:nth-of-type(4){order:3}.q2n b{font-size:min(26px,max(15px,calc((100cqi - 70px)/18)))}}
 .t9w{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .t9{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
 .t9 th,.t9 td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:center;vertical-align:top}
@@ -726,8 +750,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="res" id="simRes"></div>
 <div class="insight" id="simIns"></div>
 
-<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Hasil indikatif kelayakan per skenario (Tabel 12.9)</h3><span class="src">Ketuk kolom NPV untuk menerapkan ke simulator</span></div>
-<div id="plans" style="margin-top:10px"></div><div class="insight" id="planOut" style="margin-top:10px;font-size:14px">Ketuk sel NPV "tanpa insentif" atau "dengan pembebasan PPh 10 tahun" pada salah satu skenario untuk menerapkannya ke simulator.</div>
+<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Hanya Jalan Mulus yang bisa bernilai positif</h3><span class="src">Empat skenario 2026–2031 dari persilangan gas × pasar · Tabel 12.9</span></div>
+<div id="plans" style="margin-top:10px"></div><div class="insight" id="planOut" style="margin-top:10px;font-size:14px">Ketuk angka NPV "tanpa insentif" atau "bebas PPh 10 th" pada salah satu skenario untuk menerapkannya ke simulator.</div>
 </div>
 
 <div class="card" id="lvCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan semua pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus acuan</button></div></div>
@@ -810,7 +834,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Kekuatan pendorong hingga 2031 (Gambar 12.2, Tabel 12.6)</h3><span class="src">Ketuk titik untuk rinciannya</span></div>
 <div class="two" style="margin-top:8px"><div class="fig" id="dfFig" style="min-height:330px"><svg id="dfSvg"></svg></div><div id="dfTxt" class="insight" style="align-self:start"></div></div></div>
 <div class="two" style="margin-top:16px">
-<div class="card"><h3>Matriks skenario 2031 (Tabel 12.7, 12.9, 12.11)</h3><div class="mx" id="mx"></div></div>
+<div class="card"><h3>Matriks skenario 2031 (Tabel 12.7, 12.9, 12.11)</h3><div id="mx"></div></div>
 <div class="card"><h3>Rambu peringatan (KRI)</h3><p class="mute" style="font-size:14px;margin-top:0">Klik lampu untuk mengubah status (hijau → kuning → merah). Pemilik dan indikator mengikuti Tabel 12.5.</p><div class="kri" id="kri"></div><div class="insight" id="kriOut" style="margin-top:12px"></div></div>
 </div>
 <div class="card" style="margin-top:16px" id="scDet"></div>
@@ -904,7 +928,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="card stsec" id="st-imag" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">2 · Imagination: model lingkar sebab-akibat (Gambar 13.2)</h3><div class="seg" id="cldMode" style="margin:0;min-width:min(100%,420px)"><button class="btn on" data-v="r1">R1 mesin kontrak</button><button class="btn" data-v="b1">B1 rem pasokan</button><button class="btn" data-v="d">Efek opsi D</button></div></div>
 <div class="two" style="margin-top:8px"><div style="overflow-x:auto"><svg class="cld" id="cld" style="min-width:560px;max-width:none"></svg></div><div id="cldT" class="insight" style="align-self:start"></div></div></div>
 
-<div class="card" style="margin-top:16px"><h3>Empat skenario dari persilangan sumbu gas dan pasar (Gambar 13.3)</h3><div id="stScen" class="row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px"></div><p class="src">Model Bab 11 pada CAPEX US$1.050 jt tanpa insentif pajak, diskonto 10%. Kasus dasar NPV −US$345 jt, IRR 5,41%. Rentang +US$215 jt sampai −US$1.298 jt: sumbu gas paling menentukan.</p></div>
+<div class="card" style="margin-top:16px"><h3>Empat skenario dari persilangan sumbu gas dan pasar (Gambar 13.3)</h3><div id="stScen"></div><p class="src">Model Bab 11 pada CAPEX US$1.050 jt tanpa insentif pajak, diskonto 10%. Kasus dasar NPV −US$345 jt, IRR 5,41%. Rentang +US$215 jt sampai −US$1.298 jt: sumbu gas paling menentukan.</p></div>
 
 <div class="card stsec" id="st-integ" style="margin-top:16px"><h3>3 · Integration: empat opsi strategis (Tabel 13.2)</h3><div style="overflow-x:auto"><table class="ft wr" id="stOpt"></table></div></div>
 
