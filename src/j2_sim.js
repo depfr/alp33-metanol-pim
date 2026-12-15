@@ -22,13 +22,28 @@
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
 
- /* ---------- Empat skenario Bab 12: Tabel 12.9 V41 (tanpa insentif vs dengan PPh 10 tahun) ---------- */
- $('#plans').innerHTML=skenario2x2({klik:true});
- const ap=el=>{const s=DATA.skenario[+el.dataset.q2],k=el.dataset.k==='1';
-  Object.assign(S,{...BASE,gas:s.gas,nb:s.nb,kek:k});$$('#plans .q2n').forEach(x=>x.classList.toggle('on',x===el));$('#scenTxt').textContent='';sync();
-  const m=model(P());$('#planOut').innerHTML=`<b style="color:${s.c}">${s.nama}</b> ${k?'dengan pembebasan PPh 10 tahun':'tanpa insentif'}. Tabel 12.9: NPV <b>${k?s.npvK:s.npv}</b> jt${(k?s.irrK:s.irr)?` / IRR ${k?s.irrK:s.irr}`:''}. Simulator diterapkan pada satu titik (gas US$${fmt(s.gas,1)}, netback US$${s.nb}/t): NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}.`};
- $('#plans').onclick=e=>{const el=e.target.closest('[data-q2]');if(el)ap(el)};
- $('#plans').onkeydown=e=>{const el=e.target.closest('[data-q2]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();ap(el)}};
+ /* ---------- Checklist kriteria → Tabel 12.9 (V41) ---------- */
+ const num=t=>(t||'').replace(/\./g,'').replace(/−/g,'-').match(/[+-]?\d+(?:,\d+)?/g)?.map(x=>+x.replace(',','.'))||[];
+ function ck(){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
+  const G=gt?[6,6.5]:[9,9],N=pk?[450,480]:[300,360],base={...BASE,kek,delay:del?2:0,stabil:del?800:900};
+  const pts=[];for(const g of G)for(const n of N){const m=model({...base,gas:g,nb:n});pts.push({g,n,npv:m.npv,ir:irr(m.cf)})}
+  pts.sort((a,b)=>a.npv-b.npv);const lo=pts[0],hi=pts[pts.length-1];
+  const be=G.map(g=>impas({...base,gas:g})),beTxt=[...new Set(be.map(v=>fmt(v)))].join('–');
+  const s=DATA.skenario.find(x=>x.nama===(gt?(pk?'Jalan Mulus':'Pasar Sesak'):(pk?'Terganjal Gas':'Terdampar')));
+  const ref=del?(kek?s.extraK:s.extra):(kek?s.npvK+(s.irrK?' / '+s.irrK:''):s.npv+' / '+s.irr);
+  const r0=Math.round(lo.npv),r1=Math.round(hi.npv),same=kek&&s.nama==='Terdampar',refN=same?(del?s.extra:s.npv):ref,rn=num((refN||'').replace(/^bila COD mundur 2 th & utilisasi 80%: /,'').split(' / ')[0]);
+  const cocok=rn.length>=2&&Math.abs(rn[0]-r0)<=1&&Math.abs(rn[1]-r1)<=1;
+  const sgn=v=>(v>=0?'+':'−')+fmt(Math.abs(v));const neg=x=>isNaN(x)||x<0;
+  const irrTxt=neg(lo.ir)&&neg(hi.ir)?'negatif':neg(lo.ir)?`negatif s.d. ${fmt(hi.ir*100,1)}%`:`${fmt(lo.ir*100,1)}–${fmt(hi.ir*100,1)}%`;
+  $('#ckOut').innerHTML=`<div class="ckr" style="--c:${s.c}"><span class="k">${s.kode}${kek?' · bebas PPh 10 th':' · tanpa insentif'}${del?' · COD mundur 2 th, utilisasi 80%':''}</span><h4>${s.nama}</h4>
+   <div class="ckn"><div><small>NPV 10% (juta US$)</small><b style="color:${hi.npv>=0?(lo.npv>=0?'#8bd66a':'#f2b75a'):'#ef7a64'}">${r0===r1?sgn(lo.npv):sgn(lo.npv)+' s.d. '+sgn(hi.npv)}</b><span>terendah: gas ${fmt(lo.g,1)}, netback ${lo.n} · tertinggi: gas ${fmt(hi.g,1)}, netback ${hi.n}</span></div>
+    <div><small>IRR proyek</small><b>${irrTxt}</b><span>ambang FID 10% nominal USD</span></div>
+    <div><small>Netback impas (US$/t)</small><b>${beTxt}</b><span>pada gas ${G[0]===G[1]?fmt(G[0],1):fmt(G[0],1)+'–'+fmt(G[1],1)}</span></div></div>
+   <p class="ckm">${ref||same?`Tabel 12.9: <b>${same?'Tidak berubah: tidak ada laba kena pajak selama masa pembebasan'+(del?' ('+s.extra.replace(/^bila COD mundur 2 th & utilisasi 80%: /,'')+')':''):ref.replace(/^bila COD mundur 2 th & utilisasi 80%: /,'')}</b> ${cocok||same?'<span class="ok">✓ sama dengan model</span>':'<span class="nt">berbeda dari model</span>'}`:`<span class="nt">Kombinasi ini tidak tercantum di Tabel 12.9</span>; angka di atas adalah perhitungan model Bab 11 dengan cara yang sama.`} · Respons: ${s.respons}</p>
+   <div class="ckb"><button class="btn" data-ap="lo">Terapkan titik terendah ke simulator</button><button class="btn pri" data-ap="hi">Terapkan titik tertinggi</button></div></div>`;
+  $('#ckOut').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const p=b.dataset.ap==='lo'?lo:hi;Object.assign(S,{...base,gas:p.g,nb:p.n});sync();$('#v-simulator header.pb, #simLight')&&document.getElementById('simLight').scrollIntoView({behavior:'smooth',block:'center'})};
+ }
+ $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck()});ck();
 
  /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];

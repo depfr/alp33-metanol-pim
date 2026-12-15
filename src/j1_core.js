@@ -46,7 +46,7 @@ function model({gas=7,nb=400,capex=1050,kek=false,delay=0,stabil=900,int=30,r=.1
  const dep=capex/20;let wcPrev=0;const rows=[];
  const nbEff=nb*(1-ekspor)+nbEx*ekspor;
  for(let y=1;y<=life;y++){
-  const v=y===1?700:y===2?850:stabil;
+  const v=y===1?700*stabil/900:y===2?850*stabil/900:stabil; // rampa ikut utilisasi (Tabel 12.9: COD mundur & utilisasi 80%)
   const rev=v*nbEff/1000;
   const opex=v*(gas*int+35)/1000+30;
   const ebitda=rev-opex;
@@ -66,7 +66,7 @@ function irr(cf){let lo=-.5,hi=.5;if(npvAt(cf,lo)*npvAt(cf,hi)>0)return NaN;for(
 function impas(p){let lo=200,hi=900;for(let i=0;i<60;i++){const m=(lo+hi)/2;model({...p,nb:m}).npv<0?lo=m:hi=m}return(lo+hi)/2}
 function payback(cf){let c=0;for(let t=0;t<cf.length;t++){const p=c;c+=cf[t];if(c>=0&&t>0)return t-1+(-p)/cf[t]}return NaN}
 /* uji wajib: angka Bab 11 V41 */
-(()=>{const T=[[{},-345.00],[{kek:true},-287.61],[{capex:1100},-386.05],[{capex:945},-258.80],[{gas:6.3},-237.43],[{nb:440},-142.00],[{life:20},-378.31],[{gas:6,nb:480},214.68],[{gas:9,nb:480},-246.33],[{nb:450,kek:true},14.39],[{kek:2},-326.7],[{nb:450,kek:2},-57.6],[{gas:6.5,nb:450,kek:true},105.7],[{gas:6.5,nb:452.84},0],[{nb:467.98},0]];
+(()=>{const T=[[{},-345.00],[{kek:true},-287.61],[{capex:1100},-386.05],[{capex:945},-258.80],[{gas:6.3},-237.43],[{nb:440},-142.00],[{life:20},-378.31],[{gas:6,nb:480},214.68],[{gas:9,nb:480},-246.33],[{nb:450,kek:true},14.39],[{kek:2},-326.7],[{nb:450,kek:2},-57.6],[{gas:6.5,nb:450,kek:true},105.7],[{gas:6.5,nb:452.84},0],[{gas:9,nb:450,delay:2,stabil:800},-559],[{gas:9,nb:480,delay:2,stabil:800,kek:true},-400],[{gas:9,nb:360,delay:2,stabil:800},-946],[{nb:467.98},0]];
  T.forEach(([p,e])=>{const v=model(p).npv;console.log((Math.abs(v-e)<=.5?'LULUS':'GAGAL'),JSON.stringify(p),v.toFixed(2),'harapan',e)});
  console.log('IRR kasus dasar',(irr(model().cf)*100).toFixed(2)+'% (harapan 5,41%)')})();
 
