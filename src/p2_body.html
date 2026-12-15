@@ -707,6 +707,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .ck4c.on{outline:3px solid var(--y);outline-offset:1px}.ck4c b{font:800 16px var(--hf);color:var(--c)}.ck4c small{font-size:11.5px;color:#9fb0cc}
 .ck4c strong{font:800 18px var(--hf);margin-top:4px}.ck4c span{font-size:12.5px;color:#d6e0f0}.ck4c em{font-style:normal;font-size:12px;color:#8fe0a0;font-weight:700}
 @media(max-width:1000px){.ck4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ck4{grid-template-columns:1fr}}
+#ckCard{container-type:inline-size}
+@container (max-width:760px){.ckg{grid-template-columns:1fr!important}.ckn{grid-template-columns:1fr!important}}
+@container (max-width:900px){.ck4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@container (max-width:440px){.ck4{grid-template-columns:1fr!important}}
+.cknote{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(245,183,0,.12);border:1px solid rgba(245,183,0,.4);font-size:14px;display:none}.cknote.on{display:block}
+@keyframes flashRes{0%{box-shadow:0 0 0 0 rgba(245,183,0,.0)}30%{box-shadow:0 0 0 4px rgba(245,183,0,.8)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
+.flash{animation:flashRes 1.2s ease}
 .q2w{container-type:inline-size}
 .q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
 .q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -763,6 +769,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .okb{font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px}.okb.y{background:rgba(61,170,74,.2);color:#8fe0a0}.okb.n{background:rgba(229,72,77,.2);color:#ffa1a4}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<div class="card" id="ckCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Uji kelayakan dengan checklist kriteria</h3><span class="src">Centang kriteria: pengaturan, NPV, dan lampu keputusan simulator di bawah langsung ikut berubah</span></div>
+<div class="ckg">
+ <fieldset class="ckf"><legend>Harga gas sampai pabrik</legend>
+  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$6,0–6,5/MMBtu (PJBG terikat)</small></span></label>
+  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$9,0/MMBtu (harga Andaman yang diberitakan)</small></span></label></fieldset>
+ <fieldset class="ckf"><legend>Pasar metanol</legend>
+  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$450–480/t (offtake di atas impas)</small></span></label>
+  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$300–360/t (rata-rata siklus)</small></span></label></fieldset>
+ <fieldset class="ckf"><legend>Kondisi tambahan</legend>
+  <label><input type="checkbox" id="ckKek"><span><b>Pembebasan PPh badan 10 tahun</b><small>Tapak di dalam delineasi KEK Arun (R19)</small></span></label>
+  <label><input type="checkbox" id="ckDel"><span><b>COD mundur 2 tahun, utilisasi 80%</b><small>Operasi Mei 2033, produksi stabil 800 ribu t/tahun</small></span></label></fieldset>
+</div>
+<div id="ckNote" class="cknote" aria-live="polite"></div><div id="ckOut"></div>
+<p class="src">Rentang dihitung pada empat sudut kisi (gas terendah/tertinggi × netback terendah/tertinggi) dengan CAPEX US$1.050 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5. Simulator memakai titik terendah kisi (mis. Jalan Mulus: gas US$6,5, netback US$450/t); tombol "Terapkan titik tertinggi" memindahkannya ke sudut terbaik.</p>
+<p id="scenTxt" hidden></p><div id="simScen" hidden></div><div id="plans" hidden></div><div id="planOut" hidden></div>
+</div>
+<div style="height:16px"></div>
 <div class="sim">
 <div class="card ctl">
 <h3>Asumsi model</h3>
@@ -784,22 +807,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="res" id="simRes"></div>
 <div class="insight" id="simIns"></div>
 
-<div class="card" id="ckCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Uji kelayakan dengan checklist kriteria</h3><span class="src">Hasil dihitung model Bab 11 dan dicocokkan dengan Tabel 12.9</span></div>
-<div class="ckg">
- <fieldset class="ckf"><legend>Harga gas sampai pabrik</legend>
-  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$6,0–6,5/MMBtu (PJBG terikat)</small></span></label>
-  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$9,0/MMBtu (harga Andaman yang diberitakan)</small></span></label></fieldset>
- <fieldset class="ckf"><legend>Pasar metanol</legend>
-  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$450–480/t (offtake di atas impas)</small></span></label>
-  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$300–360/t (rata-rata siklus)</small></span></label></fieldset>
- <fieldset class="ckf"><legend>Kondisi tambahan</legend>
-  <label><input type="checkbox" id="ckKek"><span><b>Pembebasan PPh badan 10 tahun</b><small>Tapak di dalam delineasi KEK Arun (R19)</small></span></label>
-  <label><input type="checkbox" id="ckDel"><span><b>COD mundur 2 tahun, utilisasi 80%</b><small>Operasi Mei 2033, produksi stabil 800 ribu t/tahun</small></span></label></fieldset>
-</div>
-<div id="ckOut"></div>
-<p class="src">Rentang dihitung pada empat sudut kisi (gas terendah/tertinggi × netback terendah/tertinggi) dengan CAPEX US$1.050 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5. Tombol "Terapkan" mengisi pengaturan simulator di atas.</p>
-<p id="scenTxt" hidden></p><div id="simScen" hidden></div><div id="plans" hidden></div><div id="planOut" hidden></div>
-</div>
 <div class="card" id="lvCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan semua pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus acuan</button></div></div>
 <p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus acuan (NPV −US$345 jt); grafik air terjun menjumlahkan pengungkit aktif secara berurutan.</p>
 <table class="lv stack" id="lvTab"><thead><tr><th>#</th><th>Pengungkit</th><th>Dampak sendiri</th><th>Siapa yang mengendalikan</th></tr></thead><tbody></tbody></table>

@@ -37,7 +37,7 @@
   const r0=Math.round(lo.npv),r1=Math.round(hi.npv),cocok=rn.length>=2&&Math.abs(rn[0]-r0)<=1&&Math.abs(rn[1]-r1)<=1;
   const irrTxt=neg(lo.ir)&&neg(hi.ir)?'negatif':neg(lo.ir)?`negatif s.d. ${fmt(hi.ir*100,1)}%`:`${fmt(lo.ir*100,1)}–${fmt(hi.ir*100,1)}%`;
   return {s,G,N,base,lo,hi,be,ref:ref?ref.replace(/^bila COD mundur 2 th & utilisasi 80%: /,''):'',cocok,irrTxt,npvTxt:r0===r1?sgn(lo.npv):sgn(lo.npv)+' s.d. '+sgn(hi.npv),col:hi.npv>=0?(lo.npv>=0?'#8bd66a':'#f2b75a'):'#ef7a64'}}
- function ck(){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
+ function ck(apply){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
   const R=hitung(gt,pk,kek,del),s=R.s,kond=`${kek?'bebas PPh 10 th':'tanpa insentif'}${del?' · COD mundur 2 th, utilisasi 80%':''}`;
   const all=SK4.map(([n,g,p])=>({n,g,p,r:hitung(!!g,!!p,kek,del)}));
   $('#ckOut').innerHTML=`<div class="ckr" style="--c:${s.c}"><span class="k">${s.kode} · ${kond}</span><h4>${s.nama}</h4>
@@ -48,10 +48,14 @@
    <div class="ckb"><button class="btn" data-ap="lo">Terapkan titik terendah ke simulator</button><button class="btn pri" data-ap="hi">Terapkan titik tertinggi</button></div></div>
    <h4 class="ck4h">Keempat skenario dengan kondisi yang sama <span>(${kond})</span></h4>
    <div class="ck4">${all.map(x=>`<button class="ck4c${x.n===s.nama?' on':''}" data-pick="${x.g}${x.p}" style="--c:${x.r.s.c}"><b>${x.n}</b><small>${x.r.s.kode}</small><strong style="color:${x.r.col}">${x.r.npvTxt}</strong><span>IRR ${x.r.irrTxt} · impas ${x.r.be}</span><em>${x.r.ref?(x.r.cocok?'✓ Tabel 12.9':'≠ Tabel 12.9'):'tidak ada di Tabel 12.9'}</em></button>`).join('')}</div>`;
-  $('#ckOut').onclick=e=>{const pk2=e.target.closest('[data-pick]');if(pk2){const [g,p]=pk2.dataset.pick.split('');document.querySelector(`input[name=ckGas][value=${g==='1'?'t':'m'}]`).checked=true;document.querySelector(`input[name=ckPas][value=${p==='1'?'k':'l'}]`).checked=true;ck();return}
+  if(apply){Object.assign(S,{...R.base,gas:R.lo.g,nb:R.lo.n});sync();
+   const m=model(P());$('#ckNote').className='cknote on';$('#ckNote').innerHTML=`Diterapkan ke simulator: <b>${s.nama}</b> · gas US$${fmt(R.lo.g,1)}, netback US$${R.lo.n}/t${kek?', PPh 10 th':''}${del?', COD mundur 2 th, produksi 800 ribu t':''} → NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}. <a href="#" id="ckGo">Lihat hasil simulator ↓</a>`;
+   ['#simLight','#simRes'].forEach(q=>{const el=$(q);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')})}
+  $('#ckOut').onclick=e=>{const pk2=e.target.closest('[data-pick]');if(pk2){const [g,p]=pk2.dataset.pick.split('');document.querySelector(`input[name=ckGas][value=${g==='1'?'t':'m'}]`).checked=true;document.querySelector(`input[name=ckPas][value=${p==='1'?'k':'l'}]`).checked=true;ck(true);return}
    const b=e.target.closest('[data-ap]');if(!b)return;const q=b.dataset.ap==='lo'?R.lo:R.hi;Object.assign(S,{...R.base,gas:q.g,nb:q.n});sync();document.getElementById('simLight').scrollIntoView({behavior:'smooth',block:'center'})};
  }
- $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck()});ck();
+ $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck(true)});ck(false);
+ $('#ckCard').addEventListener('click',e=>{if(e.target.id==='ckGo'){e.preventDefault();$('#simLight').scrollIntoView({behavior:'smooth',block:'center'})}});
 
  /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];

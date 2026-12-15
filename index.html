@@ -781,6 +781,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .ck4c.on{outline:3px solid var(--y);outline-offset:1px}.ck4c b{font:800 16px var(--hf);color:var(--c)}.ck4c small{font-size:11.5px;color:#9fb0cc}
 .ck4c strong{font:800 18px var(--hf);margin-top:4px}.ck4c span{font-size:12.5px;color:#d6e0f0}.ck4c em{font-style:normal;font-size:12px;color:#8fe0a0;font-weight:700}
 @media(max-width:1000px){.ck4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ck4{grid-template-columns:1fr}}
+#ckCard{container-type:inline-size}
+@container (max-width:760px){.ckg{grid-template-columns:1fr!important}.ckn{grid-template-columns:1fr!important}}
+@container (max-width:900px){.ck4{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@container (max-width:440px){.ck4{grid-template-columns:1fr!important}}
+.cknote{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(245,183,0,.12);border:1px solid rgba(245,183,0,.4);font-size:14px;display:none}.cknote.on{display:block}
+@keyframes flashRes{0%{box-shadow:0 0 0 0 rgba(245,183,0,.0)}30%{box-shadow:0 0 0 4px rgba(245,183,0,.8)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
+.flash{animation:flashRes 1.2s ease}
 .q2w{container-type:inline-size}
 .q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
 .q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -837,6 +843,23 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .okb{font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px}.okb.y{background:rgba(61,170,74,.2);color:#8fe0a0}.okb.n{background:rgba(229,72,77,.2);color:#ffa1a4}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<div class="card" id="ckCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Uji kelayakan dengan checklist kriteria</h3><span class="src">Centang kriteria: pengaturan, NPV, dan lampu keputusan simulator di bawah langsung ikut berubah</span></div>
+<div class="ckg">
+ <fieldset class="ckf"><legend>Harga gas sampai pabrik</legend>
+  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$6,0–6,5/MMBtu (PJBG terikat)</small></span></label>
+  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$9,0/MMBtu (harga Andaman yang diberitakan)</small></span></label></fieldset>
+ <fieldset class="ckf"><legend>Pasar metanol</legend>
+  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$450–480/t (offtake di atas impas)</small></span></label>
+  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$300–360/t (rata-rata siklus)</small></span></label></fieldset>
+ <fieldset class="ckf"><legend>Kondisi tambahan</legend>
+  <label><input type="checkbox" id="ckKek"><span><b>Pembebasan PPh badan 10 tahun</b><small>Tapak di dalam delineasi KEK Arun (R19)</small></span></label>
+  <label><input type="checkbox" id="ckDel"><span><b>COD mundur 2 tahun, utilisasi 80%</b><small>Operasi Mei 2033, produksi stabil 800 ribu t/tahun</small></span></label></fieldset>
+</div>
+<div id="ckNote" class="cknote" aria-live="polite"></div><div id="ckOut"></div>
+<p class="src">Rentang dihitung pada empat sudut kisi (gas terendah/tertinggi × netback terendah/tertinggi) dengan CAPEX US$1.050 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5. Simulator memakai titik terendah kisi (mis. Jalan Mulus: gas US$6,5, netback US$450/t); tombol "Terapkan titik tertinggi" memindahkannya ke sudut terbaik.</p>
+<p id="scenTxt" hidden></p><div id="simScen" hidden></div><div id="plans" hidden></div><div id="planOut" hidden></div>
+</div>
+<div style="height:16px"></div>
 <div class="sim">
 <div class="card ctl">
 <h3>Asumsi model</h3>
@@ -858,22 +881,6 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="res" id="simRes"></div>
 <div class="insight" id="simIns"></div>
 
-<div class="card" id="ckCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Uji kelayakan dengan checklist kriteria</h3><span class="src">Hasil dihitung model Bab 11 dan dicocokkan dengan Tabel 12.9</span></div>
-<div class="ckg">
- <fieldset class="ckf"><legend>Harga gas sampai pabrik</legend>
-  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$6,0–6,5/MMBtu (PJBG terikat)</small></span></label>
-  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$9,0/MMBtu (harga Andaman yang diberitakan)</small></span></label></fieldset>
- <fieldset class="ckf"><legend>Pasar metanol</legend>
-  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$450–480/t (offtake di atas impas)</small></span></label>
-  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$300–360/t (rata-rata siklus)</small></span></label></fieldset>
- <fieldset class="ckf"><legend>Kondisi tambahan</legend>
-  <label><input type="checkbox" id="ckKek"><span><b>Pembebasan PPh badan 10 tahun</b><small>Tapak di dalam delineasi KEK Arun (R19)</small></span></label>
-  <label><input type="checkbox" id="ckDel"><span><b>COD mundur 2 tahun, utilisasi 80%</b><small>Operasi Mei 2033, produksi stabil 800 ribu t/tahun</small></span></label></fieldset>
-</div>
-<div id="ckOut"></div>
-<p class="src">Rentang dihitung pada empat sudut kisi (gas terendah/tertinggi × netback terendah/tertinggi) dengan CAPEX US$1.050 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5. Tombol "Terapkan" mengisi pengaturan simulator di atas.</p>
-<p id="scenTxt" hidden></p><div id="simScen" hidden></div><div id="plans" hidden></div><div id="planOut" hidden></div>
-</div>
 <div class="card" id="lvCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan semua pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus acuan</button></div></div>
 <p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus acuan (NPV −US$345 jt); grafik air terjun menjumlahkan pengungkit aktif secara berurutan.</p>
 <table class="lv stack" id="lvTab"><thead><tr><th>#</th><th>Pengungkit</th><th>Dampak sendiri</th><th>Siapa yang mengendalikan</th></tr></thead><tbody></tbody></table>
@@ -1354,7 +1361,7 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
   const r0=Math.round(lo.npv),r1=Math.round(hi.npv),cocok=rn.length>=2&&Math.abs(rn[0]-r0)<=1&&Math.abs(rn[1]-r1)<=1;
   const irrTxt=neg(lo.ir)&&neg(hi.ir)?'negatif':neg(lo.ir)?`negatif s.d. ${fmt(hi.ir*100,1)}%`:`${fmt(lo.ir*100,1)}–${fmt(hi.ir*100,1)}%`;
   return {s,G,N,base,lo,hi,be,ref:ref?ref.replace(/^bila COD mundur 2 th & utilisasi 80%: /,''):'',cocok,irrTxt,npvTxt:r0===r1?sgn(lo.npv):sgn(lo.npv)+' s.d. '+sgn(hi.npv),col:hi.npv>=0?(lo.npv>=0?'#8bd66a':'#f2b75a'):'#ef7a64'}}
- function ck(){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
+ function ck(apply){const gt=document.querySelector('input[name=ckGas]:checked').value==='t',pk=document.querySelector('input[name=ckPas]:checked').value==='k',kek=$('#ckKek').checked,del=$('#ckDel').checked;
   const R=hitung(gt,pk,kek,del),s=R.s,kond=`${kek?'bebas PPh 10 th':'tanpa insentif'}${del?' · COD mundur 2 th, utilisasi 80%':''}`;
   const all=SK4.map(([n,g,p])=>({n,g,p,r:hitung(!!g,!!p,kek,del)}));
   $('#ckOut').innerHTML=`<div class="ckr" style="--c:${s.c}"><span class="k">${s.kode} · ${kond}</span><h4>${s.nama}</h4>
@@ -1365,10 +1372,14 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
    <div class="ckb"><button class="btn" data-ap="lo">Terapkan titik terendah ke simulator</button><button class="btn pri" data-ap="hi">Terapkan titik tertinggi</button></div></div>
    <h4 class="ck4h">Keempat skenario dengan kondisi yang sama <span>(${kond})</span></h4>
    <div class="ck4">${all.map(x=>`<button class="ck4c${x.n===s.nama?' on':''}" data-pick="${x.g}${x.p}" style="--c:${x.r.s.c}"><b>${x.n}</b><small>${x.r.s.kode}</small><strong style="color:${x.r.col}">${x.r.npvTxt}</strong><span>IRR ${x.r.irrTxt} · impas ${x.r.be}</span><em>${x.r.ref?(x.r.cocok?'✓ Tabel 12.9':'≠ Tabel 12.9'):'tidak ada di Tabel 12.9'}</em></button>`).join('')}</div>`;
-  $('#ckOut').onclick=e=>{const pk2=e.target.closest('[data-pick]');if(pk2){const [g,p]=pk2.dataset.pick.split('');document.querySelector(`input[name=ckGas][value=${g==='1'?'t':'m'}]`).checked=true;document.querySelector(`input[name=ckPas][value=${p==='1'?'k':'l'}]`).checked=true;ck();return}
+  if(apply){Object.assign(S,{...R.base,gas:R.lo.g,nb:R.lo.n});sync();
+   const m=model(P());$('#ckNote').className='cknote on';$('#ckNote').innerHTML=`Diterapkan ke simulator: <b>${s.nama}</b> · gas US$${fmt(R.lo.g,1)}, netback US$${R.lo.n}/t${kek?', PPh 10 th':''}${del?', COD mundur 2 th, produksi 800 ribu t':''} → NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}. <a href="#" id="ckGo">Lihat hasil simulator ↓</a>`;
+   ['#simLight','#simRes'].forEach(q=>{const el=$(q);el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')})}
+  $('#ckOut').onclick=e=>{const pk2=e.target.closest('[data-pick]');if(pk2){const [g,p]=pk2.dataset.pick.split('');document.querySelector(`input[name=ckGas][value=${g==='1'?'t':'m'}]`).checked=true;document.querySelector(`input[name=ckPas][value=${p==='1'?'k':'l'}]`).checked=true;ck(true);return}
    const b=e.target.closest('[data-ap]');if(!b)return;const q=b.dataset.ap==='lo'?R.lo:R.hi;Object.assign(S,{...R.base,gas:q.g,nb:q.n});sync();document.getElementById('simLight').scrollIntoView({behavior:'smooth',block:'center'})};
  }
- $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck()});ck();
+ $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck(true)});ck(false);
+ $('#ckCard').addEventListener('click',e=>{if(e.target.id==='ckGo'){e.preventDefault();$('#simLight').scrollIntoView({behavior:'smooth',block:'center'})}});
 
  /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];
