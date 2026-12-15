@@ -17,7 +17,7 @@
  window.simSync=sync;
  const inp=(id,k,f=v=>v)=>$(id).oninput=e=>{S[k]=f(+e.target.value);$$('.plan').forEach(x=>x.classList.remove('on'));render()};
  inp('#iGas','gas');inp('#iNb','nb');inp('#iSt','stabil');inp('#iCap','capex');inp('#iEx','ekspor',v=>v/100);
- for(const [id,k] of Object.entries(segs))$('#'+id).onclick=e=>{const b=e.target.closest('.btn');if(!b)return;S[k]=k==='kek'?b.dataset.v==='1':+b.dataset.v;$$('.plan').forEach(x=>x.classList.remove('on'));sync()};
+ for(const [id,k] of Object.entries(segs))$('#'+id).onclick=e=>{const b=e.target.closest('.btn');if(!b)return;S[k]=k==='kek'?(b.dataset.v==='2'?2:b.dataset.v==='1'):+b.dataset.v;$$('.plan').forEach(x=>x.classList.remove('on'));sync()};
  $('#simScen').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=DATA.skenario[+b.dataset.s];Object.assign(S,{...BASE,gas:s.gas,nb:s.nb});$('#scenTxt').innerHTML=`<b style="color:${s.c}">${s.nama}</b>: laporan NPV ${s.npv} jt, IRR ${s.irr}, impas US$${s.be}/t${s.extra?` (${s.extra})`:''}. Simulator menampilkan satu titik di rentang itu. → ${s.respons}`;sync()};
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
@@ -33,11 +33,16 @@
  $('#plans').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PL[+b.dataset.p];Object.assign(S,{...BASE,...p.set});$$('.plan').forEach(x=>x.classList.toggle('on',x===b));$('#scenTxt').textContent='';sync();
   const m=model(P());$('#planOut').innerHTML=`<b>${p.n}.</b> Laporan (model ALP): NPV <b>${p.npv}</b> jt, IRR proyek ${p.irr}, IRR ekuitas ${p.eq}. Model Bab 11 di simulator dengan pengaturan serupa: NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}.${p.note?' '+p.note:''} Selisih berasal dari asumsi konsumsi gas dasar (32 vs 30 MMBtu/t) dan cara model ALP menghitung paket.`};
 
+ /* ---------- Bab 10 V39: gerbang pajak GMT ---------- */
+ const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];
+ $('#gmtTab tbody').innerHTML=GM.map((g,i)=>{const q={...BASE,...g[1]},m=model(q),imp=g[0].includes('impas');const v=imp?'impas '+fmt(impas(q),2):((m.npv>=0?'+':'−')+'US$'+fmt(Math.abs(m.npv),1)+' jt')+(g[2].includes('IRR')?' · IRR '+pct(irr(m.cf)):'')+(g[2].includes('impas')?' · impas '+fmt(impas(q),1):'');
+  return `<tr><td><button class="btn lvb" data-g="${i}"><span>${g[0]}</span></button></td><td data-k="Laporan"><b>${g[2]}</b></td><td data-k="Model"><b style="color:${imp?'#cfe1ff':m.npv>=0?'#7fe08b':'#ff8a8d'}">${v}</b></td></tr>`}).join('');
+ $('#gmtTab').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;Object.assign(S,{...BASE,...GM[+b.dataset.g][1]});$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));sync()};
  /* ---------- Pengungkit ---------- */
  const LV=[
   {n:'Harga jual (netback)',d:'US$400 → US$450/t',on:p=>p.nb>=450,set:v=>S.nb=v?450:400,eff:{nb:450},who:'Offtake take-or-pay berformula dengan floor',fid:2},
   {n:'Harga gas sampai pabrik',d:'US$7,0 → US$6,5/MMBtu (setara HGBT)',on:p=>p.gas<=6.5,set:v=>S.gas=v?6.5:7,eff:{gas:6.5},who:'Negosiasi PJBG, HGBT untuk metanol',fid:1},
-  {n:'Pembebasan PPh 10 tahun',d:'PPh 0% tahun operasi 1–10, lalu 22%',on:p=>p.kek,set:v=>S.kek=v,eff:{kek:true},who:'Persil di dalam delineasi KEK Arun; uji pajak minimum global',fid:4},
+  {n:'Pembebasan PPh 10 tahun',d:'PPh 0% tahun operasi 1–10, lalu 22%',on:p=>p.kek===true,set:v=>S.kek=v,eff:{kek:true},who:'Persil di dalam delineasi KEK Arun; lolos Tax Opinion GMT sebelum Gerbang 2',fid:4},
   {n:'Integrasi CO₂ dari amonia PIM',d:'Konsumsi gas 30 → 27 MMBtu/t (ilustratif)',on:p=>p.int<=27,set:v=>S.int=v?27:30,eff:{int:27},who:'Desain proses, ketersediaan CO₂ dan hidrogen',fid:3},
   {n:'CAPEX −10%',d:'US$1.050 → US$945 juta',on:p=>p.capex<=945,set:v=>S.capex=v?945:1050,eff:{capex:945},who:'Fasilitas bersama, EPCC lump-sum turnkey',fid:3},
   {n:'Jadwal COD (risiko)',d:'Mundur 1 tahun',on:p=>p.delay>=1,set:v=>S.delay=v?1:0,eff:{delay:1},who:'Sinkron dengan gas pertama South Andaman',neg:1}];
@@ -126,7 +131,7 @@
   if(m.npv>=0&&fidAll){cls='h';t='GO';s='NPV positif dan kelima syarat FID terpenuhi.'}
   else if(m.npv>=0){cls='k';t='BERSYARAT';s=`NPV positif secara model, tetapi ${5-S.fid.filter(Boolean).length} syarat FID belum terbukti dengan dokumen.`}
   $('#simLight').innerHTML=`<div class="light ${cls}"><span>${t}</span><small>${s}</small></div>`;
-  $('#simIns').innerHTML=`Setiap US$1/MMBtu gas = ±US$${fmt(S.int)}/t biaya produksi (biaya gas kini US$${fmt(S.gas*S.int)}/t). Pada gas US$${fmt(S.gas,1)}, proyek butuh netback ≥<b>US$${fmt(be)}/t</b>, ${be>360?`<b>US$${fmt(be-360)}/t di atas</b> harga pasar rata-rata siklus (US$360/t).`:'di bawah harga pasar rata-rata siklus.'}`;
+  $('#simIns').innerHTML=`${S.kek===2?`<b style="color:#f5b700">GMT 15% aktif:</b> fasilitas PPh KEK tergerus, sehingga tahun 1–10 tetap dipajaki minimum 15% (Bab 10). Lolos Tax Opinion GMT sebelum Gerbang 2 adalah bagian syarat FID #4. `:''}Setiap US$1/MMBtu gas = ±US$${fmt(S.int)}/t biaya produksi (biaya gas kini US$${fmt(S.gas*S.int)}/t). Pada gas US$${fmt(S.gas,1)}, proyek butuh netback ≥<b>US$${fmt(be)}/t</b>, ${be>360?`<b>US$${fmt(be-360)}/t di atas</b> harga pasar rata-rata siklus (US$360/t).`:'di bawah harga pasar rata-rata siklus.'}`;
   drawHM();drawCF(m.cf);drawTor(p,m.npv);lever(p);grid9(p);fcfTab(p,m);opex(p);expo(p);ind(p,m,ir,be);
  }
  /* heat map */

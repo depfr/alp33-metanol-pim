@@ -86,6 +86,20 @@
 .tim-bar .btn{min-width:44px;padding:8px 12px}
 .tim-vp{position:relative;margin-top:16px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .tim-vp.drag{cursor:grabbing}
+.tk{transition:transform .3s,filter .3s}@media(hover:hover){.tk:hover{transform:scale(1.035);filter:brightness(1.08);z-index:2}}
+.tz-ov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}.tz-ov[hidden]{display:none}
+.tz-bg{position:absolute;inset:0;background:rgba(4,12,30,.78);backdrop-filter:blur(6px)}
+.tz-card{--c:#24a3dd;position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:linear-gradient(160deg,#183466,#0d2250);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.tz-ph{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 40%,#0d2250),#0d2250);display:flex;align-items:flex-end;justify-content:center;min-height:360px}
+.tz-ph img{width:100%;max-height:72vh;object-fit:cover;object-position:top;display:block}
+.tz-tx{padding:28px 24px 22px;display:flex;flex-direction:column;gap:10px}
+.tz-no{font:700 12px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.tz-tx h3{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0}
+.tz-bd{margin:0;font:700 15px var(--hf);color:var(--c)}
+.tz-tx dl{display:grid;gap:12px;margin:6px 0 0}.tz-tx dt{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}.tz-tx dd{margin:2px 0 0;font-size:15.5px}
+.tz-nv{display:flex;gap:8px;margin-top:auto;padding-top:12px}.tz-nv .btn{flex:1;min-height:44px}
+.tz-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,12,30,.6);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:640px){.tz-card{grid-template-columns:1fr}.tz-ph{min-height:0;max-height:52vh;overflow:hidden}.tz-ph img{max-height:52vh}.tz-tx{padding:18px 18px 16px}}
 .tim-tr{display:flex;width:max-content;will-change:transform;user-select:none}
 .tk{--w:196px;--h:392px;flex:0 0 var(--w);width:var(--w);padding:0 0 4px;border:0;background:none;text-align:left;color:inherit;cursor:inherit;font:inherit}
 .tk-ph{position:relative;height:var(--h);perspective:1000px}
@@ -118,7 +132,7 @@
 <div class="tim-bar"><button class="btn" id="timPrev" aria-label="Anggota sebelumnya">‹</button><button class="btn" id="timPlay" aria-label="Jeda putaran otomatis">❚❚</button><button class="btn" id="timNext" aria-label="Anggota berikutnya">›</button></div>
 </div>
 <div class="tim-vp" id="timVp" role="region" aria-roledescription="carousel" aria-label="Profil anggota tim"><div class="tim-tr" id="timTr"></div></div>
-<div class="tim-ft"><p class="src">Geser kiri-kanan untuk melihat semua anggota. Ketuk foto untuk membaca profil.</p><p class="src">Sumber: Profil Tim Kelompok 33 (ALP PT Pupuk Indonesia × SBM ITB).</p></div>
+<div class="tim-ft"><p class="src">Geser kiri-kanan untuk melihat semua anggota. Ketuk foto untuk memperbesar profil.</p><p class="src">Sumber: Profil Tim Kelompok 33 (ALP PT Pupuk Indonesia × SBM ITB).</p></div>
 </div>
 <!-- ================= DAFTAR BAB ================= -->
 <style>
@@ -137,13 +151,51 @@
 @media(max-width:1000px){.bab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.bab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.bab-grid{grid-template-columns:1fr}}
+/* kartu bab bergambar */
+.bb2{position:relative;display:flex;flex-direction:column;gap:6px;min-height:178px;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.12);overflow:hidden;isolation:isolate;transition:transform .3s,border-color .3s,box-shadow .3s}
+.bb2::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) var(--pos)/cover;transform:scale(1.04);transition:transform .7s ease;filter:saturate(.9)}
+.bb2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,26,61,.55),rgba(9,26,61,.92) 62%)}
+.bb2:hover{transform:translateY(-4px);border-color:var(--s);box-shadow:0 16px 34px rgba(0,0,0,.35)}.bb2:hover::before{transform:scale(1.12)}
+.bb2-hit{position:absolute;inset:0;z-index:0;background:none;border:0;cursor:pointer}
+.bb2>*:not(.bb2-hit){position:relative;z-index:1}.bb2 .no{position:absolute;right:12px;top:8px;font:800 40px/1 var(--hf);color:rgba(255,255,255,.22)}
+.bb2 small{font:700 11px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:#9fdcff}
+.bb2 h3{font-size:16.5px;line-height:1.25;margin:0;padding-right:48px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.bb2 .mb{align-self:flex-start;border:1px solid #f2b632;background:rgba(242,182,50,.2);color:#ffe3a1;font:700 12px var(--hf);padding:4px 10px;border-radius:99px;cursor:pointer}
+.bb2 .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.bb2 .act button{min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(9,26,61,.55);cursor:pointer;font:600 12.5px var(--hf);color:inherit;backdrop-filter:blur(4px)}
+.bb2 .act .go{background:rgba(47,168,79,.3);border-color:#2fa84f;color:#d6ffe0}
+.bb2.last{grid-column:1/-1;min-height:150px;border-color:rgba(247,181,42,.55)}.bb2.last::after{background:linear-gradient(100deg,rgba(9,26,61,.95) 30%,rgba(9,26,61,.55))}
+.bb2.last small{color:var(--y)}
+/* tiga jalur mulai */
+.jalur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jl{position:relative;text-align:left;min-height:250px;padding:20px;border-radius:22px;border:1px solid rgba(255,255,255,.14);color:#fff;font:inherit;cursor:pointer;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;gap:8px;justify-content:flex-end;transition:transform .35s,box-shadow .35s,border-color .35s}
+.jl::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--img) center/cover;transition:transform .8s ease}
+.jl::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,26,61,.15),rgba(9,26,61,.95) 70%)}
+.jl:hover{transform:translateY(-5px);border-color:var(--c);box-shadow:0 20px 40px rgba(0,0,0,.4)}.jl:hover::before{transform:scale(1.1)}
+.jl .jn{font:800 44px/1 var(--hf);color:var(--c);opacity:.95;margin-bottom:auto}
+.jl small{font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.jl b{font:800 22px/1.15 var(--hf)}.jl span{color:#d7e3f7;font-size:14.5px}.jl em{font-style:normal;font-weight:700;color:var(--c);margin-top:4px}
+@media(max-width:760px){.jalur{grid-template-columns:1fr}.jl{min-height:190px}}
+#homeMods{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){#homeMods{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){#homeMods{grid-template-columns:1fr}}
+.mod .mtag{display:inline-block;position:static;margin:10px 0 2px;font:700 11px var(--hf);font-style:normal;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.1);color:#c6d3e8}
+.mod .mtag.in{background:rgba(242,182,50,.2);color:#ffe3a1;border:1px solid rgba(242,182,50,.6)}
+/* muncul saat digulir */
+.rv-0{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.rv-0.rv-in{opacity:1;transform:none}
 </style>
-<div class="band bab" id="bab">
-<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V39 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Buka tiap bab langsung di halaman laporannya, atau lompat ke modul interaktif yang membahasnya.</p></div>
+<div class="band rv" id="mulai"><div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--y);margin:0 0 6px">Mulai dari sini</p><h2>Tiga cara membaca studi ini</h2></div><p>Pilih sesuai waktu Anda: dengar ceritanya, uji angkanya, atau rasakan keputusannya.</p></div>
+<div class="jalur">
+<button class="jl" data-go="presentasi" style="--img:url(img/pabrik-senja.webp);--c:#2fa84f"><span class="jn">01</span><small>±15 menit</small><b>Dengar ceritanya</b><span>Paparan tim dari latar belakang sampai keputusan Go bersyarat.</span><em>Buka Presentasi →</em></button>
+<button class="jl" data-go="simulator" style="--img:url(img/control-room.webp);--c:#f7b52a"><span class="jn">02</span><small>±5 menit</small><b>Uji angkanya sendiri</b><span>Ubah harga gas, netback, CAPEX, dan insentif pajak, lalu lihat NPV bergerak.</span><em>Buka Simulator →</em></button>
+<button class="jl" data-go="eksplorasi" style="--img:url(img/pabrik-malam.webp);--c:#24a3dd"><span class="jn">03</span><small>±10 menit</small><b>Rasakan keputusannya</b><span>Jadi direktur proyek dan jalankan pabrik selama 25 tahun operasi.</span><em>Main sekarang →</em></button>
+</div></div>
+<div class="band bab rv" id="bab">
+<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V39 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Setiap bab punya dashboard sendiri. Bab 7, 11, dan 13 juga memuat modul interaktif.</p></div>
 <div class="bab-grid" id="babGrid"></div>
 <p class="src" style="margin-top:10px">Sumber: Laporan FS Metanol 1 Mtpa PIM, V39. Nomor halaman mengikuti berkas PDF.</p>
 </div>
-<div class="band"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh modul, satu benang merah. Mulai dari mana saja.</p></div><div class="mods" id="homeMods"></div></div>
+<div class="band rv"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh menu di atas, ditambah tiga modul interaktif yang kini berada langsung di dalam bab yang membahasnya.</p></div><div class="mods" id="homeMods"></div></div>
 </section>
 
 <!-- ================= HALAMAN BAB (diisi j14_bab.js) ================= -->
@@ -152,7 +204,7 @@
 .nav{position:sticky}
 .navbab{flex:none;min-height:44px;padding:10px 12px;border-radius:9px;border:0;background:none;color:var(--mute);font:600 14px var(--bf);cursor:pointer;display:flex;align-items:center;gap:4px}
 .navbab:hover,.navbab[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.08)}
-.navbab.act{color:#2a1300;background:linear-gradient(135deg,#f7b52a,#f37021)}
+.navbab.act{color:#2a1300;background:linear-gradient(135deg,#f7b52a,#f37021)}.navbab[hidden]{display:none}
 .babmenu{position:absolute;left:0;right:0;top:100%;background:rgba(8,22,52,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);max-height:calc(100svh - 70px);overflow:auto}
 .babmenu .in2{max-width:1320px;margin:0 auto;padding:14px max(4vw,14px) 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .babmenu a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;min-height:44px}
@@ -169,6 +221,11 @@
 .btoc button{font:600 12.5px var(--hf);padding:6px 10px;min-height:34px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mute);cursor:pointer}
 .btoc button:hover{color:#fff;border-color:var(--s)}
 .bsec{padding-top:clamp(22px,3.4vw,40px);scroll-margin-top:72px}
+.embw{margin-top:clamp(22px,3vw,36px);padding:clamp(16px,2.4vw,26px);border-radius:22px;border:1px solid rgba(242,182,50,.45);background:linear-gradient(160deg,rgba(242,182,50,.10),rgba(36,163,221,.06) 45%,rgba(11,33,73,.35))}
+.emb-hd h3{margin:4px 0 6px}.emb-hd .ld{margin:0 0 6px;max-width:70ch}
+.emb-tag{display:inline-block;font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:#1b1300;background:var(--y,#f2b632);padding:4px 10px;border-radius:99px}
+.emb>header.pb{display:none}.emb{display:block}
+.btoc .emb-go{background:rgba(242,182,50,.16);border-color:#f2b632;color:#ffe3a1}
 .bsec>h3{font-size:clamp(20px,2.2vw,26px);display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
 .bsec>h3 .nn{font:800 14px var(--hf);color:var(--s)}
 .bsec>p.ld{color:var(--mute);max-width:72ch;margin:0 0 14px}
@@ -623,7 +680,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .tor .t i{position:absolute;top:3px;bottom:3px;border-radius:3px}.tor .t em{position:absolute;top:4px;font-style:normal;font-size:11.5px;white-space:nowrap}
 .lv{width:100%;border-collapse:collapse;font-size:14px}.lv th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}.lv td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .lvb{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:52px;font-weight:600;padding:8px 10px}.lvb .sw{flex:none;width:40px;height:22px;border-radius:99px;background:#33466b;position:relative;transition:.25s}.lvb .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s}.lvb.on .sw{background:var(--g)}.lvb.on .sw::after{left:21px}.lvb.neg.on .sw{background:var(--r)}.lvb small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
-@media(max-width:600px){.lv thead{display:none}.lv tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.lv td{display:block;border:0;padding:3px 0}.lv td:first-child{display:none}}
+@media(max-width:600px){.lv thead{display:none}.lv tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.lv td{display:block;border:0;padding:3px 0}.lv td:first-child{display:none}#gmtTab td:first-child{display:block}#gmtTab td[data-k]::before{content:attr(data-k)': ';color:var(--mute);font-size:12.5px}}
 .chip{display:inline-flex;gap:6px;align-items:center;margin:4px 6px 0 0;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13px;cursor:pointer;min-height:36px}.chip b{color:#7fe08b}
 .insight{background:linear-gradient(90deg,rgba(245,183,0,.15),transparent);border-left:4px solid var(--y);padding:12px 14px;border-radius:8px;font-size:15.5px}
 @media(max-width:900px){.sim{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.scen{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
@@ -653,7 +710,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <label>Produksi stabil <output id="oSt"></output></label><input type="range" id="iSt" min="800" max="900" step="10" value="900">
 <label>Porsi ekspor (netback US$350/t) <output id="oEx"></output></label><input type="range" id="iEx" min="0" max="30" step="1" value="0">
 <label>Konsumsi gas (integrasi CO₂)</label><div class="seg" id="sInt"><button class="btn" data-v="30">30 MMBtu/t acuan</button><button class="btn" data-v="27">27 · dengan CO₂</button></div>
-<label>Pembebasan PPh badan</label><div class="seg" id="sKek"><button class="btn" data-v="0">Tidak</button><button class="btn" data-v="1">10 tahun (KEK)</button></div>
+<label>Pembebasan PPh badan</label><div class="seg" id="sKek"><button class="btn" data-v="0">Tidak</button><button class="btn" data-v="1">10 th (KEK)</button><button class="btn" data-v="2">KEK + GMT 15%</button></div>
 <label>COD mundur</label><div class="seg" id="sDel"><button class="btn" data-v="0">0 th</button><button class="btn" data-v="1">1 th</button><button class="btn" data-v="2">2 th</button></div>
 <label>Umur operasi</label><div class="seg" id="sLife"><button class="btn" data-v="25">25 th</button><button class="btn" data-v="20">20 th</button></div>
 <label>Tingkat diskonto</label><div class="seg" id="sR"><button class="btn" data-v="0.1">10% (FID)</button><button class="btn" data-v="0.105">10,5% (ALP)</button></div>
@@ -676,6 +733,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="insight" id="lvOut" style="margin-top:8px"></div>
 <div id="lvCombo" style="margin-top:12px"></div>
 <p class="src">Model Bab 11 V39 (Tabel 11.4, 11.9, 11.10). Pengungkit tidak saling aditif karena pajak dan modal kerja ikut berubah.</p></div>
+
+<div class="card" id="gmtCard"><h3 style="margin:0">Gerbang pajak sebelum FID: insentif PPh KEK dan GMT 15% (Bab 10)</h3>
+<p class="mute" style="font-size:14px;margin:6px 0 10px">Fasilitas PPh KEK Arun menambah NPV sekitar US$57 jt, tetapi bila mitra asing 25% atau konsolidasi grup memicu pajak minimum global (GMT 15%), sekitar dua pertiga manfaat itu hilang. Ketuk baris untuk menerapkannya ke simulator.</p>
+<table class="lv stack" id="gmtTab"><thead><tr><th>Kombinasi</th><th>Laporan V39</th><th>Model simulator</th></tr></thead><tbody></tbody></table>
+<div class="insight" style="margin-top:10px"><b>Aturan Gerbang Pajak (sebelum Gerbang 2, Juni 2027):</b> PI Holding wajib memperoleh Tax Opinion GMT independen sebelum menandatangani term sheet JV final. Bila ekuitas asing 25% terbukti menggerus fasilitas PPh KEK, SPV beralih ke 100% ekuitas domestik, dan mitra operator global diikat melalui TSA dan Export Marketing Agreement tanpa saham.</div>
+<p class="src">Laporan V39, Subbab 10.1–10.2 (hlm. 125 dan 127) dan Tabel 11.9–11.10. Model: PPh 0% tahun 1–10 (KEK) atau minimum 15% (tergerus GMT), lalu 22%.</p></div>
 
 <div class="two">
 <div class="card"><h3>Sensitivitas harga jual × gas (Tabel 11.9)</h3><div id="g9"></div><p class="src">NPV US$ juta pada pengaturan CAPEX, pajak, dan konsumsi gas Anda saat ini. Ketuk sel untuk menerapkannya. Kolom pertama: netback impas.</p></div>

@@ -14,7 +14,7 @@
   ['Ella Fitria Amanda, S.Ds','Ella Fitria',['Product Development'],'Perum Peruri','Desain Produk','Institut Teknologi Sepuluh Nopember (ITS)','#f7a531']
  ];
  const tr=$('#timTr'),vp=$('#timVp');if(!tr)return;
- const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" style="--c:${c}" aria-pressed="false"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${bid.join(', ')}. ${inst}. Ketuk untuk membaca profil.">
+ const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${bid.join(', ')}. ${inst}. Ketuk untuk memperbesar profil.">
   <div class="tk-ph"><div class="tk-in">
    <div class="tk-f"><img src="img/tim/${String(i+1).padStart(2,'0')}.webp" alt="" width="420" height="840" draggable="false"></div>
    <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${bid.join(' · ')}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
@@ -31,7 +31,7 @@
  const adaTerbuka=()=>!!tr.querySelector('.tk.on');
  const step=t=>{const dt=Math.min(64,t-(lastT||t));lastT=t;
   if(tween){const k=Math.min(1,(t-tween.t0)/(tween.d||420)),e=1-Math.pow(1-k,3);x=tween.a+(tween.b-tween.a)*e;if(k>=1)tween=null}
-  else if(jalan&&!hover&&!drag&&!rodaT&&t>tahan&&!adaTerbuka()&&terlihat)x-=dt*.035;
+  else if(jalan&&!hover&&!drag&&!rodaT&&t>tahan&&zm.hidden&&terlihat)x-=dt*.035;
   rapi();pasang();requestAnimationFrame(step)};
  const geser=arah=>{if(!lebar)return;rapi();const a=x;const b=Math.round((tween?tween.b:a)/lebar)*lebar-arah*lebar;tween={a,b,t0:performance.now(),d:380};tahan=performance.now()+2500};
  $('#timPrev').onclick=()=>geser(-1);$('#timNext').onclick=()=>geser(1);
@@ -55,7 +55,27 @@
   clearTimeout(rodaT);rodaT=setTimeout(()=>{rodaT=null;rapi();tween={a:x,b:keKartu(x,x-rodaAwal),t0:performance.now(),d:260};tahan=performance.now()+2500},90)},{passive:false});
  vp.addEventListener('pointerup',lepas);vp.addEventListener('pointercancel',lepas);
  vp.addEventListener('click',e=>{if(batalKlik){e.preventDefault();e.stopPropagation();batalKlik=false;return}
-  const k=e.target.closest('.tk');if(!k)return;const on=k.classList.toggle('on');k.setAttribute('aria-pressed',on)},true);
+  const k=e.target.closest('.tk');if(!k)return;buka(+k.dataset.i,k)},true);
+
+ /* ---------- kartu membesar saat disentuh ---------- */
+ const zm=document.createElement('div');zm.className='tz-ov';zm.hidden=true;zm.setAttribute('role','dialog');zm.setAttribute('aria-modal','true');zm.setAttribute('aria-label','Profil anggota');
+ zm.innerHTML=`<div class="tz-bg" data-x></div><article class="tz-card"><button class="tz-x" data-x aria-label="Tutup">✕</button><div class="tz-ph"><img alt=""></div><div class="tz-tx"><span class="tz-no"></span><h3></h3><p class="tz-bd"></p><dl><div><dt>Instansi</dt><dd class="tz-in"></dd></div><div><dt>Pendidikan</dt><dd class="tz-ed"></dd></div></dl><div class="tz-nv"><button class="btn" data-z="-1" aria-label="Anggota sebelumnya">‹ Sebelumnya</button><button class="btn" data-z="1" aria-label="Anggota berikutnya">Berikutnya ›</button></div></div></article>`;
+ document.body.appendChild(zm);
+ const zc=zm.querySelector('.tz-card');let zi=0,asal=null;
+ const isi=i=>{zi=(i+T.length)%T.length;const[nama,,bid,inst,jur,univ,c]=T[zi];zc.style.setProperty('--c',c);
+  zm.querySelector('img').src=`img/tim/${String(zi+1).padStart(2,'0')}.webp`;zm.querySelector('img').alt='Foto '+nama;
+  zm.querySelector('.tz-no').textContent=`Anggota ${zi+1} dari ${T.length}`;zm.querySelector('h3').textContent=nama;
+  zm.querySelector('.tz-bd').textContent=bid.join(' · ');zm.querySelector('.tz-in').textContent=inst;zm.querySelector('.tz-ed').innerHTML=`${jur}<br><span class="mute">${univ}</span>`};
+ function buka(i,k){isi(i);asal=k;zm.hidden=false;document.body.style.overflow='hidden';
+  // animasi: kartu tumbuh dari posisi foto yang disentuh
+  if(k&&!diam&&zc.animate){const a=k.getBoundingClientRect(),b=zc.getBoundingClientRect();
+   zc.animate([{transform:`translate(${a.left+a.width/2-(b.left+b.width/2)}px,${a.top+a.height/2-(b.top+b.height/2)}px) scale(${Math.max(.2,a.width/b.width)})`,opacity:.4},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'})}
+  zm.querySelector('.tz-bg').animate&&zm.querySelector('.tz-bg').animate([{opacity:0},{opacity:1}],{duration:300});
+  zm.querySelector('.tz-x').focus()}
+ const tutup=()=>{if(zm.hidden)return;zm.hidden=true;document.body.style.overflow='';if(asal)asal.focus({preventScroll:true})};
+ zm.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return tutup();const z=e.target.closest('[data-z]');if(z){isi(zi+ +z.dataset.z);zc.animate&&!diam&&zc.animate([{opacity:.3,transform:`translateX(${z.dataset.z*24}px)`},{opacity:1,transform:'none'}],{duration:260})}});
+ document.addEventListener('keydown',e=>{if(zm.hidden)return;if(e.key==='Escape')tutup();if(e.key==='ArrowRight')isi(zi+1);if(e.key==='ArrowLeft')isi(zi-1)});
+ let zx=null;zc.addEventListener('touchstart',e=>{zx=e.touches[0].clientX},{passive:true});zc.addEventListener('touchend',e=>{if(zx==null)return;const d=e.changedTouches[0].clientX-zx;zx=null;if(Math.abs(d)>50)isi(zi+(d<0?1:-1))});
  if(matchMedia('(pointer:fine)').matches){vp.addEventListener('pointerenter',()=>hover=true);vp.addEventListener('pointerleave',()=>hover=false)}
  vp.addEventListener('focusin',()=>hover=true);vp.addEventListener('focusout',()=>hover=false);
  // kartu yang difokus lewat keyboard digeser ke tengah
