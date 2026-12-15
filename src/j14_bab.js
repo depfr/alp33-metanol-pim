@@ -231,7 +231,7 @@
   sek:[
   {id:'b3-alur',no:'3.3',judul:'Perjalanan proyek: gas, pabrik, dermaga, pembeli',pendek:'Alur proyek',
    lead:'Rantai bisnis dimulai dari kontrak gas berjangka minimal 20 tahun, diolah menjadi metanol, lalu dikirim lewat dermaga PIM ke tangki pembeli.',
-   isi:`<div class="b3vid"><video autoplay muted loop playsinline preload="metadata" poster="img/landing-poster.webp" aria-hidden="true"><source src="img/landing.webm" type="video/webm"><source src="img/landing.mp4" type="video/mp4"></video>
+   isi:`<div class="b3vid"><video autoplay muted loop playsinline preload="metadata" poster="img/landing-poster.webp" aria-hidden="true"><source src="img/landing.mp4" type="video/mp4"></video>
     <ol class="b3jalan">
      <li><b>Gas Blok South Andaman</b><span>Lapangan Tangkulo, Mubadala Energy · kontrak gas ≥20 tahun</span></li>
      <li><b>Pipa bawah laut ±80 km</b><span>ke KEK Arun, Lhokseumawe</span></li>
