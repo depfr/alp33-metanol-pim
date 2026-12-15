@@ -1,4 +1,4 @@
-/* ===== Halaman Bab 1–13: perangkat bersama, menu "Bab FS", dan isi per bab =====
+/* ===== Halaman Bab 1–13: perangkat bersama, menu "Kajian", dan isi per bab =====
    Semua angka disalin dari Laporan FS V42. Halaman sumber = nomor halaman PDF; halaman cetak = PDF − 1. */
 (()=>{
  const BAB=window.BAB_FS?window.BAB_FS.filter(r=>/^Bab /.test(r[0])):[];
@@ -976,16 +976,22 @@
  document.addEventListener('click',e=>{const k=e.target.closest('.bp-k');if(!k)return;const bp=k.closest('.bp');bp.querySelectorAll('.bp-k').forEach(x=>x.classList.toggle('on',x===k));bp.querySelector('.bp-info').innerHTML=bpInfo[k.dataset.bp]});
  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.bp-k')){e.preventDefault();e.target.closest('.bp-k').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
- /* ---------- menu Bab FS ---------- */
+ /* ---------- menu Kajian ---------- */
  const btn=$('#navBab'),menu=$('#babMenu');
  if(btn&&menu){
-  menu.innerHTML=`<div class="in2">${BAB.map((r,i)=>{const n=i+1,t=tujuan(n);return `<a href="#${t}" data-n="${n}"><b>${n}</b><span>${r[1]}${ada(n)?'':`<small>${t==='laporan'?'Baca di laporan':'Lewat modul '+(MOD[t]||t)}</small>`}</span></a>`}).join('')}</div>`;
+  const TAG={1:'Gas dari mana, dan apakah pupuk membutuhkannya?',2:'Bahan baku dan keahlian yang sama dengan pupuk',3:'Dari laut Andaman sampai tangki pembeli',4:'Celah impor ada, sampai pesaing datang',5:'Gas yang terikat untuk metanol: 0 MMSCFD',6:'Teknologi matang, basis desain belum terkunci',7:'Bontang unggul tipis, PIM didahulukan',8:'12 langkah, empat izin jalur kritis',9:'AMDAL, bahaya besar, lisensi sosial',10:'SPV 55 : 25 : 20, COD Mei 2031',11:'NPV −US$345 jt, IRR 5,41%',12:'Hanya Jalan Mulus yang bisa positif',13:'Layak bersyarat, belum saatnya FID'};
+  const FASE=[['01','Mengapa proyek ini?','Konteks, strategi, gambaran',[1,2,3],'#3b9be8'],['02','Ada pasar dan gasnya?','Permintaan dan bahan baku',[4,5],'#18b6c9'],['03','Bisa dibangun?','Teknis, lokasi, izin, LST',[6,7,8,9],'#3daa4a'],['04','Layak dan siap dijalankan?','Organisasi, uang, risiko, keputusan',[10,11,12,13],'#f39a1e']];
+  const item=(n,c)=>{const r=BAB[n-1];if(!r)return'';const t=tujuan(n),m=t.startsWith('bab-')?'':(t==='laporan'?'Laporan':MOD[t]||t),
+    emb={7:'Peta 3D',11:'Hitung keuangan',12:'Simulator risiko',13:'Strategic thinking'}[n];
+   return `<a href="#${t}" data-n="${n}" style="--c:${c}"><b class="kjn">${String(n).padStart(2,'0')}</b><span class="kjt"><strong>${r[1]}</strong><small>${TAG[n]||''}</small>${emb||m?`<em>${emb?'▶ '+emb:'Lewat '+m}</em>`:''}</span><i aria-hidden="true">→</i></a>`};
+  menu.innerHTML=`<div class="in2"><div class="kjh"><div><span class="kjh-e">Kajian kelayakan · 13 bab</span><h3>Dari gas di laut Andaman sampai keputusan FID</h3></div><a class="kjh-l" href="#laporan" data-n="0">Baca laporan lengkap ↗</a></div>
+   <div class="kjf">${FASE.map(([no,j,sub,ns,c])=>`<section class="kjs" style="--c:${c}"><header><span>${no}</span><div><b>${j}</b><small>${sub}</small></div></header><div class="kjl">${ns.map(n=>item(n,c)).join('')}</div></section>`).join('')}</div></div>`;
   const buka=v=>{menu.hidden=!v;btn.setAttribute('aria-expanded',v)};
   btn.onclick=e=>{e.stopPropagation();buka(menu.hidden)};
   menu.addEventListener('click',()=>buka(false));
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)buka(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){buka(false);btn.focus()}});
-  const tandai=()=>{const h=location.hash.slice(1),m=/^bab-(\d+)$/.exec(h);btn.classList.toggle('act',!!m);menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',m&&a.dataset.n===m[1]))};
+  const tandai=()=>{const h=location.hash.slice(1),m=/^bab-(\d+)$/.exec(h);btn.classList.toggle('act',!!m);menu.querySelectorAll('a[data-n]').forEach(a=>a.classList.toggle('on',!!m&&a.dataset.n===m[1]))};
   addEventListener('hashchange',tandai);tandai();
  }
  // label sumber di mana pun: buka pembaca laporan di halaman itu

@@ -64,7 +64,7 @@ h2{letter-spacing:-.01em}
 <nav class="nav"><div class="in">
 <b class="brandb"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" width="94" height="41"><span>ALP · Kelompok 33</span></b>
 <a href="#beranda" data-v="beranda">Beranda</a>
-<button class="navbab" id="navBab" aria-expanded="false" aria-controls="babMenu">Bab FS <span aria-hidden="true">▾</span></button>
+<button class="navbab" id="navBab" aria-expanded="false" aria-controls="babMenu">Kajian <span aria-hidden="true">▾</span></button>
 <a href="#kerangka" data-v="kerangka">Kerangka Pikir</a>
 <a href="#presentasi" data-v="presentasi">Presentasi</a>
 <a href="#simulator" data-v="simulator">Simulator</a>
@@ -274,19 +274,42 @@ h2{letter-spacing:-.01em}
 
 <!-- ================= HALAMAN BAB (diisi j14_bab.js) ================= -->
 <style>
-/* menu Bab FS */
+/* menu Kajian */
 .nav{position:sticky}
 .navbab{flex:none;min-height:44px;padding:10px 12px;border-radius:9px;border:0;background:none;color:var(--mute);font:600 14px var(--bf);cursor:pointer;display:flex;align-items:center;gap:4px}
 .navbab:hover,.navbab[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.08)}
 .navbab.act{color:#2a1300;background:linear-gradient(135deg,#f7b52a,#f37021)}.navbab[hidden]{display:none}
-.babmenu{position:absolute;left:0;right:0;top:100%;background:rgba(8,22,52,.98);border-bottom:1px solid var(--line);box-shadow:0 24px 40px rgba(0,0,0,.45);max-height:calc(100svh - 70px);overflow:auto}
-.babmenu .in2{max-width:1320px;margin:0 auto;padding:14px max(4vw,14px) 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.babmenu a{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.3;min-height:44px}
-.babmenu a:hover,.babmenu a:focus-visible{background:rgba(255,255,255,.07)}
-.babmenu a b{font:800 13px var(--hf);color:var(--s);min-width:2.2em}
-.babmenu a small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
-.babmenu a.on{background:rgba(247,181,42,.14)}
-@media(max-width:900px){.babmenu .in2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.babmenu{position:absolute;left:0;right:0;top:100%;background:radial-gradient(900px 300px at 85% -10%,rgba(243,154,30,.16),transparent 60%),radial-gradient(800px 320px at 5% 110%,rgba(59,155,232,.16),transparent 60%),#081634;border-bottom:1px solid var(--line);box-shadow:0 28px 50px rgba(0,0,0,.55);max-height:calc(100svh - 70px);overflow:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.babmenu:not([hidden]) .kjs{animation:kfIn .35s ease both}.babmenu .kjs:nth-child(2){animation-delay:.05s}.babmenu .kjs:nth-child(3){animation-delay:.1s}.babmenu .kjs:nth-child(4){animation-delay:.15s}
+@keyframes kfIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.babmenu .kjs{animation:none}}
+.babmenu .in2{max-width:1320px;margin:0 auto;padding:18px max(4vw,14px) 22px}
+.babmenu .kjh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.babmenu .kjh-e{font:800 11.5px var(--hf);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#3b9be8,#3daa4a,#f39a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.babmenu .kjh h3{margin:2px 0 0;font:800 clamp(18px,2.2vw,24px) var(--hf);color:#fff}
+.babmenu a.kjh-l{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#fff;font:700 13px var(--hf);text-decoration:none}
+.babmenu a.kjh-l:hover{background:rgba(255,255,255,.08)}
+.babmenu .kjf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.babmenu .kjs{border-radius:16px;padding:12px;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(255,255,255,.025) 55%);border:1px solid color-mix(in srgb,var(--c) 35%,transparent)}
+.babmenu .kjs header{display:flex;gap:10px;align-items:center;padding:2px 4px 10px;border-bottom:1px dashed color-mix(in srgb,var(--c) 40%,transparent);margin-bottom:8px}
+.babmenu .kjs header span{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:800 13px var(--hf);color:#06142e;background:var(--c)}
+.babmenu .kjs header b{display:block;font:800 14.5px var(--hf);color:#fff;line-height:1.2}
+.babmenu .kjs header small{display:block;font-size:11.5px;color:#a9b8d3;margin-top:2px}
+.babmenu .kjl{display:flex;flex-direction:column;gap:4px;position:relative}
+.babmenu .kjl::before{content:"";position:absolute;left:22px;top:18px;bottom:18px;width:2px;background:linear-gradient(var(--c),transparent);opacity:.35}
+.babmenu .kjl a{position:relative;display:flex;gap:10px;align-items:flex-start;padding:8px 8px;border-radius:12px;text-decoration:none;color:var(--ink);min-height:44px;transition:background .18s,transform .18s}
+.babmenu .kjl a .kjn{flex:none;position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 12px var(--hf);color:#fff;background:#0b1d43;border:2px solid var(--c);margin-left:1px;transition:background .18s,color .18s}
+.babmenu .kjl a .kjt{flex:1;min-width:0}
+.babmenu .kjl a strong{display:block;font:700 14px/1.25 var(--hf);color:#fff}
+.babmenu .kjl a small{display:block;font:400 12px var(--bf);color:#a9b8d3;margin-top:2px;line-height:1.35}
+.babmenu .kjl a em{display:inline-block;margin-top:5px;font-style:normal;font:700 10.5px var(--hf);letter-spacing:.03em;padding:2px 7px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.babmenu .kjl a i{flex:none;font-style:normal;color:var(--c);opacity:0;transform:translateX(-4px);transition:.18s;margin-top:6px}
+.babmenu .kjl a:hover,.babmenu .kjl a:focus-visible{background:rgba(255,255,255,.07);transform:translateX(2px)}
+.babmenu .kjl a:hover i,.babmenu .kjl a:focus-visible i{opacity:1;transform:none}
+.babmenu .kjl a:hover .kjn,.babmenu .kjl a.on .kjn{background:var(--c);color:#06142e}
+.babmenu .kjl a.on{background:color-mix(in srgb,var(--c) 18%,transparent)}
+@media(max-width:1100px){.babmenu .kjf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.babmenu .kjf{grid-template-columns:1fr}.babmenu .kjh h3{font-size:17px}.babmenu .in2{padding-top:14px}}
 @media(max-width:480px){.babmenu .in2{grid-template-columns:1fr}}
 /* halaman bab */
 .babv .pb .eye{display:inline-block;font:700 12.5px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:#9fdcff;margin-bottom:8px}
@@ -3026,7 +3049,7 @@ show(location.hash.slice(1)||'beranda');
  vb.addEventListener('click',()=>{v.dataset.user=v.paused?'jeda':''});
 })();
 
-/* ===== Halaman Bab 1–13: perangkat bersama, menu "Bab FS", dan isi per bab =====
+/* ===== Halaman Bab 1–13: perangkat bersama, menu "Kajian", dan isi per bab =====
    Semua angka disalin dari Laporan FS V42. Halaman sumber = nomor halaman PDF; halaman cetak = PDF − 1. */
 (()=>{
  const BAB=window.BAB_FS?window.BAB_FS.filter(r=>/^Bab /.test(r[0])):[];
@@ -4004,16 +4027,22 @@ show(location.hash.slice(1)||'beranda');
  document.addEventListener('click',e=>{const k=e.target.closest('.bp-k');if(!k)return;const bp=k.closest('.bp');bp.querySelectorAll('.bp-k').forEach(x=>x.classList.toggle('on',x===k));bp.querySelector('.bp-info').innerHTML=bpInfo[k.dataset.bp]});
  document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.bp-k')){e.preventDefault();e.target.closest('.bp-k').dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 
- /* ---------- menu Bab FS ---------- */
+ /* ---------- menu Kajian ---------- */
  const btn=$('#navBab'),menu=$('#babMenu');
  if(btn&&menu){
-  menu.innerHTML=`<div class="in2">${BAB.map((r,i)=>{const n=i+1,t=tujuan(n);return `<a href="#${t}" data-n="${n}"><b>${n}</b><span>${r[1]}${ada(n)?'':`<small>${t==='laporan'?'Baca di laporan':'Lewat modul '+(MOD[t]||t)}</small>`}</span></a>`}).join('')}</div>`;
+  const TAG={1:'Gas dari mana, dan apakah pupuk membutuhkannya?',2:'Bahan baku dan keahlian yang sama dengan pupuk',3:'Dari laut Andaman sampai tangki pembeli',4:'Celah impor ada, sampai pesaing datang',5:'Gas yang terikat untuk metanol: 0 MMSCFD',6:'Teknologi matang, basis desain belum terkunci',7:'Bontang unggul tipis, PIM didahulukan',8:'12 langkah, empat izin jalur kritis',9:'AMDAL, bahaya besar, lisensi sosial',10:'SPV 55 : 25 : 20, COD Mei 2031',11:'NPV −US$345 jt, IRR 5,41%',12:'Hanya Jalan Mulus yang bisa positif',13:'Layak bersyarat, belum saatnya FID'};
+  const FASE=[['01','Mengapa proyek ini?','Konteks, strategi, gambaran',[1,2,3],'#3b9be8'],['02','Ada pasar dan gasnya?','Permintaan dan bahan baku',[4,5],'#18b6c9'],['03','Bisa dibangun?','Teknis, lokasi, izin, LST',[6,7,8,9],'#3daa4a'],['04','Layak dan siap dijalankan?','Organisasi, uang, risiko, keputusan',[10,11,12,13],'#f39a1e']];
+  const item=(n,c)=>{const r=BAB[n-1];if(!r)return'';const t=tujuan(n),m=t.startsWith('bab-')?'':(t==='laporan'?'Laporan':MOD[t]||t),
+    emb={7:'Peta 3D',11:'Hitung keuangan',12:'Simulator risiko',13:'Strategic thinking'}[n];
+   return `<a href="#${t}" data-n="${n}" style="--c:${c}"><b class="kjn">${String(n).padStart(2,'0')}</b><span class="kjt"><strong>${r[1]}</strong><small>${TAG[n]||''}</small>${emb||m?`<em>${emb?'▶ '+emb:'Lewat '+m}</em>`:''}</span><i aria-hidden="true">→</i></a>`};
+  menu.innerHTML=`<div class="in2"><div class="kjh"><div><span class="kjh-e">Kajian kelayakan · 13 bab</span><h3>Dari gas di laut Andaman sampai keputusan FID</h3></div><a class="kjh-l" href="#laporan" data-n="0">Baca laporan lengkap ↗</a></div>
+   <div class="kjf">${FASE.map(([no,j,sub,ns,c])=>`<section class="kjs" style="--c:${c}"><header><span>${no}</span><div><b>${j}</b><small>${sub}</small></div></header><div class="kjl">${ns.map(n=>item(n,c)).join('')}</div></section>`).join('')}</div></div>`;
   const buka=v=>{menu.hidden=!v;btn.setAttribute('aria-expanded',v)};
   btn.onclick=e=>{e.stopPropagation();buka(menu.hidden)};
   menu.addEventListener('click',()=>buka(false));
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==btn)buka(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){buka(false);btn.focus()}});
-  const tandai=()=>{const h=location.hash.slice(1),m=/^bab-(\d+)$/.exec(h);btn.classList.toggle('act',!!m);menu.querySelectorAll('a').forEach(a=>a.classList.toggle('on',m&&a.dataset.n===m[1]))};
+  const tandai=()=>{const h=location.hash.slice(1),m=/^bab-(\d+)$/.exec(h);btn.classList.toggle('act',!!m);menu.querySelectorAll('a[data-n]').forEach(a=>a.classList.toggle('on',!!m&&a.dataset.n===m[1]))};
   addEventListener('hashchange',tandai);tandai();
  }
  // label sumber di mana pun: buka pembaca laporan di halaman itu
