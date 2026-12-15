@@ -14,12 +14,12 @@
   ['Ella Fitria Amanda, S.Ds','Ella Fitria',['Product Development'],'Perum Peruri','Desain Produk','Institut Teknologi Sepuluh Nopember (ITS)','#f7a531']
  ];
  const tr=$('#timTr'),vp=$('#timVp');if(!tr)return;
- const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${bid.join(', ')}. ${inst}. Ketuk untuk memperbesar profil.">
+ const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${bid.join(' & ')}. ${inst}. Ketuk untuk memperbesar profil.">
   <div class="tk-ph"><div class="tk-in">
    <div class="tk-f"><img src="img/tim/${String(i+1).padStart(2,'0')}.webp" alt="" width="420" height="840" draggable="false"></div>
-   <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${bid.join(' · ')}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
+   <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${bid.join(' & ')}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
   </div></div>
-  <div class="tk-cap"><b>${nama}</b><span class="bd">${bid.join(' · ')}</span><span class="in">${inst}</span></div></button>`;
+  <div class="tk-cap"><b>${nama}</b><span class="bd">${bid.join(' & ')}</span><span class="in">${inst}</span></div></button>`;
  // tiga salinan: tengah asli, kiri-kanan klon, supaya putaran tidak pernah habis
  tr.innerHTML=[1,0,1].map(k=>T.map((t,i)=>kartu(t,i,k)).join('')).join('');
  const diam=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -65,7 +65,7 @@
  const isi=i=>{zi=(i+T.length)%T.length;const[nama,,bid,inst,jur,univ,c]=T[zi];zc.style.setProperty('--c',c);
   zm.querySelector('img').src=`img/tim/${String(zi+1).padStart(2,'0')}.webp`;zm.querySelector('img').alt='Foto '+nama;
   zm.querySelector('.tz-no').textContent=`Anggota ${zi+1} dari ${T.length}`;zm.querySelector('h3').textContent=nama;
-  zm.querySelector('.tz-bd').textContent=bid.join(' · ');zm.querySelector('.tz-in').textContent=inst;zm.querySelector('.tz-ed').innerHTML=`${jur}<br><span class="mute">${univ}</span>`};
+  zm.querySelector('.tz-bd').textContent=bid.join(' & ');zm.querySelector('.tz-in').textContent=inst;zm.querySelector('.tz-ed').innerHTML=`${jur}<br><span class="mute">${univ}</span>`};
  function buka(i,k){isi(i);asal=k;zm.hidden=false;document.body.style.overflow='hidden';
   // animasi: kartu tumbuh dari posisi foto yang disentuh
   if(k&&!diam&&zc.animate){const a=k.getBoundingClientRect(),b=zc.getBoundingClientRect();
