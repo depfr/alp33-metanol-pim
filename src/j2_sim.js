@@ -1,4 +1,4 @@
-/* ============ MODUL A: SIMULATOR (Bab 11 V41) ============ */
+/* ============ MODUL A: SIMULATOR (Bab 11 V42) ============ */
 (()=>{
  const BASE={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0};
  const segs={sKek:'kek',sDel:'delay',sLife:'life'};
@@ -22,7 +22,7 @@
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
 
- /* ---------- Checklist kriteria → Tabel 12.9 (V41), keempat skenario ---------- */
+ /* ---------- Checklist kriteria → Tabel 12.9 (V42), keempat skenario ---------- */
  const num=t=>(t||'').replace(/\./g,'').replace(/−/g,'-').match(/[+-]?\d+(?:,\d+)?/g)?.map(x=>+x.replace(',','.'))||[];
  const sgn=v=>(v>=0?'+':'−')+fmt(Math.abs(v)),neg=x=>isNaN(x)||x<0;
  const SK4=[['Jalan Mulus',1,1],['Pasar Sesak',1,0],['Terganjal Gas',0,1],['Terdampar',0,0]];
@@ -63,7 +63,7 @@
  $('#ckCard').addEventListener('change',e=>{if(e.target.closest('.ckf'))ck(true)});ck(false);
  $('#ckCard').addEventListener('click',e=>{if(e.target.id==='ckGo'){e.preventDefault();$('#simLight').scrollIntoView({behavior:'smooth',block:'center'})}});
 
- /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
+ /* ---------- Bab 10 V42: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];
  $('#gmtTab tbody').innerHTML=GM.map((g,i)=>{const q={...BASE,...g[1]},m=model(q),imp=g[0].includes('impas');const v=imp?'impas '+fmt(impas(q),2):((m.npv>=0?'+':'−')+'US$'+fmt(Math.abs(m.npv),1)+' jt')+(g[2].includes('IRR')?' · IRR '+pct(irr(m.cf)):'')+(g[2].includes('impas')?' · impas '+fmt(impas(q),1):'');
   return `<tr><td><button class="btn lvb" data-g="${i}"><span>${g[0]}</span></button></td><td data-k="Laporan"><b>${g[2]}</b></td><td data-k="Model"><b style="color:${imp?'#cfe1ff':m.npv>=0?'#7fe08b':'#ff8a8d'}">${v}</b></td></tr>`}).join('');

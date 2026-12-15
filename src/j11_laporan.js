@@ -1,15 +1,15 @@
-/* ===== Laporan V41: sampul & unduhan ===== */
+/* ===== Laporan V42: sampul & unduhan ===== */
 (()=>{
  if(!document.getElementById('v-laporan'))return;
- const PDF='laporan/ALP_33_Laporan_FS_Final_V41.pdf';
- const L=[['—','Ringkasan Eksekutif',2,null],['Bab 1','Pendahuluan',12,'kerangka'],['Bab 2','Kesesuaian Strategis',21,'kerangka'],['Bab 3','Gambaran Proyek',24,'beranda'],['Bab 4','Analisis Pasar',28,'peta'],['Bab 5','Kajian Bahan Baku Gas Bumi',46,'peta'],['Bab 6','Aspek Teknis',64,'eksplorasi'],['Bab 7','Kajian Lokasi dan Lahan',81,'peta'],['Bab 8','Aspek Regulasi, Kebijakan, dan Perizinan',93,'risiko'],['Bab 9','Aspek Lingkungan, Sosial, dan K3',116,'risiko'],['Bab 10','Aspek Organisasi dan Implementasi',126,'strategi'],['Bab 11','Aspek Keuangan',148,'keu'],['Bab 12','Analisis Risiko dan Skenario',154,'risiko'],['Bab 13','Kesimpulan dan Rekomendasi',169,'strategi'],['—','Daftar Pustaka',178,null],['—','Lampiran 6A–8A',184,null]];
+ const PDF='laporan/ALP_33_Laporan_FS_Final_V42.pdf';
+ const L=[['—','Ringkasan Eksekutif',2,null],['Bab 1','Pendahuluan',12,'kerangka'],['Bab 2','Kesesuaian Strategis',21,'kerangka'],['Bab 3','Gambaran Proyek',24,'beranda'],['Bab 4','Analisis Pasar',28,'peta'],['Bab 5','Kajian Bahan Baku Gas Bumi',46,'peta'],['Bab 6','Aspek Teknis',64,'eksplorasi'],['Bab 7','Kajian Lokasi dan Lahan',81,'peta'],['Bab 8','Aspek Regulasi, Kebijakan, dan Perizinan',93,'risiko'],['Bab 9','Aspek Lingkungan, Sosial, dan K3',116,'risiko'],['Bab 10','Aspek Organisasi dan Implementasi',126,'strategi'],['Bab 11','Aspek Keuangan',148,'keu'],['Bab 12','Analisis Risiko dan Skenario',154,'risiko'],['Bab 13','Kesimpulan dan Rekomendasi',169,'strategi'],['—','Daftar Pustaka',177,null],['—','Lampiran 6A–8A',183,null]];
  const NM={kerangka:'Kerangka Pikir',beranda:'Beranda',peta:'Peta 3D',eksplorasi:'Game',risiko:'Risiko',strategi:'Strategic Thinking',simulator:'Simulator',keu:'Perhitungan Keuangan'};
  $('#lpToc').innerHTML=L.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="pg">hlm. PDF ${r[2]}</td><td style="text-align:right"><a href="#laporan" data-pg="${r[2]}">Hlm. ${r[2]} ↗</a>${r[3]?` <a class="w" href="#${r[3]}" data-go="${r[3]}">${NM[r[3]]} →</a>`:''}${r[0]==='Bab 11'?` <a class="w" href="#presentasi" data-keu="1">Perhitungan →</a>`:''}</td></tr>`).join('');
  $('#lpToc').onclick=e=>{const pgl=e.target.closest('[data-pg]');if(pgl){e.preventDefault();openRd(+pgl.dataset.pg);return}const a=e.target.closest('[data-go],[data-keu]');if(!a)return;e.preventDefault();if(a.dataset.keu)go('keu');else go(a.dataset.go)};
 
  /* pembaca halaman (gambar per halaman, tanpa plugin PDF) */
  document.body.appendChild($('#rd'));
- const N=189,src=n=>`laporan/hal/${String(n).padStart(3,'0')}.webp`;let pg=1;
+ const N=188,src=n=>`laporan/hal/${String(n).padStart(3,'0')}.webp`;let pg=1;
  $('#rdC').innerHTML=L.map(r=>`<option value="${r[2]}">${r[0]==='—'?'':r[0]+' · '}${r[1]}</option>`).join('');
  function show(n){pg=Math.max(1,Math.min(N,n));const im=$('#rdI');im.classList.add('ld');im.onload=()=>im.classList.remove('ld');im.src=src(pg);im.alt='Halaman '+pg+' laporan';$('#rdN').value=pg;
   let c=L[0][2];L.forEach(r=>{if(r[2]<=pg)c=r[2]});$('#rdC').value=c;[pg+1,pg-1,pg+2].forEach(k=>{if(k>=1&&k<=N){const i=new Image();i.src=src(k)}});$('#rdV').scrollTop=0}
@@ -26,7 +26,7 @@
  let DL=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
  const msg=t=>{$('#lpMsg').textContent=t};
  $('#lpDl').addEventListener('click',async e=>{if(!DL)return;e.preventDefault();msg('Menyiapkan unduhan…');
-  try{const r=await fetch(PDF);if(!r.ok)throw{code:'unavailable'};const blob=await r.blob();await DL.save({filename:'ALP_33_Laporan_FS_Final_V41.pdf',data:blob});msg('Laporan tersimpan.')}
+  try{const r=await fetch(PDF);if(!r.ok)throw{code:'unavailable'};const blob=await r.blob();await DL.save({filename:'ALP_33_Laporan_FS_Final_V42.pdf',data:blob});msg('Laporan tersimpan.')}
   catch(err){const c=err&&err.code;msg(c==='declined'?'Unduhan dibatalkan.':c==='rate_limited'?'Tunggu sebentar, lalu coba lagi.':c==='host_unavailable'?'Aplikasi ini tidak bisa menyimpan file; buka website di peramban atau komputer.':'Unduhan tidak tersedia di tampilan ini; laporan tetap bisa dibaca lewat "Baca di sini".')}});
  $('#lpCp').onclick=async()=>{const u=new URL(PDF,location.href).href;try{await navigator.clipboard.writeText(u);$('#lpMsg').textContent='Tautan laporan tersalin: '+u}catch(e){$('#lpMsg').textContent=u}};
 })();

@@ -1,4 +1,4 @@
-/* ===== Strategic Thinking · Bab 13 V41 ===== */
+/* ===== Strategic Thinking · Bab 13 V42 ===== */
 (()=>{
  const st=document.getElementById('v-strategi');if(!st)return;
  /* 7I */
