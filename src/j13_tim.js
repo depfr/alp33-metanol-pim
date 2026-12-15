@@ -91,7 +91,7 @@
 /* ===== Daftar Bab 1–13 di Beranda (data bab & halaman dari modul Laporan) ===== */
 (()=>{
  const g=$('#babGrid');if(!g||!window.BAB_FS)return;
- const NM={kerangka:'Kerangka Pikir',beranda:'Beranda',peta:'Peta 3D',eksplorasi:'Eksplorasi',risiko:'Risiko',strategi:'Strategic Thinking',simulator:'Simulator'};
+ const NM={kerangka:'Kerangka Pikir',beranda:'Beranda',peta:'Peta 3D',eksplorasi:'Eksplorasi',risiko:'Simulator Risiko',strategi:'Strategic Thinking',simulator:'Simulator',keu:'Perhitungan Keuangan'};
  const B=window.BAB_FS.filter(r=>/^Bab /.test(r[0]));
  g.innerHTML=B.map(([kode,judul,hal,mod])=>{const n=kode.replace('Bab ','');return `<article class="bb"><span class="no" aria-hidden="true">${n.padStart(2,'0')}</span><small>${kode}</small><h3>${judul}</h3>
   <div class="act"><button data-hal="${hal}" aria-label="Baca ${kode} ${judul} mulai halaman ${hal}">Baca · hlm. ${hal}</button>${mod&&mod!=='beranda'?`<button class="m" data-go="${mod}">${NM[mod]} →</button>`:''}</div></article>`}).join('');

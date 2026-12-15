@@ -1,7 +1,7 @@
-/* ============ MODUL A: SIMULATOR (Bab 11 V39) ============ */
+/* ============ MODUL A: SIMULATOR (Bab 11 V41) ============ */
 (()=>{
  const BASE={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.10,life:25,ekspor:0};
- const segs={sInt:'int',sKek:'kek',sDel:'delay',sLife:'life',sR:'r'};
+ const segs={sKek:'kek',sDel:'delay',sLife:'life'};
  const P=()=>({gas:S.gas,nb:S.nb,capex:S.capex,kek:S.kek,delay:S.delay,stabil:S.stabil,int:S.int,r:S.r,life:S.life,ekspor:S.ekspor});
  const col=v=>{const a=Math.min(1,Math.abs(v)/700);return v>=0?`rgba(61,170,74,${.25+.75*a})`:`rgba(229,72,77,${.15+.8*a})`};
  $('#simScen').innerHTML=DATA.skenario.map((s,i)=>`<button class="btn" data-s="${i}" style="border-left:5px solid ${s.c}">${s.nama}<small>${s.kode}</small><small style="color:#fff">NPV ${s.npv} jt</small></button>`).join('');
@@ -18,22 +18,17 @@
  const inp=(id,k,f=v=>v)=>$(id).oninput=e=>{S[k]=f(+e.target.value);$$('.plan').forEach(x=>x.classList.remove('on'));render()};
  inp('#iGas','gas');inp('#iNb','nb');inp('#iSt','stabil');inp('#iCap','capex');inp('#iEx','ekspor',v=>v/100);
  for(const [id,k] of Object.entries(segs))$('#'+id).onclick=e=>{const b=e.target.closest('.btn');if(!b)return;S[k]=k==='kek'?(b.dataset.v==='2'?2:b.dataset.v==='1'):+b.dataset.v;$$('.plan').forEach(x=>x.classList.remove('on'));sync()};
- $('#simScen').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=DATA.skenario[+b.dataset.s];Object.assign(S,{...BASE,gas:s.gas,nb:s.nb});$('#scenTxt').innerHTML=`<b style="color:${s.c}">${s.nama}</b>: laporan NPV ${s.npv} jt, IRR ${s.irr}, impas US$${s.be}/t${s.extra?` (${s.extra})`:''}. Simulator menampilkan satu titik di rentang itu. → ${s.respons}`;sync()};
+ $('#simScen').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const s=DATA.skenario[+b.dataset.s];Object.assign(S,{...BASE,gas:s.gas,nb:s.nb});$('#scenTxt').innerHTML=`<b style="color:${s.c}">${s.nama}</b>: laporan NPV ${s.npv} jt, IRR ${s.irr}, impas US$${s.be}/t${s.extra?` (${s.extra})`:''}; dengan pembebasan PPh 10 tahun NPV ${s.npvK}${s.irrK?`, IRR ${s.irrK}`:''}, impas US$${s.beK}/t (Tabel 12.9). Simulator menampilkan satu titik di rentang itu. → ${s.respons}`;sync()};
  $('#fidChk').onchange=e=>{S.fid[+e.target.dataset.f]=e.target.checked;render()};
  $('#simReset').onclick=()=>{Object.assign(S,BASE);$('#scenTxt').textContent='';$$('.plan').forEach(x=>x.classList.remove('on'));$('#planOut').textContent='Pilih satu rencana untuk melihat hasil laporan dan hasil model Bab 11 dengan pengaturan serupa.';sync()};
 
- /* ---------- Rencana ALP (Tabel 11.7) ---------- */
- const PL=[
-  {n:'Pasar bebas',q:'Netback 360 · gas 7,0',irr:'5,0%',npv:'−386',eq:'4,1%',set:{nb:360,gas:7}},
-  {n:'Ekspor dan CAPEX naik 25%',q:'Netback 300 · gas 8,0 · CAPEX +25%',irr:'Negatif',npv:'−1.238',eq:'Negatif',set:{nb:300,gas:8,capex:1270},note:'CAPEX +25% = US$1.312 jt; slider dibatasi US$1.270 jt (batas Tabel 11.4).'},
-  {n:'Kontrak dan integrasi CO₂',q:'Netback 400 · gas 6,5 · CO₂',irr:'10,7%',npv:'+18',eq:'13,6%',set:{nb:400,gas:6.5,int:27,r:.105}},
-  {n:'CO₂, gas lebih murah, insentif 10 th',q:'Netback 400 · gas 6,0 · CO₂ · PPh 10 th',irr:'12,8%',npv:'+195',eq:'16,5%',set:{nb:400,gas:6,int:27,kek:true,r:.105}},
-  {n:'Harga tinggi, CO₂, insentif pajak',q:'Netback 450 · gas 6,5 · CO₂ · PPh 10 th',irr:'15,2%',npv:'+416',eq:'20,9%',set:{nb:450,gas:6.5,int:27,kek:true,r:.105}}];
- $('#plans').innerHTML=PL.map((p,i)=>`<button class="plan" data-p="${i}"><b>${p.n}</b><span class="q">${p.q}</span><span class="n" style="color:${p.npv.startsWith('+')?'#7fe08b':'#ff8a8d'}">${p.npv}</span><small>NPV laporan, US$ jt</small><small>IRR proyek ${p.irr} · ekuitas ${p.eq}</small></button>`).join('');
- $('#plans').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PL[+b.dataset.p];Object.assign(S,{...BASE,...p.set});$$('.plan').forEach(x=>x.classList.toggle('on',x===b));$('#scenTxt').textContent='';sync();
-  const m=model(P());$('#planOut').innerHTML=`<b>${p.n}.</b> Laporan (model ALP): NPV <b>${p.npv}</b> jt, IRR proyek ${p.irr}, IRR ekuitas ${p.eq}. Model Bab 11 di simulator dengan pengaturan serupa: NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}.${p.note?' '+p.note:''} Selisih berasal dari asumsi konsumsi gas dasar (32 vs 30 MMBtu/t) dan cara model ALP menghitung paket.`};
+ /* ---------- Empat skenario Bab 12 (Tabel 12.9 V41): tanpa dan dengan PPh 10 tahun ---------- */
+ const PT=[[6.5,450],[6.5,360],[9,450],[9,360]];
+ $('#plans').innerHTML=DATA.skenario.map((s,i)=>`<button class="plan" data-p="${i}" style="border-color:${s.c}55"><b style="color:${s.c}">${s.nama}</b><span class="q">${s.kode}</span><small>Tanpa insentif</small><span class="n" style="font-size:16px;color:${s.npv.includes('+')?'#7fe08b':'#ff8a8d'}">${s.npv}</span><small>Dengan PPh 10 th</small><span class="n" style="font-size:16px;color:${s.npvK.includes('+')?'#7fe08b':'#ff8a8d'}">${s.npvK}</span><small>IRR ${s.irr} → ${s.irrK} · impas ${s.be} → ${s.beK}</small></button>`).join('');
+ $('#plans').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=DATA.skenario[+b.dataset.p];Object.assign(S,{...BASE,gas:s.gas,nb:s.nb,kek:true});$$('.plan').forEach(x=>x.classList.toggle('on',x===b));$('#scenTxt').textContent='';sync();
+  const m=model(P());$('#planOut').innerHTML=`<b style="color:${s.c}">${s.nama}</b> dengan pembebasan PPh 10 tahun. Laporan: NPV <b>${s.npvK}</b> jt (IRR ${s.irrK}). Simulator kini di gas US$${fmt(s.gas,1)} dan netback US$${s.nb}/t: NPV <b style="color:${m.npv>=0?'#7fe08b':'#ff8a8d'}">${usd(m.npv)}</b>, IRR ${pct(irr(m.cf))}. Pembebasan PPh hanya berlaku bila tapak di dalam delineasi KEK Arun (R19) dan proyek punya laba kena pajak.`};
 
- /* ---------- Bab 10 V39: gerbang pajak GMT ---------- */
+ /* ---------- Bab 10 V41: gerbang pajak GMT ---------- */
  const GM=[['PPh KEK · gas 7 · netback 400',{kek:true},'−287,6 · impas 447,6'],['KEK tergerus GMT · gas 7 · netback 400',{kek:2},'−326,7'],['PPh KEK · gas 7 · netback 450',{kek:true,nb:450},'+14,4 · IRR 10,18%'],['KEK tergerus GMT · gas 7 · netback 450',{kek:2,nb:450},'−57,6'],['PPh KEK · gas 6,5 · netback 450',{kek:true,nb:450,gas:6.5},'+105,7 · IRR 11,29%'],['Tanpa insentif · gas 6,5 · impas',{gas:6.5},'impas 452,84']];
  $('#gmtTab tbody').innerHTML=GM.map((g,i)=>{const q={...BASE,...g[1]},m=model(q),imp=g[0].includes('impas');const v=imp?'impas '+fmt(impas(q),2):((m.npv>=0?'+':'−')+'US$'+fmt(Math.abs(m.npv),1)+' jt')+(g[2].includes('IRR')?' · IRR '+pct(irr(m.cf)):'')+(g[2].includes('impas')?' · impas '+fmt(impas(q),1):'');
   return `<tr><td><button class="btn lvb" data-g="${i}"><span>${g[0]}</span></button></td><td data-k="Laporan"><b>${g[2]}</b></td><td data-k="Model"><b style="color:${imp?'#cfe1ff':m.npv>=0?'#7fe08b':'#ff8a8d'}">${v}</b></td></tr>`}).join('');
@@ -43,16 +38,15 @@
   {n:'Harga jual (netback)',d:'US$400 → US$450/t',on:p=>p.nb>=450,set:v=>S.nb=v?450:400,eff:{nb:450},who:'Offtake take-or-pay berformula dengan floor',fid:2},
   {n:'Harga gas sampai pabrik',d:'US$7,0 → US$6,5/MMBtu (setara HGBT)',on:p=>p.gas<=6.5,set:v=>S.gas=v?6.5:7,eff:{gas:6.5},who:'Negosiasi PJBG, HGBT untuk metanol',fid:1},
   {n:'Pembebasan PPh 10 tahun',d:'PPh 0% tahun operasi 1–10, lalu 22%',on:p=>p.kek===true,set:v=>S.kek=v,eff:{kek:true},who:'Persil di dalam delineasi KEK Arun; lolos Tax Opinion GMT sebelum Gerbang 2',fid:4},
-  {n:'Integrasi CO₂ dari amonia PIM',d:'Konsumsi gas 30 → 27 MMBtu/t (ilustratif)',on:p=>p.int<=27,set:v=>S.int=v?27:30,eff:{int:27},who:'Desain proses, ketersediaan CO₂ dan hidrogen',fid:3},
   {n:'CAPEX −10%',d:'US$1.050 → US$945 juta',on:p=>p.capex<=945,set:v=>S.capex=v?945:1050,eff:{capex:945},who:'Fasilitas bersama, EPCC lump-sum turnkey',fid:3},
   {n:'Jadwal COD (risiko)',d:'Mundur 1 tahun',on:p=>p.delay>=1,set:v=>S.delay=v?1:0,eff:{delay:1},who:'Sinkron dengan gas pertama South Andaman',neg:1}];
  const B0=model(BASE),BI=irr(B0.cf),BE=impas(BASE);
  const own=LV.map(l=>{const q={...BASE,...l.eff},m=model(q);return{dn:m.npv-B0.npv,ir:irr(m.cf),be:impas(q)}});
  $('#lvTab tbody').innerHTML=LV.map((l,i)=>`<tr><td>${i+1}</td><td><button class="btn lvb${l.neg?' neg':''}" data-l="${i}"><span class="sw"></span><span>${l.n}<small>${l.d}</small></span></button></td><td><b style="color:${own[i].dn>=0?'#7fe08b':'#ff8a8d'}">${usd(own[i].dn)}</b><small class="mute" style="display:block">NPV ${usd(B0.npv+own[i].dn)} · IRR ${fmt(BI*100,2)}% → ${fmt(own[i].ir*100,2)}% · impas US$${fmt(own[i].be)}/t</small></td><td>${l.who}${l.fid?`<small class="mute" style="display:block">Terkait syarat FID #${l.fid}</small>`:''}</td></tr>`).join('');
  $('#lvTab').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=LV[+b.dataset.l];l.set(!l.on(S));$('#scenTxt').textContent='';sync()};
- $('#lvAll').onclick=()=>{Object.assign(S,{nb:Math.max(S.nb,450),gas:Math.min(S.gas,6.5),kek:true,int:27,capex:Math.min(S.capex,945),delay:0});sync()};
+ $('#lvAll').onclick=()=>{Object.assign(S,{nb:Math.max(S.nb,450),gas:Math.min(S.gas,6.5),kek:true,int:30,capex:Math.min(S.capex,945),delay:0});sync()};
  $('#lvNone').onclick=()=>$('#simReset').click();
- $('#lvCombo').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=+c.dataset.c;Object.assign(S,{nb:k&1?450:400,gas:k&2?6.5:7,kek:!!(k&4),int:k&8?27:30,capex:k&16?945:1050,delay:0});sync()};
+ $('#lvCombo').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=+c.dataset.c;Object.assign(S,{nb:k&1?450:400,gas:k&2?6.5:7,kek:!!(k&4),int:30,capex:k&16?945:1050,delay:0});sync()};
  function lever(p){
   $$('#lvTab [data-l]').forEach(b=>b.classList.toggle('on',LV[+b.dataset.l].on(p)));
   let q={...BASE},prev=B0.npv;const steps=[['Kasus acuan',prev,'b']];
@@ -70,18 +64,18 @@
    if(i<steps.length-1&&st[2]!=='e')o+=`<line x1="${x+w}" x2="${x+bw}" y1="${Y(run)}" y2="${Y(run)}" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/>`});
   s.innerHTML=o;
   $('#lvOut').innerHTML=fin>=0?`<b style="color:#7fe08b">Celah FID tertutup:</b> NPV ${usd(fin)}, IRR ${pct(irr(model(p).cf))}. Kombinasi ini masih harus dibuktikan dengan dokumen (PJBG, offtake, penawaran EPC, persetujuan fasilitas PPh) sebelum FID.`:`<b style="color:#ff8a8d">Masih kurang ${usd(-fin).replace('+','')}</b> untuk mencapai NPV = 0 (IRR ${pct(irr(model(p).cf))} vs ambang 10%). Netback impas pada posisi ini: US$${fmt(impas(p))}/t.`;
-  const res=[];for(let k=1;k<32;k++){const q2={...p,nb:k&1?450:400,gas:k&2?6.5:7,kek:!!(k&4),int:k&8?27:30,capex:k&16?945:1050};const v=model(q2).npv;if(v>=0)res.push([k,v,[1,2,4,8,16].filter(x=>k&x).length])}
-  res.sort((a,b)=>a[2]-b[2]||b[1]-a[1]);const nm=k=>['Netback 450','Gas 6,5','PPh 10 th','CO₂','CAPEX 945'].filter((_,i)=>k&(1<<i)).join(' + ');
+  const res=[];for(let k=1;k<32;k++){if(k&8)continue;const q2={...p,nb:k&1?450:400,gas:k&2?6.5:7,kek:!!(k&4),int:30,capex:k&16?945:1050};const v=model(q2).npv;if(v>=0)res.push([k,v,[1,2,4,8,16].filter(x=>k&x).length])}
+  res.sort((a,b)=>a[2]-b[2]||b[1]-a[1]);const nm=k=>['Netback 450','Gas 6,5','PPh 10 th','','CAPEX 945'].filter((_,i)=>k&(1<<i)).join(' + ');
   const mins=res.filter(r=>r[2]===(res[0]||[])[2]);
-  $('#lvCombo').innerHTML=`<b style="font-size:14px">Kombinasi paling sedikit yang membuat NPV ≥ 0${p.delay||p.stabil<900||p.life<25||p.r>.1||p.ekspor?' (pada COD/produksi/umur/diskonto/ekspor saat ini)':''}:</b><br>`+(mins.length?mins.slice(0,6).map(r=>`<button class="chip" data-c="${r[0]}">${nm(r[0])} <b>${usd(r[1])}</b></button>`).join(''):'<span class="mute">Tidak ada kombinasi lima pengungkit yang cukup pada posisi ini.</span>')+`<div class="src" style="margin-top:6px">${res.length} dari 31 kombinasi menghasilkan NPV ≥ 0. Tanpa netback ≥US$450/t, hanya kombinasi gas + PPh + CO₂ + CAPEX yang hampir cukup: harga jual adalah pengungkit terbesar (Tabel 11.10).</div>`;
+  $('#lvCombo').innerHTML=`<b style="font-size:14px">Kombinasi paling sedikit yang membuat NPV ≥ 0${p.delay||p.stabil<900||p.life<25||p.r>.1||p.ekspor?' (pada COD/produksi/umur/diskonto/ekspor saat ini)':''}:</b><br>`+(mins.length?mins.slice(0,6).map(r=>`<button class="chip" data-c="${r[0]}">${nm(r[0])} <b>${usd(r[1])}</b></button>`).join(''):'<span class="mute">Tidak ada kombinasi lima pengungkit yang cukup pada posisi ini.</span>')+`<div class="src" style="margin-top:6px">${res.length} dari 31 kombinasi menghasilkan NPV ≥ 0. Tanpa netback ≥US$450/t, hanya kombinasi gas + PPh + CO₂ + CAPEX yang hampir cukup: harga jual adalah pengungkit terbesar (Tabel 11.9).</div>`;
  }
 
- /* ---------- Tabel 11.9 live ---------- */
+ /* ---------- Tabel 11.8 live ---------- */
  function grid9(p){const GS=[6,6.5,7,9],NS=[400,440,450,480];
   $('#g9').innerHTML=`<table class="grid9"><tr><th>Gas \\ Netback</th><th>Impas</th>${NS.map(n=>`<th>US$${n}</th>`).join('')}</tr>${GS.map(g=>`<tr><th>US$${fmt(g,g%1?1:0)}</th><td class="be">${fmt(impas({...p,gas:g}),0)}</td>${NS.map(n=>{const v=model({...p,gas:g,nb:n}).npv;return `<td data-g="${g}" data-n="${n}" class="${Math.abs(S.gas-g)<.01&&S.nb===n?'cur':''}" style="background:${col(v)}">${fmt(v)}</td>`}).join('')}</tr>`).join('')}</table>`}
  $('#g9').onclick=e=>{const c=e.target.closest('[data-g]');if(!c)return;S.gas=+c.dataset.g;S.nb=+c.dataset.n;sync()};
 
- /* ---------- FCF Tabel 11.8 ---------- */
+ /* ---------- FCF Tabel 11.7 ---------- */
  function fcfTab(p,m){const d=p.delay,rows=m.rows,r=p.r,c0=p.capex;let cum=0;const out=[];const pv=(v,t)=>v/Math.pow(1+r,t);
   [.2,.45,.35].forEach((f,t)=>{const v=-c0*f;cum+=pv(v,t);out.push([`t${t}`,'–','–','–',fmt(c0*f,1),fmt(v,1),fmt(pv(v,t),1),fmt(cum,1)])});
   for(let i=0;i<d;i++){const t=3+i;out.push([`t${t} · tunda`,'0','0','0','0','0','0',fmt(cum,1)])}
@@ -93,7 +87,7 @@
   $('#ftTab').innerHTML=`<tr><th>Periode</th><th>EBITDA</th><th>Pajak</th><th>Δ modal kerja</th><th>CAPEX / pemeliharaan</th><th>FCF</th><th>PV FCF</th><th>NPV kumulatif</th></tr>`+out.map(r=>`<tr>${r.map((c,i)=>`<td${i===7&&c.startsWith('−')?' style="color:#ff8a8d"':''}>${c}</td>`).join('')}</tr>`).join('');
   $('#ftNote').textContent=`US$ juta · diskonto ${fmt(r*100,1)}% · *pajak naik setelah depresiasi 20 tahun berakhir · NPV = ${fmt(cum,2)}`}
 
- /* ---------- Tornado Tabel 11.10 ---------- */
+ /* ---------- Tornado Tabel 11.9 ---------- */
  function drawTor(p,base){
   const D=[['Netback ±10%',{nb:p.nb*1.1},{nb:p.nb*.9}],['Gas ±10%',{gas:p.gas*.9},{gas:p.gas*1.1}],['CAPEX ±10%',{capex:p.capex*.9},{capex:p.capex*1.1}],['PPh 10 th: ya ↔ tidak',{kek:true},{kek:false}],['COD: tepat ↔ mundur 1 th',{delay:0},{delay:p.delay+1}],['Umur: 25 ↔ 20 th',{life:25},{life:20}]];
   const rows=D.map(([n,a,b])=>[n,model({...p,...a}).npv-base,model({...p,...b}).npv-base]).sort((u,v)=>Math.abs(v[2]-v[1])-Math.abs(u[2]-u[1]));
@@ -115,7 +109,7 @@
  function expo(p){const v=900,x=p.ekspor,rev=(v*(1-x)*p.nb+v*x*350)/1000,rev0=v*p.nb/1000,m=model(p),m0=model({...p,ekspor:0});
   const D=[['Filipina',35571,273],['Vietnam',18443,254],['Jepang',10300,240],['Thailand',2200,255]];
   $('#exp').innerHTML=`<p style="margin:0 0 8px;font-size:14px">Geser <b>porsi ekspor</b> di panel kiri. Pada porsi ${fmt(x*100)}% (${fmt(v*x)} ribu t dari 900 ribu t) dengan netback ekspor US$350/t, pendapatan stabil <b>US$${fmt(rev,1)} jt</b> vs US$${fmt(rev0,1)} jt bila semua domestik (selisih <b style="color:${rev<rev0?'#ff8a8d':'#7fe08b'}">${fmt(rev-rev0,1)}</b>). NPV berubah ${usd(m.npv-m0.npv)}.</p>
-  <p style="margin:0 0 4px;font-size:13px;color:var(--mute)">Tujuan ekspor metanol Indonesia 2025 (Tabel 11.11) · total 66.533 t · rata-rata US$263/t</p>${D.map(d=>`<div class="hbar"><span style="width:6em">${d[0]}</span><i style="width:${d[1]/35571*55}%;background:#2fa84f"></i><b>${fmt(d[1])} t · US$${d[2]}/t</b></div>`).join('')}
+  <p style="margin:0 0 4px;font-size:13px;color:var(--mute)">Tujuan ekspor metanol Indonesia 2025 (Tabel 11.10) · total 66.533 t · rata-rata US$263/t</p>${D.map(d=>`<div class="hbar"><span style="width:6em">${d[0]}</span><i style="width:${d[1]/35571*55}%;background:#2fa84f"></i><b>${fmt(d[1])} t · US$${d[2]}/t</b></div>`).join('')}
   <p class="src">Contoh laporan: 100 ribu t dialihkan ke ekspor US$350/t → pendapatan US$360 → US$355 jt/th. Indonesia tetap mengimpor 574.136 t dari Malaysia (2025): surplus nasional harus dibuktikan dengan data produksi dan konsumsi tahun yang sama.</p>`}
  function ind(p,m,ir,be){const dscr=p.capex<=1075?'±0,55×':'0,53×';const rows=[['NPV pada diskonto '+fmt(p.r*100,1)+'%',usd(m.npv),'> 0',m.npv>0],['IRR proyek',pct(ir),'≥ 10%',ir>=.10],['Netback impas',`US$${fmt(be)}/t`,`≤ harga kontrak (US$${p.nb})`,be<=p.nb],['Netback impas, gas US$6,5',`US$${fmt(impas({...p,gas:6.5}))}/t`,'≤ harga kontrak',impas({...p,gas:6.5})<=p.nb],['Netback impas, gas US$9,0',`US$${fmt(impas({...p,gas:9}))}/t`,'≤ harga kontrak',impas({...p,gas:9})<=p.nb],['DSCR tahun pertama (utang 60%)',dscr+' (laporan)','≥ 1,3×',false]];
   $('#indT').innerHTML=`<table class="ind"><tr><th>Indikator</th><th>Posisi Anda</th><th>Ambang</th><th></th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td><span class="okb ${r[3]?'y':'n'}">${r[3]?'Lolos':'Belum'}</span></td></tr>`).join('')}</table><p class="src">Laporan, kasus dasar CAPEX US$1.050 jt: NPV −US$345 jt; IRR 5,41%; impas US$468 / 453 / 529 (gas 7 / 6,5 / 9); PPh 10 th: −US$288 jt (IRR 6,14%); DSCR ±0,55×. DSCR tidak dihitung ulang karena struktur utang ada di Bab 10.</p>`}

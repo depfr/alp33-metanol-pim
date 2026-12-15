@@ -1,4 +1,4 @@
-/* ===== Presentasi · Perhitungan Keuangan Bab 11 (V39) ===== */
+/* ===== Presentasi · Perhitungan Keuangan Bab 11 (V41) ===== */
 (()=>{
  const sec=document.getElementById('v-presentasi');if(!sec||!document.getElementById('kScene'))return;
  const B={gas:7,nb:400,capex:1050,kek:false,delay:0,stabil:900,int:30,r:.1,life:25,ekspor:0};
@@ -91,7 +91,7 @@
   {s:'Apa yang membuat layak',t:'NPV positif hanya muncul dari kombinasi kontrak, bukan dari satu pengungkit',q:'Hasil model Bab 11 untuk kombinasi yang diuji (CAPEX US$1.050 jt).',
    b:()=>{const C=[['Kasus dasar · gas 7, netback 400',{},'#8a97ad'],['PPh dibebaskan 10 tahun',{kek:true},'#2ba3e0'],['Gas US$6,3',{gas:6.3},'#2ba3e0'],['Netback US$440',{nb:440},'#2ba3e0'],['Netback 450 + PPh 10 th',{nb:450,kek:true},'#3daa4a'],['Gas 6,5 + netback 450 + PPh 10 th',{gas:6.5,nb:450,kek:true},'#3daa4a'],['Gas 6 + netback 480',{gas:6,nb:480},'#3daa4a']].map(c=>[c[0],model({...B,...c[1]}).npv,c[2]]);
     const W=380,L=176,X=v=>L+(v+360)/(640)*(W-L-34);return `<div class="kgrid an"><div class="kviz"><h5>NPV hasil model (US$ jt)</h5><svg viewBox="0 0 ${W} ${C.length*30+14}"><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${C.length*30+4}" stroke="rgba(255,255,255,.5)"/>${C.map((c,i)=>{const y=6+i*30,x0=X(0),x1=X(c[1]);return T(0,y+15,c[0],'font-size="11" fill="#c4d3ea"')+`<rect x="${Math.min(x0,x1)}" y="${y+3}" width="${Math.abs(x1-x0)}" height="16" rx="4" fill="${c[1]<0?'#e5484d':'#3daa4a'}"/>`+T(c[1]<0?x0+4:x1+4,y+15,(c[1]<0?'−':'+')+fmt(Math.abs(c[1])),`font-size="11" font-weight="700" fill="${c[1]<0?'#ff8a8d':'#7fe08b'}"`)}).join('')}</svg></div>
-    <div><div class="kf">Paket ALP terbaik (Tabel 11.7):<br>harga tinggi + CO₂ + insentif<br>netback 450 · gas 6,5 → IRR proyek <b class="g">15,2%</b><br><span class="m">(model ALP terpisah: diskonto 10,5%, intensitas gas turun)</span></div><button class="btn pri" id="kSim" style="margin-top:12px;width:100%">Uji kombinasi sendiri di Simulator →</button></div></div>`},
+    <div><div class="kf">Skenario terbaik (Tabel 12.9):<br>Jalan Mulus + PPh 10 tahun<br>gas 6,0–6,5 · netback 450–480 → NPV <b class="g">+106 s.d. +378</b> jt, IRR <b class="g">11,3–14,4%</b><br><span class="m">(tanpa insentif: −14 s.d. +215 jt)</span></div><button class="btn pri" id="kSim" style="margin-top:12px;width:100%">Uji kombinasi sendiri di Simulator →</button></div></div>`},
    so:'Kelayakan ditentukan dua kontrak: gas ≤US$6,5/MMBtu dan offtake take-or-pay dengan netback ≥US$453–468/t, ditambah insentif PPh.',
    n:'Tidak ada satu pengungkit yang cukup sendirian. PPh saja masih minus, gas 6,3 saja masih minus. NPV baru positif bila harga jual dan harga gas sama-sama dikunci lewat kontrak. Itu yang menjadi syarat FID kami. Silakan kita uji langsung di simulator.'}
  ];
