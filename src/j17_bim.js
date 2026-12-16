@@ -1,5 +1,6 @@
 /* ===== Bab 6 · Model 3D konseptual pabrik (gaya BIM) =====
-   Penggambar canvas 2D sendiri (tanpa pustaka): proyeksi perspektif dengan pemotongan bidang dekat,
+   Tampilan utama memakai WebGL (lib/pabrik3d.js, sumber src/3d/pabrik3d.js), dimuat saat model terlihat.
+   Cadangan bila WebGL tidak tersedia: penggambar canvas 2D sendiri (tanpa pustaka): proyeksi perspektif dengan pemotongan bidang dekat,
    pencahayaan matahari + langit, bayangan di tanah, kabut jarak, detail bertingkat (LOD) yang muncul saat zoom.
    Tata letak mengikuti urutan Gambar 6.1 dan delapan zona Tabel 6.19. Ukuran ilustratif, bukan dimensi desain. */
 (()=>{
@@ -43,16 +44,16 @@
  obj('des','U-020','Desulfurisasi (ZnO guard bed)','Z-1',1,'Proses','Hydrogenation reactor dan ZnO guard bed menurunkan sulfur agar katalis reformer dan sintesis tidak teracuni.',o=>{vessel(o,8,-3,0,11,2,C.vessel);vessel(o,8,3,0,11,2,C.vessel);platform(o,8,-3,8,2);platform(o,8,3,8,2);det(()=>{hcyl(o,8,12.5,0,1,.4,C.steel,'z',8);box(o,8,12.2,0,.4,.6,6,C.steel)})},[8,14,0],20);
  obj('smr','U-030','SMR · reformer primer','Z-2',2,'Proses','Tubular fired reformer: gas + steam pada tabung berkatalis di dalam tungku. Purge gas dan light ends dipakai sebagai bahan bakar.',o=>{
   box(o,24,0,0,14,15,12,C.furn,'#9e5426');box(o,35,0,0,8,22,9,'#b8602b','#7a4220');box(o,30,15,0,4,2.2,7,C.refr);cyl(o,38,0,22,24,1.5,C.stack);frus(o,38,0,46,1,1.5,1.8,C.dark,false);
-  det(()=>{for(let i=0;i<5;i++){box(o,19.5+i*2.2,2,-6.15,1.2,1.2,.4,'#3b3f45');box(o,19.5+i*2.2,2,6.15,1.2,1.2,.4,'#3b3f45')}for(let y=4;y<15;y+=5){box(o,24,y,-6.2,14,.25,.6,C.rail);box(o,24,y,6.2,14,.25,.6,C.rail)}for(let i=0;i<6;i++)cyl(o,19+i*2,0,15,2.2,.25,'#c9ced4',6)})},[28,46,0],34);
+  det(()=>{for(let i=0;i<5;i++){box(o,19.5+i*2.2,2,-6.15,1.2,1.2,.4,'#3b3f45');box(o,19.5+i*2.2,2,6.15,1.2,1.2,.4,'#3b3f45')}for(let y=4;y<15;y+=5){box(o,24,y,-6.2,14,.25,.6,C.rail);box(o,24,y,6.2,14,.25,.6,C.rail)}for(let i=0;i<6;i++)cyl(o,19+i*2,0,15,2.2,.25,'#c9ced4',6)})},[25,23,0],34);
  obj('atr','U-031','ATR · reformer sekunder','Z-2',2,'Proses','Reaktor autothermal dengan oksigen dari ASU; menyelesaikan konversi metana dan mengatur rasio syngas.',o=>{vessel(o,46,0,0,20,3,'#d9dde2');platform(o,46,0,10,3);platform(o,46,0,18,3);ladder(o,46,0,0,20,3,Math.PI/2);nozzle(o,46,21,0,.5,3,'x')},[46,25,0],22);
  obj('whb','U-032','Waste heat boiler','Z-2',2,'Proses','Pemulihan panas syngas menjadi HP steam untuk penggerak dan kebutuhan proses.',o=>{frame(o,55,0,12,4,3.2,1,C.rack);hcyl(o,55,5.6,0,14,2.4,C.vessel);hcyl(o,55,10,0,8,1.2,C.vessel);legs(o,55,0,4,.1,8.8,C.rack);det(()=>{cyl(o,52,0,7.8,1.2,.5,C.steel,8);cyl(o,58,0,7.8,1.2,.5,C.steel,8)})},[55,12,0],20);
  obj('cmp','K-401','Kompresor syngas','Z-3',4,'Rotating','Menaikkan tekanan syngas ke tekanan loop sintesis; intercooler dan knockout drum.',o=>{box(o,68,0,-1,16,1.2,9,C.conc);hcyl(o,65.5,3.4,-1,6,2.1,C.blue);hcyl(o,71.5,3,-1,4.5,1.6,'#3d82c4');box(o,74.5,1.2,-1,2.4,2.6,2.6,'#2a2f35');
   frame(o,68,-1,18,11,11,1,C.rack);box(o,68,11,-1,18.6,.4,11.6,'#8c99a6','#7d8a97');det(()=>{vessel(o,62,4,0,5,1,C.vessel);box(o,68,1.2,3,14,.2,.2,C.rail)})},[68,13,-1],24);
- obj('rx','R-501','Reaktor sintesis metanol','Z-3',5,'Proses','Reaktor katalitik Cu/ZnO dengan recycle loop; reaksi eksotermis, kontrol temperatur dan tekanan.',o=>{column(o,80,0,26,3.6,C.vessel);det(()=>{hcyl(o,80,4,4.4,3,1,C.steel,'z')})},[80,30,0],26);
+ obj('rx','R-501','Reaktor sintesis metanol','Z-3',5,'Proses','Reaktor katalitik Cu/ZnO dengan recycle loop; reaksi eksotermis, kontrol temperatur dan tekanan.',o=>{column(o,80,0,26,3.6,C.vessel);det(()=>{hcyl(o,80,4,4.4,3,1,C.steel,'z')})},[80,28,0],26);
  obj('cool','E-502','Pendingin (air cooler)','Z-3',5,'Proses','Mengembunkan metanol mentah dari gas keluaran reaktor sebelum separator.',o=>{frame(o,80,-12,14,7,7,2,C.rack);box(o,80,7,-12,14,1.4,7,'#9fb3c6','#6b859e');[-4.5,0,4.5].forEach(d=>{frus(o,80+d,-12,8.4,.8,1.7,1.7,'#3e5065',false,14);det(()=>cyl(o,80+d,-12,8.6,.15,1.5,'#22303e',14))})},[80,11,-12],20);
  obj('sep','V-503','Separator','Z-3',5,'Proses','Memisahkan metanol mentah (cair) dari gas; gas kembali sebagai recycle syngas, sebagian dibuang sebagai purge.',o=>{vessel(o,90,0,0,10,2,C.vessel);platform(o,90,0,7,2);ladder(o,90,0,0,10,2,0)},[90,14,0],16);
- obj('top','T-601','Kolom topping','Z-4',6,'Proses','Membuang light ends dan gas terlarut; light ends dikirim ke bahan bakar reformer.',o=>{column(o,101,0,36,2.4,C.ins);hcyl(o,101,2.5,4.8,5,1.3,C.vessel,'z');det(()=>{box(o,104.2,0,0,1.6,34,.3,C.rack);hcyl(o,104.5,30,0,.6,.6,C.pipeW,'x',8)})},[101,40,0],28);
- obj('ref','T-602','Kolom refining','Z-4',6,'Proses','Distilasi akhir menghasilkan metanol grade AA (IMPCA); air proses ke pengolahan limbah.',o=>{column(o,112,0,46,3.2,C.ins);hcyl(o,112,3,5.8,6,1.5,C.vessel,'z');frame(o,112,-7,6,4,16,3,C.rack);hcyl(o,112,17,-7,5,1.2,C.vessel)},[112,50,0],32);
+ obj('top','T-601','Kolom topping','Z-4',6,'Proses','Membuang light ends dan gas terlarut; light ends dikirim ke bahan bakar reformer.',o=>{column(o,101,0,36,2.4,C.ins);hcyl(o,101,2.5,4.8,5,1.3,C.vessel,'z');det(()=>{box(o,104.2,0,0,1.6,34,.3,C.rack);hcyl(o,104.5,30,0,.6,.6,C.pipeW,'x',8)})},[101,38,0],28);
+ obj('ref','T-602','Kolom refining','Z-4',6,'Proses','Distilasi akhir menghasilkan metanol grade AA (IMPCA); air proses ke pengolahan limbah.',o=>{column(o,112,0,46,3.2,C.ins);hcyl(o,112,3,5.8,6,1.5,C.vessel,'z');frame(o,112,-7,6,4,16,3,C.rack);hcyl(o,112,17,-7,5,1.2,C.vessel)},[112,47.5,0],32);
  const tankF=[[132,-12],[150,-12],[132,10],[150,10]];
  obj('tank','TK-701','Tank farm metanol','Z-5',7,'Penyimpanan','Tangki produk grade AA (IMPCA) di dalam bund; pompa, metering, dan vapor management.',o=>{box(o,141,0,-23.5,42,1.4,.6,C.conc);box(o,141,0,21.5,42,1.4,.6,C.conc);box(o,120.3,0,-1,.6,1.4,45,C.conc);box(o,161.7,0,-1,.6,1.4,45,C.conc);
   tankF.forEach(([x,z])=>{frus(o,x,z,0,.5,7.4,7.4,C.conc,false);cyl(o,x,z,.5,12,7,C.tank);frus(o,x,z,12.5,1.6,7,2.5,'#cfd6de');det(()=>{for(let k=0;k<6;k++){const a=-Math.PI/2+k*.26;box(o,x+Math.cos(a)*7.6,k*2.1,z+Math.sin(a)*7.6,1.1,.25,1.1,C.rail)}hcyl(o,x,1.2,z+7.7,2,.35,C.steel,'z',8)})});
@@ -60,12 +61,12 @@
  obj('jetty','J-801','Dermaga & lengan muat','Z-6',7,'Ekspor','Pengapalan melalui Pelabuhan Krueng Geukueh; loading arm, ESD, ship-shore interface.',o=>{box(o,188,0,-2,44,1.8,5,C.conc,'#b8bec5');for(let x=168;x<=208;x+=8){cyl(o,x,-4,-2,2,.5,C.dark,8);cyl(o,x,0,-2,2,.5,C.dark,8)}box(o,204,1.8,-5.5,4,1,4,C.conc);box(o,204,2.8,-5.5,1.2,8,1.2,C.yel);box(o,204,10.4,-8,1,1,6,C.yel);box(o,204,7,-10.5,.8,4,.8,C.yel);det(()=>{box(o,196,1.8,-.3,24,1.1,.2,C.rail);hcyl(o,186,2.6,1,40,.35,C.pipeG,'x',8)})},[196,11,-2],30);
  obj('ship','—','Kapal tanker metanol','Z-6',7,'Ekspor','Kapal pengangkut produk ke pasar domestik (FAME/biodiesel) atau ekspor. Ilustrasi.',o=>{box(o,200,-1.2,-17,54,2.6,12,C.hull);box(o,200,1.4,-17,54,2.6,12,'#22344d','#4a6380');
   box(o,180,4,-17,9,8,10,'#eef1f4','#9aa7b6');box(o,180,12,-17,6,2.4,8,'#e3e7ec','#9aa7b6');cyl(o,177,-17,12,5,.9,'#30353b',10);det(()=>{box(o,180,6,-22.1,8,.8,.1,C.glass);box(o,180,9,-22.1,8,.8,.1,C.glass);box(o,180,12.8,-21.1,5,.7,.1,C.glass)});
-  [190,199,208,217].forEach(x=>box(o,x,4,-17,6,1.1,7,'#5d7898','#4a6380'));det(()=>{box(o,203,4,-11.3,30,.15,.2,'#ffffff')})},[200,14,-17],36);
- obj('asu','U-901','Unit pemisahan udara (ASU)','Z-7',2,'Utilitas','Memisahkan udara untuk oksigen ke ATR. Beban listrik besar; bagian dari CAPEX konfigurasi ATR.',o=>{box(o,42,0,36,10,22,8,'#d4dde6','#9fb0c2');column(o,52,36,24,2,C.ins);box(o,34,0,36,5,7,12,C.bldg,C.roof);hcyl(o,34,9,36,8,2,C.blue,'z');windows(o,34,0,36,5,7,12,1)},[44,26,36],28);
+  [190,199,208,217].forEach(x=>box(o,x,4,-17,6,1.1,7,'#5d7898','#4a6380'));det(()=>{box(o,203,4,-11.3,30,.15,.2,'#ffffff')})},[214,9,-19],36);
+ obj('asu','U-901','Unit pemisahan udara (ASU)','Z-7',2,'Utilitas','Memisahkan udara untuk oksigen ke ATR. Beban listrik besar; bagian dari CAPEX konfigurasi ATR.',o=>{box(o,42,0,36,10,22,8,'#d4dde6','#9fb0c2');column(o,52,36,24,2,C.ins);box(o,34,0,36,5,7,12,C.bldg,C.roof);hcyl(o,34,9,36,8,2,C.blue,'z');windows(o,34,0,36,5,7,12,1)},[47,32,36],28);
  obj('ctw','U-902','Menara pendingin','Z-7',null,'Utilitas','Air pendingin untuk kondensor dan pendingin proses; kebutuhan air acuan ±600–1.400 m³/jam.',o=>{box(o,74,0,38,26,1.5,12,C.conc);box(o,74,1.5,38,24,8.5,10,C.ct,'#8aa9bf');det(()=>{for(let i=0;i<6;i++)box(o,63+i*4.4,2,32.9,3.6,5.5,.2,'#7e98ac')});[-8,0,8].forEach(d=>frus(o,74+d,38,10,2.6,3.2,3.8,'#5f7e96',false,18))},[74,14,38],30);
  obj('pwr','U-903','Gardu listrik & boiler','Z-7',null,'Utilitas','Interkoneksi listrik dan steam/BFW. Ketersediaan dari kompleks PIM belum boleh diasumsikan sebelum diverifikasi.',o=>{box(o,98,0,38,12,7,9,C.bldg,C.roof);windows(o,98,0,38,12,7,9,1);cyl(o,107,40,0,16,.9,C.stack,10);det(()=>{for(let i=0;i<3;i++){box(o,93+i*5,0,46,2.4,3,2,'#7d8a97');cyl(o,93+i*5,46,3,1.4,.15,'#c9ced4',6)}})},[100,12,38],24);
  obj('wtp','U-904','Pengolahan air & limbah','Z-7',null,'Utilitas','Water treatment, demin untuk BFW, serta pengolahan air proses dari kolom refining.',o=>{frus(o,120,38,0,4,5,5,'#9fb6c4',false);cyl(o,120,38,0,.2,4.8,'#3f7fa8');frus(o,131,38,0,4,5,5,'#9fb6c4',false);cyl(o,131,38,0,.2,4.8,'#4f8f86');box(o,125.5,0,47,10,4,5,C.bldg,C.roof);windows(o,125.5,0,47,10,4,5,1)},[125,9,40],24);
- obj('flr','U-905','Flare','Z-7',null,'Keselamatan','Pembakaran darurat gas buang; jarak aman ditetapkan melalui facility siting dan QRA.',o=>{frus(o,4,44,0,34,1.2,.6,C.flare,true,12);det(()=>{for(let y=6;y<34;y+=6)box(o,4,y,44,3,.2,3,C.rail)});frus(o,4,44,34,1.5,.8,.8,C.dark,false,10);frus(o,4,44,35.5,4.5,1.4,0,'#f37021',false,10)},[4,42,44],30);
+ obj('flr','U-905','Flare','Z-7',null,'Keselamatan','Pembakaran darurat gas buang; jarak aman ditetapkan melalui facility siting dan QRA.',o=>{frus(o,4,44,0,34,1.2,.6,C.flare,true,12);det(()=>{for(let y=6;y<34;y+=6)box(o,4,y,44,3,.2,3,C.rail)});frus(o,4,44,34,1.5,.8,.8,C.dark,false,10);frus(o,4,44,35.5,4.5,1.4,0,'#f37021',false,10)},[4,51,44],30);
  obj('ctl','B-001','Control room & laboratorium','Z-8',null,'Bangunan','Ruang kontrol, laboratorium mutu produk, kantor. Lokasi ditetapkan menurut facility siting.',o=>{box(o,30,0,-34,20,6,10,C.bldg,C.roof);windows(o,30,0,-34,20,6,10,1);box(o,52,0,-34,14,9,9,C.bldg,C.roof);windows(o,52,0,-34,14,9,9,2);box(o,70,0,-34,12,5,9,'#e6e9ee',C.roof);windows(o,70,0,-34,12,5,9,1);
   det(()=>{for(let i=0;i<7;i++)box(o,22+i*7,0,-42,4.5,1.4,2.4,['#c0392b','#2c3e50','#ecf0f1','#2980b9'][i%4])});[[16,-28],[16,-40],[84,-28],[84,-40],[40,-44],[62,-44]].forEach(([x,z])=>tree(o,x,z))},[48,11,-34],34);
  obj('rack','PR-01','Rak pipa utama','Proses',null,'Struktur','Menyalurkan pipa proses dan utilitas antarunit. Rute ilustratif.',o=>{for(let x=2;x<=118;x+=8){box(o,x,0,8,.45,8.2,.45,C.rack);box(o,x,0,12.5,.45,8.2,.45,C.rack);box(o,x,4,10.25,.4,.4,4.9,C.rack);box(o,x,8,10.25,.4,.4,4.9,C.rack)}
@@ -87,10 +88,11 @@
  OBJ.forEach(o=>{if(o.id==='ship')return;const groups=new Map();for(let i=o.f[0];i<o.f[1];i++){const f=F[i];if(f.d)continue;const key=Math.round(f.cen[0]/6)+':'+Math.round(f.cen[2]/6);if(!groups.has(key))groups.set(key,[]);const g=groups.get(key);for(const p of f.p){const t=Math.max(0,p[1])/LD[1];g.push([p[0]-LD[0]*t,p[2]-LD[2]*t]);g.push([p[0],p[2]])}}
   for(const g of groups.values())if(g.length>2)SH.push({o,h:hull(g)})});
  /* ---------- kanvas & kamera ---------- */
- host.innerHTML=`<div class="bim"><div class="bim-vp"><canvas id="bimc" aria-label="Model 3D konseptual pabrik metanol. Seret untuk memutar, cubit atau gulir untuk zoom, ketuk peralatan untuk melihat datanya, ketuk dua kali untuk mendekat." role="img"></canvas>
+ host.innerHTML=`<div class="bim"><div class="bim-vp"><canvas id="bimg" aria-hidden="true"></canvas><canvas id="bimc" aria-label="Model 3D konseptual pabrik metanol. Seret untuk memutar, cubit atau gulir untuk zoom, ketuk peralatan untuk melihat datanya, ketuk dua kali untuk mendekat." role="img"></canvas>
   <div class="bim-tb" role="toolbar" aria-label="Kontrol model">
    <div class="bim-g">${[['iso','Isometrik'],['atas','Plot plan'],['proses','Unit proses'],['dermaga','Dermaga']].map(([k,t],i)=>`<button data-cam="${k}"${i?'':' class="on"'}>${t}</button>`).join('')}</div>
-   <div class="bim-g">${[['lab','Label',1],['flow','Aliran',1],['zona','Zona',0],['util','Utilitas',1],['rot','Putar otomatis',0]].map(([k,t,v])=>`<button data-tg="${k}" aria-pressed="${!!v}"${v?' class="on"':''}>${t}</button>`).join('')}</div></div>
+   <div class="bim-g">${[['lab','Label',1],['flow','Aliran',1],['zona','Zona',0],['util','Utilitas',1],['rot','Putar otomatis',0]].map(([k,t,v])=>`<button data-tg="${k}" aria-pressed="${!!v}"${v?' class="on"':''}>${t}</button>`).join('')}</div>
+   <div class="bim-g bim-wk" hidden>${[['siang','Siang'],['senja','Senja'],['malam','Malam']].map(([k,t],i)=>`<button data-wk="${k}"${i?'':' class="on"'}>${t}</button>`).join('')}</div></div>
   <div class="bim-zm" role="group" aria-label="Zoom"><button data-zm="in" aria-label="Perbesar">+</button><button data-zm="out" aria-label="Perkecil">−</button><button data-zm="fit" aria-label="Tampilkan seluruh pabrik" title="Seluruh pabrik"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <div class="bim-hint">Seret: putar · Shift/dua jari: geser · Gulir/cubit: zoom ke kursor · Ketuk dua kali: dekati peralatan</div>
   <div class="bim-tag"><span id="bimSc"></span>KONSEPTUAL · TANPA SKALA</div></div>
@@ -98,15 +100,15 @@
   <div class="bim-lg">${L.map(l=>`<span><i style="background:${l.c};${l.d?'background:repeating-linear-gradient(90deg,'+l.c+' 0 5px,transparent 5px 8px)':''}"></i>${l.n}</span>`).join('')}</div>`;
  const cv=host.querySelector('#bimc'),ctx=cv.getContext('2d'),pn=host.querySelector('#bimPn'),scEl=host.querySelector('#bimSc');
  const T={lab:1,flow:1,zona:0,util:1,rot:0};
- const PRE={iso:{t:[95,8,2],yaw:-2.45,pit:0.5,r:230},atas:{t:[95,0,4],yaw:0,pit:1.5,r:250},proses:{t:[62,10,0],yaw:-2.75,pit:0.38,r:110},dermaga:{t:[178,4,-6],yaw:2.25,pit:0.32,r:105}};
- const cam={t:[95,8,2],yaw:-2.45,pit:0.5,r:230};const RMIN=8,RMAX=520;
+ const PRE={iso:{t:[88,9,2],yaw:-2.55,pit:0.36,r:165},atas:{t:[95,0,4],yaw:0,pit:1.5,r:250},proses:{t:[62,10,0],yaw:-2.75,pit:0.38,r:110},dermaga:{t:[178,4,-6],yaw:2.25,pit:0.32,r:105}};
+ const cam={t:[88,9,2],yaw:-2.55,pit:0.36,r:165};const RMIN=8,RMAX=520;
  const sk=()=>{const w=cv.clientWidth||800,h=cv.clientHeight||500;return Math.max(1,Math.min(1.45,1.1*h/w))};
- let W=0,H=0,dpr=1,sel=null,hov=null,dirty=true,tm=0,proj=[],B=null,FL=1;
+ let W=0,H=0,dpr=1,G3=null,wkt='siang',sel=null,hov=null,dirty=true,tm=0,proj=[],B=null,FL=1;
  const rgb=h=>{h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
  const RC={};const SKY=[183,205,224];
  const shade=(h,k,f)=>{const c=RC[h]||(RC[h]=rgb(h));return`rgb(${Math.min(255,c[0]*k*(1-f)+SKY[0]*f)|0},${Math.min(255,c[1]*k*(1-f)+SKY[1]*f)|0},${Math.min(255,c[2]*k*(1-f)+SKY[2]*f)|0})`};
  const isUtil=o=>o&&o.zona==='Z-7';
- function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr|0;cv.height=H*dpr|0;dirty=true}
+ function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr|0;cv.height=H*dpr|0;if(G3&&W)G3.ukuran(W,H,window.devicePixelRatio||1);dirty=true}
  function basis(){const cp=Math.cos(cam.pit),e=[cam.t[0]+cam.r*cp*Math.sin(cam.yaw),cam.t[1]+cam.r*Math.sin(cam.pit),cam.t[2]+cam.r*cp*Math.cos(cam.yaw)];
   let f=[cam.t[0]-e[0],cam.t[1]-e[1],cam.t[2]-e[2]];const fm=Math.hypot(...f);f=f.map(v=>v/fm);
   let r=[-f[2],0,f[0]];const rm=Math.hypot(...r)||1;r=r.map(v=>v/rm);const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];return{e,f,r,u}}
@@ -122,6 +124,7 @@
  function draw(){
   B=basis();FL=H/(2*Math.tan(0.42));
   ctx.setTransform(dpr,0,0,dpr,0,0);
+  if(G3){ctx.clearRect(0,0,W,H);G3.render(B,cam,{...T,sel:sel&&sel.id,hov:hov&&hov.id});label();return}
   // langit
   const fy=B.f[1],hz=H/2+(fy/Math.sqrt(Math.max(1e-6,1-fy*fy)))*FL;const g=ctx.createLinearGradient(0,Math.min(hz-H*.9,0),0,Math.max(hz,1));g.addColorStop(0,'#3d6c9c');g.addColorStop(.7,'#9cbddb');g.addColorStop(1,'#d3dee7');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   // tanah: rumput, laut, pantai, beton, jalan
@@ -152,22 +155,24 @@
     ctx.beginPath();ctx.moveTo(q.a[0],q.a[1]);ctx.lineTo(q.b[0],q.b[1]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1}}
   // nyala flare
   if(T.util){const c=tr([4,41.5,44]);if(c[2]>NEAR){const s=pj(c),r=Math.max(4,FL*3.2/c[2]),gr=ctx.createRadialGradient(s[0],s[1],0,s[0],s[1],r*2.4);gr.addColorStop(0,'rgba(255,210,120,.9)');gr.addColorStop(.4,'rgba(255,140,40,.45)');gr.addColorStop(1,'rgba(255,120,30,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(s[0],s[1],r*2.4,0,7);ctx.fill()}}
-  // label
+  label();
+ }
+ function label(){
   if(T.lab){ctx.font='600 11.5px system-ui,-apple-system,Segoe UI,sans-serif';ctx.textBaseline='middle';ctx.textAlign='center';
    const used=[];for(const o of OBJ){if(!o.at||(!T.util&&isUtil(o))||o.id==='rack')continue;const c=tr(o.at);if(c[2]<4)continue;const s=pj(c),t=o.nama.split(' · ')[0].split(' (')[0],w=ctx.measureText(t).width+14;
-    const bx=[s[0]-w/2,s[1]-24,w,19];if(bx[0]<2||bx[0]+w>W-2||bx[1]<2||bx[1]>H-22)continue;if(o!==sel&&used.some(u=>!(bx[0]+bx[2]<u[0]||u[0]+u[2]<bx[0]||bx[1]+bx[3]<u[1]||u[1]+u[3]<bx[1])))continue;used.push(bx);
+    const bx=[s[0]-w/2,s[1]-24,w,19];if(bx[0]<2||bx[0]+w>W-2||bx[1]<(W<600?98:54)||bx[1]>H-22)continue;if(o!==sel&&used.some(u=>!(bx[0]+bx[2]<u[0]||u[0]+u[2]<bx[0]||bx[1]+bx[3]<u[1]||u[1]+u[3]<bx[1])))continue;used.push(bx);
     ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s[0],s[1]-5);ctx.lineTo(s[0],s[1]);ctx.stroke();
     ctx.fillStyle=o===sel?'#ffcf33':'rgba(10,24,48,.88)';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx[0],bx[1],bx[2],bx[3],9):ctx.rect(...bx);ctx.fill();
     ctx.strokeStyle=ZC[o.zona]||'#8fa3c2';ctx.stroke();ctx.fillStyle=o===sel?'#1b1300':'#fff';ctx.fillText(t,s[0],s[1]-14)}}
   scEl.textContent=`Zoom ${Math.round(PRE.iso.r/cam.r*100)}% · `;
  }
- function loop(){if(!vis){raf=0;return}if(T.rot){cam.yaw+=.0022;dirty=true}if(T.flow){tm++;dirty=true}if(dirty){draw();dirty=false}raf=requestAnimationFrame(loop)}
+ function loop(){if(!vis){raf=0;return}if(T.rot){cam.yaw+=.0022;dirty=true}if(T.flow||G3&&!diam){tm++;dirty=true}if(dirty){draw();dirty=false}raf=requestAnimationFrame(loop)}
  /* ---------- panel properti ---------- */
  const ZN=(window.BIM_ZONA||[]).reduce((m,z)=>(m[z[0]]=z,m),{});
  function panel(o){
-  if(!o){pn.innerHTML=`<p class="bim-k">Panel properti</p><h4>Pilih peralatan</h4><p>Ketuk objek pada model untuk melihat tag, zona, tahap proses, peralatan utama, dan isu desainnya. Ketuk dua kali untuk mendekat; detail seperti platform, tangga, nozzle, dan jendela muncul saat diperbesar.</p>
+  if(!o){pn.innerHTML=`<p class="bim-k">Panel properti</p><h4>Pilih peralatan</h4><p>Ketuk objek pada model untuk melihat tag, zona, tahap proses, peralatan utama, dan isu desainnya. Ketuk dua kali untuk mendekat; pilih Siang, Senja, atau Malam untuk mengganti suasana.</p>
    <div class="bim-z">${Object.keys(ZC).map(k=>`<button data-z="${k}"><i style="background:${ZC[k]}"></i>${k} · ${(ZN[k]||[])[1]||''}</button>`).join('')}</div>
-   <p class="bim-note">Model ini konseptual: tata letak mengikuti urutan Gambar 6.1 dan zona Tabel 6.19. Ukuran, jumlah unit, dan jarak bukan hasil desain. ${sb('Tabel 6.19',77)}</p>`;return}
+   <p class="bim-note">Model ini konseptual: tata letak mengikuti urutan Gambar 6.1 dan zona Tabel 6.19. Ukuran, bentuk, jumlah unit, jarak, dan lingkungan sekitar adalah ilustrasi, bukan hasil desain. ${sb('Tabel 6.19',77)}</p>`;return}
   const t=o.tahap!=null?P[o.tahap]:null,z=ZN[o.zona];
   pn.innerHTML=`<p class="bim-k" style="color:${ZC[o.zona]||'#cbe9ff'}">${o.zona}${z?' · '+z[1]:''} · ${o.kat}</p><h4>${o.nama}</h4>
    <dl><dt>Tag</dt><dd>${o.tag}</dd><dt>Fungsi</dt><dd>${o.fungsi}</dd>${t?`<dt>Tahap proses</dt><dd>${t[0]}</dd><dt>Peralatan utama</dt><dd>${t[1]}</dd><dt>Isu desain</dt><dd>${t[2]}</dd>`:''}${z?`<dt>Prinsip penempatan zona</dt><dd>${z[3]}</dd>`:''}
@@ -175,12 +180,12 @@
    <p class="bim-src">${t?sb('Tabel 6.2',65)+' ':''}${sb('Gambar 6.1',67)} ${sb('Tabel 6.19',77)}</p><div class="bim-act"><button class="bim-x" data-focus="${o.id}">Dekati peralatan</button><button class="bim-x" data-clr>← Semua peralatan</button></div>`}
  panel(null);
  /* ---------- interaksi ---------- */
- const pick=(x,y)=>{for(let i=proj.length-1;i>=0;i--){const s=proj[i].s;let c=false;for(let a=0,b=s.length-1;a<s.length;b=a++){if((s[a][1]>y)!==(s[b][1]>y)&&x<(s[b][0]-s[a][0])*(y-s[a][1])/(s[b][1]-s[a][1])+s[a][0])c=!c}if(c)return proj[i].f.o}return null};
+ const pick=(x,y)=>{if(G3)return G3.bidik(x,y,T.util);for(let i=proj.length-1;i>=0;i--){const s=proj[i].s;let c=false;for(let a=0,b=s.length-1;a<s.length;b=a++){if((s[a][1]>y)!==(s[b][1]>y)&&x<(s[b][0]-s[a][0])*(y-s[a][1])/(s[b][1]-s[a][1])+s[a][0])c=!c}if(c)return proj[i].f.o}return null};
  const groundAt=(x,y)=>{if(!B)return null;const dx=(x-W/2)/FL,dy=-(y-H/2)/FL;const d=[B.f[0]+B.r[0]*dx+B.u[0]*dy,B.f[1]+B.r[1]*dx+B.u[1]*dy,B.f[2]+B.r[2]*dx+B.u[2]*dy];if(d[1]>-1e-3)return null;const t=-B.e[1]/d[1];if(t>RMAX*3)return null;return[B.e[0]+d[0]*t,0,B.e[2]+d[2]*t]};
  const zoomAt=(fac,x,y)=>{const nr=Math.min(RMAX,Math.max(RMIN,cam.r*fac)),k=1-nr/cam.r;const g=x!=null?groundAt(x,y):null;if(g){cam.t=[cam.t[0]+(g[0]-cam.t[0])*k,cam.t[1]*(1-k*.6),cam.t[2]+(g[2]-cam.t[2])*k]}cam.r=nr;dirty=true;kick()};
- const ptr=new Map();let drag=0,lp=null,pinch=0,lastTap=0;
+ const ptr=new Map();let tHov=0,drag=0,lp=null,pinch=0,lastTap=0;
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.offsetX,e.offsetY]);drag=0;lp=[e.offsetX,e.offsetY];if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}stopAnim()});
- cv.addEventListener('pointermove',e=>{if(!ptr.size){const o=pick(e.offsetX,e.offsetY);if(o!==hov){hov=o;cv.style.cursor=o?'pointer':'grab';dirty=true;kick()}return}
+ cv.addEventListener('pointermove',e=>{if(!ptr.size){const kini=performance.now();if(G3&&kini-tHov<45)return;tHov=kini;const o=pick(e.offsetX,e.offsetY);if(o!==hov){hov=o;cv.style.cursor=o?'pointer':'grab';dirty=true;kick()}return}
   const prev=ptr.get(e.pointerId);if(!prev)return;ptr.set(e.pointerId,[e.offsetX,e.offsetY]);const dx=e.offsetX-prev[0],dy=e.offsetY-prev[1];
   if(Math.abs(e.offsetX-lp[0])+Math.abs(e.offsetY-lp[1])>4)drag=1;
   if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch&&d)zoomAt(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d;pan(dx/2,dy/2)}
@@ -202,12 +207,15 @@
   if(b.dataset.cam){host.querySelectorAll('[data-cam]').forEach(x=>x.classList.toggle('on',x===b));goCam(b.dataset.cam)}
   else if(b.dataset.zm){const z=b.dataset.zm;if(z==='fit')goCam('iso');else zoomAt(z==='in'?.7:1.42,W/2,H/2)}
   else if(b.dataset.tg){const k=b.dataset.tg;T[k]=T[k]?0:1;b.classList.toggle('on',!!T[k]);b.setAttribute('aria-pressed',!!T[k]);if(k==='util'&&!T.util&&isUtil(sel)){sel=null;panel(null)}dirty=true;kick()}
+  else if(b.dataset.wk){wkt=b.dataset.wk;host.querySelectorAll('[data-wk]').forEach(x=>x.classList.toggle('on',x===b));if(G3)G3.waktu(wkt);dirty=true;kick()}
   else if(b.dataset.focus){focus(OBJ.find(o=>o.id===b.dataset.focus))}
   else if(b.dataset.z){const o=OBJ.find(x=>x.zona===b.dataset.z);if(o){if(isUtil(o)&&!T.util){T.util=1;const u=host.querySelector('[data-tg=util]');u.classList.add('on');u.setAttribute('aria-pressed','true')}focus(o)}}
   else if(b.hasAttribute('data-clr')){sel=null;panel(null);dirty=true;kick()}});
  /* ---------- hidup hanya saat terlihat ---------- */
- let vis=false,raf=0;const kick=()=>{if(vis&&!raf)raf=requestAnimationFrame(loop)};
+ let vis=false,raf=0;const diam=matchMedia('(prefers-reduced-motion: reduce)').matches;const kick=()=>{if(vis&&!raf)raf=requestAnimationFrame(loop)};
  new ResizeObserver(()=>{resize();kick()}).observe(cv);
- let first=1;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){resize();if(first){first=0;cam.r=PRE.iso.r*sk()}kick()}}).observe(cv);
- window.bimTest={cam,T,OBJ,draw:()=>{resize();draw()},sel:id=>{sel=OBJ.find(o=>o.id===id)||null;panel(sel);dirty=true;kick()},focus:id=>focus(OBJ.find(o=>o.id===id)),zoom:f=>zoomAt(f,W/2,H/2),faces:()=>F.length};
+ let first=1;new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){resize();if(first){first=0;cam.r=PRE.iso.r*sk();muat3d()}kick()}}).observe(cv);
+ /* mesin WebGL dimuat saat model pertama kali terlihat; bila gagal, gambar kanvas 2D tetap dipakai */
+ function muat3d(){const s=document.createElement('script');s.src='lib/pabrik3d.js?v=20261216';s.onload=()=>setTimeout(()=>{try{const c=host.querySelector('#bimg');G3=window.Pabrik3D.buat(c,{OBJ,L,ZC});host.querySelector('.bim-vp').classList.add('gl');host.querySelector('.bim-wk').hidden=false;c.addEventListener('webglcontextlost',()=>{G3=null;host.querySelector('.bim-vp').classList.remove('gl');host.querySelector('.bim-wk').hidden=true;dirty=true;kick()});resize();kick()}catch(e){console.warn('Model WebGL tidak tersedia, memakai tampilan sederhana.',e);G3=null}},30);document.head.appendChild(s)}
+ window.bimTest={pick,get g3(){return G3&&G3.info},cam,T,OBJ,draw:()=>{resize();draw()},sel:id=>{sel=OBJ.find(o=>o.id===id)||null;panel(sel);dirty=true;kick()},focus:id=>focus(OBJ.find(o=>o.id===id)),zoom:f=>zoomAt(f,W/2,H/2),faces:()=>F.length};
 })();

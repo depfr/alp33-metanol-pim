@@ -303,35 +303,64 @@
   ['mouseover','focusin','click'].forEach(n=>document.addEventListener(n,buka));addEventListener('scroll',()=>tip.hidden=true,{passive:true})}
 
  /* ---------- Bab 4: pohon produk metanol (Gambar 4.1 dan 4.2 V55) ---------- */
- const KEL4={p:['Terkait pupuk PI','#2fa577'],e:['Bahan bakar dan energi','#2492cf'],k:['Kimia lain dan petrokimia','#7f8db0']};
+ const KEL4={p:['Terkait pupuk PI','#2fa577','#5fd08f','#1f7d63'],e:['Bahan bakar dan energi','#2492cf','#6cc3f2','#1b6da6'],k:['Kimia lain dan petrokimia','#7f8db0','#aab6d6','#5f6c92']};
  const POH4=[
-  {n:'Formaldehida',g:'p',m:'±1,15 t/t',r:'Oksidasi metanol',but:'±1,15 t per ton formaldehida 100% (±0,43 t per ton formalin 37%)',l:'Resin UF dan MF, UFC-85, ureaform (pupuk lepas lambat), heksamin',a:'Perekat kayu lapis/MDF, aditif granulasi urea, pupuk lepas lambat',pi:'Urea (UF, UFC, ureaform); amonia (heksamin)',rel:'Tinggi',d:'Kayu lapis & MDF',ik:'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3M7.5 15h9',x:330,y:85,mx:56,my:80},
-  {n:'Metilamina',g:'p',m:'±1,4 t/t DMA',r:'Metanol + amonia, menghasilkan MMA/DMA/TMA',but:'±1,4 t metanol + ±0,4 t amonia per ton DMA',l:'DMF, DMAc, kolin klorida, garam herbisida',a:'Pelarut serat dan kulit sintetis, aditif pakan, agrokimia',pi:'Amonia',rel:'Sedang',d:'Agrokimia',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',x:298,y:208,mx:50,my:180},
-  {n:'FAME/biodiesel',g:'e',m:'±0,10–0,11 t/t',r:'Transesterifikasi',but:'±0,10–0,11 t per ton FAME',l:'Gliserin (produk samping), lalu oleokimia',a:'Bahan bakar B40/B50',pi:'',rel:'Sangat tinggi',d:'Biodiesel B40/B50',ik:'M5 19c0-9 5-14 15-14 0 10-5 15-12 14M5 21c1-5 4-9 9-11',x:300,y:345,mx:56,my:280},
-  {n:'Asam asetat',g:'k',m:'±0,54 t/t',r:'Karbonilasi metanol',but:'±0,54 t per ton',l:'VAM, ester asetat, PTA',a:'Cat, perekat, tekstil/PET',pi:'CO dari gas sintesis',rel:'Sedang',d:'Tekstil & PET',ik:'M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4',x:296,y:465,mx:60,my:380},
-  {n:'MTBE',g:'e',m:'±0,36 t/t',r:'',but:'±0,36 t per ton',l:'Tanpa turunan lanjutan',a:'Peningkat oktan bensin',pi:'',rel:'Sedang',d:'Bensin',ik:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11',x:670,y:85,mx:304,my:80},
-  {n:'DME',g:'e',m:'±1,4 t/t',r:'Dehidrasi metanol',but:'±1,4 t per ton',l:'Tanpa turunan lanjutan',a:'Substitusi LPG, propelan',pi:'',rel:'Sedang',d:'Pengganti LPG',ik:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.500-2 2-5 1.500-9',x:702,y:208,mx:310,my:180},
-  {n:'Bahan bakar langsung',s:'BBM langsung',g:'e',m:'1 t/t',r:'',but:'1 t per ton',l:'Bunker kapal, campuran bensin',a:'Pelayaran, transportasi',pi:'',rel:'Sedang',d:'Bunker kapal',ik:'M13 3L5 14h6l-1 7 8-11h-6z',x:700,y:345,mx:304,my:280},
-  {n:'MTO/MTP',g:'k',m:'±2,6–3,0 t/t olefin',r:'Metanol menjadi olefin',but:'±2,6–3,0 t metanol per ton olefin',l:'Etilena, propilena, lalu PE/PP',a:'Plastik',pi:'',rel:'Rendah',d:'Plastik PE/PP',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',x:704,y:465,mx:300,my:380}];
+  {n:'Formaldehida',g:'p',m:'±1,15 t/t',r:'Oksidasi metanol',but:'±1,15 t per ton formaldehida 100% (±0,43 t per ton formalin 37%)',l:'Resin UF dan MF, UFC-85, ureaform (pupuk lepas lambat), heksamin',a:'Perekat kayu lapis/MDF, aditif granulasi urea, pupuk lepas lambat',pi:'Urea (UF, UFC, ureaform); amonia (heksamin)',rel:'Tinggi',d:'Kayu lapis & MDF',ik:'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3M7.5 15h9'},
+  {n:'Metilamina',g:'p',m:'±1,4 t/t DMA',r:'Metanol + amonia, menghasilkan MMA/DMA/TMA',but:'±1,4 t metanol + ±0,4 t amonia per ton DMA',l:'DMF, DMAc, kolin klorida, garam herbisida',a:'Pelarut serat dan kulit sintetis, aditif pakan, agrokimia',pi:'Amonia',rel:'Sedang',d:'Agrokimia',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5'},
+  {n:'FAME/biodiesel',g:'e',m:'±0,10–0,11 t/t',r:'Transesterifikasi',but:'±0,10–0,11 t per ton FAME',l:'Gliserin (produk samping) → oleokimia',a:'Bahan bakar B40/B50',pi:'',rel:'Sangat tinggi',d:'Biodiesel B40/B50',ik:'M5 19c0-9 5-14 15-14 0 10-5 15-12 14M5 21c1-5 4-9 9-11'},
+  {n:'Asam asetat',g:'k',m:'±0,54 t/t',r:'Karbonilasi metanol',but:'±0,54 t per ton',l:'VAM, ester asetat, PTA',a:'Cat, perekat, tekstil/PET',pi:'CO dari gas sintesis',rel:'Sedang',d:'Tekstil & PET',ik:'M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4'},
+  {n:'MTBE',g:'e',m:'±0,36 t/t',r:'',but:'±0,36 t per ton',l:'Tanpa turunan lanjutan',a:'Peningkat oktan bensin',pi:'',rel:'Sedang',d:'Bensin',ik:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11'},
+  {n:'DME',g:'e',m:'±1,4 t/t',r:'Dehidrasi metanol',but:'±1,4 t per ton',l:'Tanpa turunan lanjutan',a:'Substitusi LPG, propelan',pi:'',rel:'Sedang',d:'Pengganti LPG',ik:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.500-2 2-5 1.500-9'},
+  {n:'Bahan bakar langsung',s:'BBM langsung',g:'e',m:'1 t/t',r:'',but:'1 t per ton',l:'Bunker kapal, campuran bensin',a:'Pelayaran, transportasi',pi:'',rel:'Sedang',d:'Bunker kapal',ik:'M13 3L5 14h6l-1 7 8-11h-6z'},
+  {n:'MTO/MTP',g:'k',m:'±2,6–3,0 t/t olefin',r:'Metanol menjadi olefin',but:'±2,6–3,0 t metanol per ton olefin',l:'Etilena dan propilena → PE/PP',a:'Plastik',pi:'',rel:'Rendah',d:'Plastik PE/PP',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5'}];
+ const TK4={'Sangat tinggi':4,'Tinggi':3,'Sedang':2,'Rendah':1};
+ const POS4={dk:[[462,122],[338,236],[316,372],[346,500],[738,122],[862,236],[884,372],[854,500]],hp:[[104,78],[62,182],[58,292],[84,396],[256,78],[298,182],[302,292],[276,396]]};
+ const acak4=b=>()=>(b=(b*16807)%2147483647)/2147483647;
+ const bz4=(p,t)=>{const u=1-t;return[0,1].map(k=>u*u*u*p[0][k]+3*u*u*t*p[1][k]+3*u*t*t*p[2][k]+t*t*t*p[3][k])};
+ /* cabang meruncing: poligon di kiri-kanan garis tengah bezier */
+ function dahan4(p,w0,w1){const a=[],b=[];for(let i=0;i<=22;i++){const t=i/22,[x,y]=bz4(p,t),[x2,y2]=bz4(p,Math.min(1,t+.01)),[x1,y1]=bz4(p,Math.max(0,t-.01)),l=Math.hypot(x2-x1,y2-y1)||1,w=(w0+(w1-w0)*Math.pow(t,.7))/2,nx=-(y2-y1)/l*w,ny=(x2-x1)/l*w;a.push(`${(x+nx).toFixed(1)} ${(y+ny).toFixed(1)}`);b.unshift(`${(x-nx).toFixed(1)} ${(y-ny).toFixed(1)}`)}return`M${a.join('L')}L${b.join('L')}Z`}
  function pohon4(hp){
-  const cx=hp?180:500,W=hp?360:1000,H=hp?560:630,by=hp?470:455,mt=hp?500:525,R=hp?25:29;let c='',n='';
-  const batang=hp?`M140 558C168 535 162 490 166 410L194 410C198 490 192 535 220 558Z`:`M440 626C482 600 470 520 478 425L522 425C530 520 518 600 560 626Z`;
-  c+=`<path d="${batang}" class="kayu"/><path d="M${cx} ${hp?420:440}V${hp?300:118}" class="dahan" stroke-width="${hp?16:18}"/>`;
-  POH4.forEach((p,i)=>{const x=hp?p.mx:p.x,y=hp?p.my:p.y,k=x<cx?1:-1,j=i%4,s=hp?(j===3?435:440):[400,425,445,462][j],c2=[[55,300],[74,330],[60,425],[60,468]][j],
-    lk=hp?(j===3?`${cx-k*40} ${s} ${x+k*50} ${y+12}`:`${cx-k*4} ${Math.min(s-60,y+70)} ${x+k*50} ${y+40}`):`${cx-k*100} ${s} ${x+k*c2[0]} ${c2[1]}`;
-   const dx=cx-k*(hp?52:58),dy=[70,145,220,295][j];
-   n+=`<g class="ph4" data-ph="${i}" role="button" tabindex="0" aria-label="${p.n}: lihat rincian" aria-pressed="${!i}" style="--c:${KEL4[p.g][1]}">`
-    +`<path d="M${cx} ${s}C${lk} ${x} ${y}" class="dahan" stroke-width="${hp?9:11}"/>`
-    +(hp?'':`<path d="M${cx} ${dy+50}Q${cx-k*8} ${dy+14} ${dx} ${dy}" class="dahan" stroke-width="6"/><circle cx="${dx}" cy="${dy}" r="13" class="daun"/><text x="${dx}" y="${dy+29}" text-anchor="middle" class="ph-d">${p.d}</text>`)
-    +(p.pi?`<circle cx="${x}" cy="${y}" r="${R+5}" fill="none" stroke="#ffc24d" stroke-width="2.5"/>`:'')
-    +`<circle cx="${x}" cy="${y}" r="${R}" class="buah"/><path d="${p.ik}" transform="translate(${x-13} ${y-13}) scale(1.08)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>`
-    +(hp?`<text x="${x}" y="${y+R+20}" text-anchor="middle" class="ph-n">${p.s||p.n}</text>`
-      :`<rect x="${k>0?x-250:x+30}" y="${y-30}" width="220" height="60" fill="transparent"/><text x="${x-k*44}" y="${y-2}" text-anchor="${k>0?'end':'start'}" class="ph-n">${p.n}</text><text x="${x-k*44}" y="${y+19}" text-anchor="${k>0?'end':'start'}" class="ph-m">Metanol ${p.m}</text>`)+'</g>'});
-  return `<svg viewBox="0 ${hp?40:38} ${W} ${H-(hp?40:38)}" class="poh4 ${hp?'hp':'dk'}" role="group" aria-label="Pohon produk metanol: delapan turunan langsung">${c}${n}<circle cx="${cx}" cy="${mt}" r="${hp?38:46}" fill="#177565" stroke="#e9f3ff" stroke-width="3"/><text x="${cx}" y="${mt+1}" text-anchor="middle" class="ph-n" style="font-size:${hp?14:17}px">METANOL</text><text x="${cx}" y="${mt+19}" text-anchor="middle" class="ph-m" style="fill:#d7f5ea">CH₃OH</text></svg>`}
- const rinci4=i=>{const p=POH4[i],b=(l,v)=>v?`<div><dt>${l}</dt><dd>${v}</dd></div>`:'';
-  return `<h4><i style="background:${KEL4[p.g][1]}"></i>${p.n}<small>${KEL4[p.g][0]}</small></h4><dl>${b('Cara dibuat',p.r)}${b('Kebutuhan metanol',p.but)}${b('Turunan lanjutan',p.l)}${b('Aplikasi akhir',p.a)}${b('Bahan pendamping dari PI',p.pi||'Tidak ada')}${b('Relevansi di Indonesia',p.rel)}</dl>`};
- {const pilih=e=>{const g=e.target.closest&&e.target.closest('[data-ph]');if(!g)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
-   const i=g.dataset.ph;document.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ph===i));document.getElementById('rinci4').innerHTML=rinci4(+i)};
+  const id=hp?'h':'d',P=POS4[hp?'hp':'dk'],W=hp?360:1200,H=hp?660:772,cx=W/2,gy=hp?534:628,mt=hp?470:556,k=hp?.62:1,r=acak4(hp?77:41);
+  let cb='',n='',bt='';for(let i=0;i<(hp?26:70);i++)bt+=`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*gy*.8).toFixed(0)}" r="${(.5+r()*1.1).toFixed(1)}" opacity="${(.2+r()*.5).toFixed(2)}"/>`;
+  POH4.forEach((p,i)=>{const[x,y]=P[i],ki=x<cx?1:-1,j=i%4,tk=TK4[p.rel],sy=(hp?[300,345,385,418]:[372,418,462,502])[j],rf=(34+tk*13)*k,nl=[0,14,36,72,125][tk];
+   const bp=[[cx,sy],[cx-ki*(hp?14:34)*(j<2?.6:1.6),sy-(hp?[70,60,45,12]:[96,74,52,16])[j]],[x+ki*(hp?34:78),y+(hp?[70,52,40,20]:[112,84,58,24])[j]],[x,y]];
+   let daun='';for(let q=0;q<nl;q++){const a=r()*6.283,d=rf*(.3+.74*Math.sqrt(r())),lx=x+Math.cos(a)*d*1.12,ly=y+Math.sin(a)*d*.92,s=(.7+r()*.7)*k,ro=a*57.3+90+(r()-.5)*90;
+     daun+=`<path d="M0-11C7-6 7 5 0 11C-7 5-7-6 0-11Z" transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${ro.toFixed(0)}) scale(${s.toFixed(2)})" fill="${['var(--c)','var(--c2)','var(--c)','var(--c3)'][q%4]}" opacity="${(.62+r()*.38).toFixed(2)}"/>`}
+   const R=hp?19:27,al=`M${cx} ${mt}L${cx} ${sy}C${bp.slice(1).map(v=>v.join(' ')).join(' ')}`;
+   cb+=`<path d="${dahan4(bp,(hp?15:26)-j*1.5,hp?4:6)}" class="kayu" style="fill:url(#ky${id})"/>`;
+   const tx=x-ki*(rf*1.12+(hp?0:16));
+   n+=`<g class="ph4" data-ph="${i}" data-g="${p.g}" role="button" tabindex="0" aria-label="${p.n}, relevansi ${p.rel.toLowerCase()}: lihat rincian" aria-pressed="${!i}" style="--c:${KEL4[p.g][1]};--c2:${KEL4[p.g][2]};--c3:${KEL4[p.g][3]};--i:${i}">`
+    +`<circle cx="${x}" cy="${y}" r="${rf*1.5}" fill="url(#gl${id}${p.g})" class="pijar"/><path d="${al}" class="getah" stroke-width="${hp?4:5.5}" stroke-dasharray="0 ${hp?15:20}"/>`
+    +`<g class="rimbun">${daun}</g>${p.pi?`<circle cx="${x}" cy="${y}" r="${R+(hp?4:6)}" class="cincin"/>`:''}<circle cx="${x}" cy="${y}" r="${R}" class="buah"/><ellipse cx="${x-R*.3}" cy="${y-R*.45}" rx="${R*.42}" ry="${R*.22}" fill="#fff" opacity=".22"/>`
+    +`<path d="${p.ik}" transform="translate(${x-12*(hp?.78:1.06)} ${y-12*(hp?.78:1.06)}) scale(${hp?.78:1.06})" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`
+    +(hp?`<text x="${x}" y="${y+R+(tk>3?34:27)}" text-anchor="middle" class="ph-n">${p.s||p.n}</text>`
+      :`<rect x="${ki>0?tx-215:tx}" y="${y-34}" width="215" height="72" fill="transparent"/><g text-anchor="${ki>0?'end':'start'}"><text x="${tx}" y="${y-10}" class="ph-n">${p.n}</text><text x="${tx}" y="${y+11}" class="ph-m">Metanol ${p.m}</text><text x="${tx}" y="${y+31}" class="ph-d">${p.d}</text></g>`)+'</g>'});
+  const bw=hp?[13,20,44]:[20,32,84],at=hp?268:322,
+   batang=`M${cx} ${at}C${cx-bw[0]} ${sy4(at,gy,.35)} ${cx-bw[1]*.8} ${sy4(at,gy,.7)} ${cx-bw[1]} ${gy-34*k}C${cx-bw[1]*1.2} ${gy-12*k} ${cx-bw[2]*.8} ${gy} ${cx-bw[2]} ${gy+6}L${cx+bw[2]} ${gy+6}C${cx+bw[2]*.8} ${gy} ${cx+bw[1]*1.2} ${gy-12*k} ${cx+bw[1]} ${gy-34*k}C${cx+bw[1]*.8} ${sy4(at,gy,.7)} ${cx+bw[0]} ${sy4(at,gy,.35)} ${cx} ${at}Z`;
+  const ak=(hp?[[-150,60,9],[-92,104,8],[92,104,8],[150,60,9]]:[[-330,66,17],[-205,112,15],[205,112,15],[330,66,17]]).map(([dx,dy,w])=>`<path d="${dahan4([[cx+Math.sign(dx)*bw[1]*.7,gy],[cx+dx*.3,gy+8],[cx+dx*.62,gy+dy*.35],[cx+dx,gy+dy]],w,1)}" class="kayu" style="fill:#34486b"/>`).join('');
+  const pil=(y,t,w)=>`<rect x="${cx-w/2}" y="${y-15}" width="${w}" height="30" rx="15" fill="#0f2036" stroke="#ffc24d" stroke-opacity=".75"/><text x="${cx}" y="${y+5}" text-anchor="middle" class="ph-a">${t}</text>`;
+  const g1=gy+(hp?42:48),g2=gy+(hp?96:110);
+  return `<svg viewBox="0 0 ${W} ${H}" class="poh4 ${hp?'hp':'dk'}" role="group" aria-label="Pohon produk metanol: dari gas alam di akar, metanol di batang, sampai delapan turunan langsung di tajuk"><defs>
+   <linearGradient id="lg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1a33"/><stop offset=".7" stop-color="#17375a"/><stop offset="1" stop-color="#1f5670"/></linearGradient>
+   <linearGradient id="tn${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15293f"/><stop offset="1" stop-color="#0b1626"/></linearGradient>
+   <radialGradient id="bl${id}"><stop offset="0" stop-color="#9fe6d2" stop-opacity=".34"/><stop offset="1" stop-color="#9fe6d2" stop-opacity="0"/></radialGradient>
+   <linearGradient id="ky${id}" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="scale(${W} 1)"><stop offset="0" stop-color="#6d83a8"/><stop offset=".5" stop-color="#40567d"/><stop offset="1" stop-color="#6d83a8"/></linearGradient>
+   <linearGradient id="bt${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#566d94"/><stop offset=".5" stop-color="#40567d"/><stop offset="1" stop-color="#2d4066"/></linearGradient>
+   ${Object.entries(KEL4).map(([g,v])=>`<radialGradient id="gl${id}${g}"><stop offset="0" stop-color="${v[1]}" stop-opacity=".6"/><stop offset="1" stop-color="${v[1]}" stop-opacity="0"/></radialGradient>`).join('')}</defs>
+   <rect width="${W}" height="${gy+2}" fill="url(#lg${id})"/><g fill="#dcebff">${bt}</g><ellipse cx="${cx}" cy="${hp?290:330}" rx="${W*.52}" ry="${hp?300:340}" fill="url(#bl${id})"/>
+   <path d="M0 ${gy}Q${W*.25} ${gy-20*k} ${cx} ${gy-4}T${W} ${gy-8}V${H}H0Z" fill="url(#tn${id})"/>${ak}${cb}<path d="${batang}" fill="url(#bt${id})"/>
+   <path d="M${cx} ${g2}V${mt}" class="getah tetap" stroke-width="${hp?4:5.5}" stroke-dasharray="0 ${hp?15:20}"/>${pil(g1,'Gas sintesis',hp?104:124)}${pil(g2,'Gas alam',hp?88:104)}
+   ${n}<circle cx="${cx}" cy="${mt}" r="${hp?45:62}" fill="url(#gl${id}p)"/><circle cx="${cx}" cy="${mt}" r="${hp?34:46}" fill="#14695a" stroke="#eafff8" stroke-width="3"/><text x="${cx}" y="${mt+1}" text-anchor="middle" class="ph-n" style="font-size:${hp?12.5:17}px">METANOL</text><text x="${cx}" y="${mt+(hp?16:20)}" text-anchor="middle" class="ph-m">CH₃OH</text></svg>`}
+ const sy4=(a,b,t)=>(a+(b-a)*t).toFixed(0);
+ const rinci4=i=>{const p=POH4[i],tk=TK4[p.rel],ch=v=>v.split(', ').map(t=>`<span>${t}</span>`).join('');
+  return `<div class="rk4" style="--c:${KEL4[p.g][1]}"><div class="rj4"><div><h4>${p.n}</h4><small>${KEL4[p.g][0]}</small></div><div class="rv4"><small>Relevansi di Indonesia</small><b>${p.rel}</b><i aria-hidden="true">${[1,2,3,4].map(q=>`<u class="${q<=tk?'on':''}"></u>`).join('')}</i></div></div>
+   <div class="al4"><div><small>Metanol</small><p>${p.but}</p>${p.pi?`<em>+ dari PI: ${p.pi}</em>`:''}</div><div><small>${p.r?'Reaksi':'Produk'}</small><p>${p.r||p.n}</p></div><div><small>Turunan lanjutan</small><p class="cp4">${ch(p.l)}</p></div><div><small>Aplikasi akhir</small><p class="cp4">${ch(p.a)}</p></div></div></div>`};
+ {const pilih=e=>{const t=e.target.closest&&e.target.closest('[data-kel4],[data-ph]');if(!t)return;if(e.type==='keydown'){if(t.dataset.kel4!=null||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault()}
+   const w=document.querySelector('.pohw');
+   if(t.dataset.kel4!=null){w.dataset.kel=t.dataset.kel4;w.querySelectorAll('[data-kel4]').forEach(x=>x.setAttribute('aria-pressed',x===t));if(!t.dataset.kel4)return}
+   const i=t.dataset.ph||String(POH4.findIndex(p=>p.g===t.dataset.kel4));
+   if(t.dataset.ph&&w.dataset.kel&&w.dataset.kel!==POH4[i].g){w.dataset.kel='';w.querySelectorAll('[data-kel4]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.kel4===''))}
+   w.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ph===i));document.getElementById('rinci4').innerHTML=rinci4(+i)};
   document.addEventListener('click',pilih);document.addEventListener('keydown',pilih)}
 
  /* ======================= BAB 4 · ANALISIS PASAR ======================= */
@@ -346,9 +375,9 @@
     ${peta4([2031,2035,2040,2045,2051,2056],[['Indonesia · ruang bersih setelah pesaing',1.61,.45,0,0,.31,.65],['India · impor',4.06,4.57,4.92,5.3,5.8,6.25],['Korea Selatan · impor',2.29,2.43,2.53,2.62,2.74,2.85],['Asia Tenggara lain · impor',.74,.85,.91,.98,1.07,1.16]],7,n=>k4(n),'Pasar',[['PIM terjual di dalam negeri (P50)',.9,.75,.65,.69,.77,.83],['PIM perlu diekspor (P50)',0,.15,.25,.21,.13,.07]])}
     <p class="mute" style="font-size:13px;margin:8px 0 0">Empat baris pertama memakai skenario Dasar; dua baris PIM adalah hasil simulasi. Saat ruang bersih nol, PIM tetap menjual di dalam negeri karena simulasi membagi pasar menurut porsi kapasitas tiap produsen.</p>${src('Gambar 4.9',44)} ${src('Tabel 4.10',42)}`},
   {id:'b4-pohon',no:'4.2',judul:'Pohon produk metanol',pendek:'Pohon produk',
-   lead:'Metanol diolah menjadi delapan turunan langsung. Ketuk salah satu cabang untuk melihat kebutuhan metanol, produk lanjutan, dan kaitannya dengan produk Pupuk Indonesia.',
-   isi:`<div class="cd pohw">${pohon4(0)}${pohon4(1)}
-     <p class="leg4">${Object.values(KEL4).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}<span><i style="background:none;border:2px solid #ffc24d"></i>Memakai bahan pendamping dari PI</span></p>
+   lead:'Gas alam menjadi metanol, lalu metanol bercabang ke delapan produk. Makin rimbun daunnya, makin relevan produk itu bagi pasar Indonesia. Ketuk cabang untuk melihat rinciannya.',
+   isi:`<div class="cd pohw" data-kel=""><div class="tg4" role="group" aria-label="Sorot kelompok produk"><button type="button" data-kel4="" aria-pressed="true">Semua</button>${Object.entries(KEL4).map(([k,[n,c]])=>`<button type="button" data-kel4="${k}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+     <div class="pg4">${pohon4(0)}${pohon4(1)}</div><p class="leg4"><span><i class="lg-c"></i>Memakai urea, amonia, atau gas sintesis dari PI</span></p>
      <div id="rinci4" class="rinci4" aria-live="polite">${rinci4(0)}</div></div>
     ${src('Gambar 4.2',32)} ${src('Gambar 4.1',30)}
     <div class="g2" style="margin-top:12px">${info('Penyerap utama di Indonesia','Biodiesel dan formaldehida. Kebutuhan pasar untuk enam cabang lain belum dikuantifikasi dalam studi ini.')}${info('Nilai tambah bagi PI','Resin dan aditif urea-formaldehida, heksamin, dan metilamina sekaligus memakai urea atau amonia PI. Integrasi hilir menjadi penyangga permintaan, bukan dasar kelayakan proyek.')}</div>`},
