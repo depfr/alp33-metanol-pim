@@ -737,6 +737,32 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 @keyframes flashRes{0%{box-shadow:0 0 0 0 rgba(245,183,0,.0)}30%{box-shadow:0 0 0 4px rgba(245,183,0,.8)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
 .flash{animation:flashRes 1.2s ease}
 .q2w{container-type:inline-size}
+.bim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
+.bim-vp{position:relative;height:min(62vh,560px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(143,211,255,.25);background:#0b2346}
+.bim-vp canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.bim-vp canvas:focus-visible{box-shadow:inset 0 0 0 2px #f7b52a}
+.bim-tb{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;pointer-events:none}
+.bim-g{display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto;background:rgba(8,22,52,.78);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.bim-g button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:none;color:#cbd6ea;font:600 12.5px var(--bf);cursor:pointer}
+.bim-g button.on{background:#f7b52a;color:#1f1300}
+.bim-g button:focus-visible{outline:2px solid #fff}
+.bim-hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#cbd6ea;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
+.bim-tag{position:absolute;right:10px;bottom:10px;font:800 11px var(--hf);letter-spacing:.06em;color:#ffd34d;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
+.bim-pn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;max-height:min(62vh,560px);overflow:auto}
+.bim-pn h4{margin:2px 0 8px;font:800 17px var(--hf);color:#fff}
+.bim-k{margin:0;font:700 11.5px var(--hf);color:#cbe9ff}
+.bim-pn dl{margin:0;display:grid;gap:2px}.bim-pn dt{font-size:11.5px;color:#9fb0cc;margin-top:6px}.bim-pn dd{margin:0;font-size:13.5px;color:#e6edf7;line-height:1.45}
+.bim-pend{color:#ffd34d!important}
+.bim-src{margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:6px}
+.bim-x{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:none;color:#fff;font:600 13px var(--bf);cursor:pointer}
+.bim-z{display:grid;gap:4px;margin:10px 0}
+.bim-z button{display:flex;align-items:center;gap:8px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#e6edf7;font:600 13px var(--bf);text-align:left;cursor:pointer}
+.bim-z button:hover{background:rgba(255,255,255,.08)}.bim-z i{width:12px;height:12px;border-radius:3px;flex:none}
+.bim-note{font-size:12.5px;color:#a9b8d3;line-height:1.5}
+.bim-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:#cbd6ea}.bim-lg span{display:inline-flex;align-items:center;gap:6px}.bim-lg i{width:26px;height:4px;border-radius:2px}
+@media(max-width:600px){.bim-tb{flex-direction:column;align-items:stretch}.bim-g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bim-g button{flex:none;min-height:32px;padding:5px 9px}}
+@media(max-width:900px){.bim{grid-template-columns:1fr}.bim-pn{max-height:none}.bim-vp{height:48vh;min-height:320px}.bim-hint{display:none}}
+
 .gq{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.gq small{display:block;font-size:11.5px;color:#a9b8d3}.gq>b{display:block;font:800 19px var(--hf);margin:2px 0 4px}.gq span{font-size:13px;color:#d6e0f0;line-height:1.5}
 .pfdimg{margin:16px 0 0;background:#fff;border-radius:14px;padding:10px;overflow:hidden}.pfdimg img{display:block;width:100%;height:auto;border-radius:8px}.pfdimg figcaption{color:#334;font-size:13px;margin:8px 4px 2px;line-height:1.5}.pfdimg figcaption .sbr{color:#1d4f9a}
 .q8{margin-top:6px}.q8 .q2c{opacity:.82;transition:.2s}.q8 .q2c.q8on{opacity:1;box-shadow:0 0 0 2px var(--c)}.q8 .q2n{padding-top:6px;padding-bottom:6px}.q8 .q2n.on{background:rgba(245,183,0,.16);outline:2px solid #f5b700;outline-offset:-2px}.q8 em.q8m{color:#9fb0cc;font-size:10.5px}.q8 .q2n small{white-space:normal}
