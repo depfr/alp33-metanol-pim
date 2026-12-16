@@ -79,7 +79,7 @@
 .hk-v{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--hf);letter-spacing:.03em;text-transform:uppercase;color:#06231a;background:var(--g);padding:6px 12px;border-radius:999px}
 .hk-v i{width:8px;height:8px;border-radius:50%;background:#06231a}
 .hk-top p{margin:0;color:var(--mute);font-size:14px}.hk-top p b{color:var(--ink)}
-.hk-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .hk-c{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,transform .2s}
 .hk-c:hover{border-color:var(--g);transform:translateY(-2px)}
 .hk-c small{display:block;font:600 11.5px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
@@ -87,21 +87,15 @@
 .hk-c b.p{color:var(--pos)}.hk-c b.n{color:var(--neg)}.hk-c b.a{color:var(--y)}
 .hk-c span{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
 .hk-note{margin:10px 2px 0;font-size:12px;color:var(--mute)}
-@media(max-width:900px){.hk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.hk{margin-top:-28px}}@media(max-width:520px){.hk-in{padding:14px 12px}.hk-c{padding:10px}.hk-c b{font-size:19px;overflow-wrap:anywhere}.hk-c span{font-size:12px}}
+@media(max-width:900px){.hk{margin-top:-28px}}@media(max-width:600px){.hk-g{grid-template-columns:1fr}}@media(max-width:520px){.hk-in{padding:14px 12px}.hk-c{padding:10px}.hk-c b{font-size:19px;overflow-wrap:anywhere}.hk-c span{font-size:12px}}
 </style>
-<div class="band hk" aria-label="Angka penting studi kelayakan"><div class="hk-in">
-<div class="hk-top"><span class="hk-v"><i></i>Layak bersyarat</span><p><b>Go bersyarat</b> untuk pengembangan, <b>No-Go</b> untuk FID saat ini: keputusan Desember 2027 hanya bila lima syarat terpenuhi.</p></div>
+<div class="band hk" aria-label="Angka utama studi kelayakan"><div class="hk-in">
 <div class="hk-g">
-<button class="hk-c" data-go="bab-11"><small>NPV @10%</small><b class="p">+US$26,64 jt</b><span>Kasus dasar: CAPEX US$1.000 jt, gas US$6,50, netback US$450/t</span></button>
-<button class="hk-c" data-go="bab-11"><small>IRR proyek</small><b class="p">10,33%</b><span>Ambang 10%; bantalan hanya 0,33 poin</span></button>
-<button class="hk-c" data-go="bab-11"><small>Netback impas</small><b class="a">US$444,75/t</b><span>Margin US$5,25/t; rata-rata siklus pasar ±US$360/t</span></button>
-<button class="hk-c" data-go="bab-11"><small>Dengan PPh KEK 10 th</small><b class="p">+US$149,54 jt</b><span>IRR 11,90%; impas turun ke ±US$425/t</span></button>
-<button class="hk-c" data-go="bab-10"><small>CAPEX fisik</small><b>US$1.000 jt</b><span>Utang 70% US$700 jt · ekuitas 30% US$300 jt (SPV 55/35/10)</span></button>
-<button class="hk-c" data-go="bab-5"><small>Gas terkontrak untuk metanol</small><b class="n">0 MMSCFD</b><span>Butuh 85–100 MMSCFD (81,74 BBTUD); baru MoU penjajakan</span></button>
-<button class="hk-c" data-go="bab-4"><small>Kebutuhan metanol 2031</small><b>2,29 juta t</b><span>±68% kebutuhan 2025 masih impor; kapasitas diumumkan 5,66 Mtpa</span></button>
-<button class="hk-c" data-go="bab-13"><small>Jadwal</small><b>FID Des 2027</b><span>Konstruksi ±40 bulan · COD Mei 2031 · operasi 25 tahun</span></button>
+<button class="hk-c" data-go="bab-11"><small>NPV @10%</small><b class="p">+US$26,64 jt</b><span>Kasus dasar: gas US$6,50/MMBtu, netback US$450/t, 25 tahun operasi</span></button>
+<button class="hk-c" data-go="bab-11"><small>IRR proyek</small><b class="p">10,33%</b><span>Ambang kelayakan 10%</span></button>
+<button class="hk-c" data-go="bab-10"><small>CAPEX fisik</small><b>US$1.000 jt</b><span>Utang 70% US$700 jt · ekuitas 30% US$300 jt</span></button>
 </div>
-<p class="hk-note">Sumber: Laporan FS V55, Ringkasan Eksekutif, Tabel 11.8 dan 13.10. Ketuk kartu untuk membuka babnya.</p>
+<p class="hk-note">Sumber: Laporan FS V55, Tabel 11.3 dan 13.10. Ketuk kartu untuk membuka babnya.</p>
 </div></div>
 <div class="band qband"><q>Dapatkah PI memproduksi metanol <b>secara kompetitif dari gas baru</b>, tanpa mengurangi gas pupuk, di pasar yang berpotensi jenuh setelah 2030?</q><p>Pertanyaan studi kelompok kami. Jawabannya kami uji lewat 13 bab: pasar, pasokan gas, teknologi, lokasi, regulasi, lingkungan, organisasi, keuangan, sampai risiko.</p><p style="margin-top:18px"><button class="btn pri" data-scroll="bab">Telusuri jawabannya</button></p></div>
 <!-- ================= TIM ================= -->
