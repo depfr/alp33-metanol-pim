@@ -737,6 +737,38 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 @keyframes flashRes{0%{box-shadow:0 0 0 0 rgba(245,183,0,.0)}30%{box-shadow:0 0 0 4px rgba(245,183,0,.8)}100%{box-shadow:0 0 0 0 rgba(245,183,0,0)}}
 .flash{animation:flashRes 1.2s ease}
 .q2w{container-type:inline-size}
+.cari{margin:4px 0 22px;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(36,163,221,.14),rgba(255,255,255,.03) 60%);border:1px solid rgba(143,211,255,.25)}
+.cari-l{display:block;font:700 14px var(--hf);color:#fff;margin-bottom:8px}
+.cari-in{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 6px 0 14px;color:#0b1d43;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cari-in:focus-within{outline:3px solid #f7b52a}
+.cari-in svg{width:20px;height:20px;flex:none;color:#3b5b8c}
+.cari-in input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px var(--bf);color:#0b1d43;padding:14px 0}
+.cari-in input::-webkit-search-cancel-button{display:none}
+.cari-x{flex:none;width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:24px;color:#5b6b85;cursor:pointer;visibility:hidden}
+.cari.ada .cari-x{visibility:visible}
+.cari-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cari-c button{min-height:36px;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#dfe8f5;font:600 13px var(--bf);cursor:pointer}
+.cari-c button:hover{background:rgba(255,255,255,.12)}
+.cari-m{display:none;gap:6px;margin-top:12px;flex-wrap:wrap}.cari.ada .cari-m{display:flex}
+.cari-m button{min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:none;color:#cbd6ea;font:600 13px var(--bf);cursor:pointer}
+.cari-m button b{margin-left:4px;font-weight:800;color:#8fd3ff}
+.cari-m button[aria-pressed=true]{background:#f7b52a;color:#1f1300;border-color:#f7b52a}.cari-m button[aria-pressed=true] b{color:#1f1300}
+.cari-s{margin:10px 0 0;font-size:13px;color:#a9b8d3}
+.cari-h{display:grid;gap:8px;margin-top:8px}
+.cr{padding:12px 14px;border-radius:14px;background:rgba(8,22,52,.7);border:1px solid rgba(255,255,255,.1)}
+.cr-qa{border-color:rgba(247,181,42,.45)}
+.cr-b{display:inline-block;font:700 11.5px var(--hf);color:#8fd3ff;margin-right:8px}.cr-qa .cr-b{color:#f7b52a}
+.cr-h{font:700 11.5px var(--hf);color:#ffd34d}
+.cr h4{margin:4px 0 2px;font:700 15px var(--hf);color:#fff}
+.cr p{margin:6px 0 8px;font-size:14px;line-height:1.55;color:#dbe4f2}
+.cr mark{background:rgba(247,181,42,.35);color:#fff;border-radius:3px;padding:0 2px}
+.cr-go{min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid rgba(143,211,255,.35);background:rgba(36,163,221,.12);color:#cfeaff;font:600 13px var(--bf);cursor:pointer}
+.cr-go:hover{background:rgba(36,163,221,.25)}
+.cr-kosong{font-size:14px;color:#cbd6ea}
+.cr-more{min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:none;color:#fff;font:600 14px var(--bf);cursor:pointer}
+.cari-n{margin:12px 0 0;font-size:12px;color:#8ea0bd}
+.qc.cr-flash{box-shadow:0 0 0 3px #f7b52a}
+
 .bim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
 .bim-vp{position:relative;height:min(62vh,560px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(143,211,255,.25);background:#0b2346}
 .bim-vp canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
@@ -1167,6 +1199,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 @media(max-width:800px){.qa{grid-template-columns:1fr}}
 </style>
 <section id="v-qa" class="view"><header class="pb" style="--img:url(img/dermaga.webp);--pos:center 70%"><div class="band"><span class="eye">Tanya jawab</span><h2>Pertanyaan umum tentang proyek metanol</h2><p>Jawaban dari tim ALP Kelompok 33, berdasarkan laporan studi kelayakan. Ketuk kartu untuk membaca penjelasan lengkap.</p></div></header><div class="band">
+<div class="cari" id="cariBox"><form role="search" aria-label="Cari di laporan studi kelayakan"><label for="cariQ" class="cari-l">Cari jawaban di laporan FS V42 (188 halaman) dan kartu tanya jawab</label>
+ <div class="cari-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="cariQ" type="search" autocomplete="off" placeholder="Contoh: harga gas, NPV, KEK Arun, AMDAL" enterkeyhint="search"><button type="button" class="cari-x" data-clrq aria-label="Hapus pencarian">×</button></div></form>
+ <div class="cari-c" aria-label="Contoh pencarian"><button data-cq="harga gas HGBT">harga gas HGBT</button><button data-cq="NPV IRR kasus dasar">NPV dan IRR</button><button data-cq="syarat FID">syarat FID</button><button data-cq="KEK Arun pembebasan PPh">KEK Arun</button><button data-cq="Bontang Lhokseumawe skor">Bontang vs Lhokseumawe</button><button data-cq="AMDAL">AMDAL</button><button data-cq="licensor">licensor</button><button data-cq="biodiesel B50">biodiesel B50</button></div>
+ <div class="cari-m" role="group" aria-label="Saring hasil"><button data-m="semua" aria-pressed="true">Semua <b>0</b></button><button data-m="lap" aria-pressed="false">Laporan <b>0</b></button><button data-m="qa" aria-pressed="false">Tanya jawab <b>0</b></button></div>
+ <p class="cari-s" id="cariStat" aria-live="polite"></p><div class="cari-h" id="cariHasil"></div>
+ <p class="cari-n">Pencarian kata kunci pada teks laporan, bukan jawaban buatan AI. Selalu buka halaman sumbernya sebelum mengutip angka.</p></div>
 <div class="row" style="margin-bottom:12px"><button class="btn" id="qaRand">Pertanyaan acak</button><button class="btn" id="qaAll">Buka semua</button></div>
 <div class="qa" id="qaList"></div>
 </div></section>
