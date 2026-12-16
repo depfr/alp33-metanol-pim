@@ -68,6 +68,17 @@
  const fmt=t=>{let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.replace(/\[hlm\.?\s*(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?\]/gi,(m,a,b)=>{const n=+a;if(n<1||n>187)return m;return `<button class="sbr ai-ref" data-hal="${n+1}">hlm. ${n}${b?'–'+b:''}</button>`});
   const ln=h.split(/\n+/);let o='',ul=false;for(const l of ln){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim()){const hd=l.match(/^\s*<b>(Menurut laporan kami|Pengembangan di luar laporan)<\/b>:?\s*$/);o+=hd?`<h5 class="ai-h ${hd[1][0]==='M'?'lap':'luar'}">${hd[1]}</h5>`:`<p>${l}</p>`}}}return o+(ul?'</ul>':'')};
+
+ /* efek mengetik: teks dari AI ditampilkan bertahap dengan kursor berkedip */
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const tw={target:'',shown:0,raf:0,my:null,waiters:[]};
+ const potong=t=>{const i=t.lastIndexOf('[');if(i>=0&&t.indexOf(']',i)<0)t=t.slice(0,i);if(((t.match(/\*\*/g)||[]).length)%2)t=t.slice(0,t.lastIndexOf('**'));return t};
+ function twFrame(){tw.raf=0;if(tw.my!==ctl)return;const sisa=tw.target.length-tw.shown;
+  if(sisa>0){tw.shown+=RM?sisa:Math.max(1,Math.min(sisa,Math.ceil(sisa/28)));let h=fmt(potong(tw.target.slice(0,tw.shown)));
+   h=h.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s,'<span class="ai-car" aria-hidden="true"></span>$1');aiOut.innerHTML=h||'<p><span class="ai-car" aria-hidden="true"></span></p>';tw.raf=requestAnimationFrame(twFrame)}
+  else{const w=tw.waiters;tw.waiters=[];w.forEach(f=>f())}}
+ const twGo=()=>{if(!tw.raf)tw.raf=requestAnimationFrame(twFrame)};
+ const twEnd=my=>new Promise(res=>{if(tw.shown>=tw.target.length||my!==ctl)res();else{tw.waiters.push(res);twGo()}});
  async function tanyaAI(){const q=inp.value.trim();if(!q||!sample)return;await load();
   const hits=cari(q),lap=hits.filter(x=>x.d.k==='lap').slice(0,6),qa=hits.filter(x=>x.d.k==='qa').slice(0,2);
   
@@ -90,10 +101,12 @@ ${kut}
 
 Pertanyaan pengguna: ${q}`;
   if(ctl)ctl.abort();ctl=new AbortController();const my=ctl;
-  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait">Menyusun jawaban dari laporan…</p>';
-  try{const r=await sample(prompt,{signal:my.signal,modelTier:'default',cache:true,...(web?{webSearch:true}:{}),onText:({text})=>{if(my===ctl&&text&&text!=='Thinking...')aiOut.innerHTML=fmt(text)}});
+  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="Menyusun jawaban">Membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
+  tw.target='';tw.shown=0;tw.my=my;
+  try{const r=await sample(prompt,{signal:my.signal,modelTier:'default',cache:true,...(web?{webSearch:true}:{}),onText:({text})=>{if(my===ctl&&text&&text!=='Thinking...'){tw.target=text;twGo()}}});
    if(my!==ctl)return;const src=(r.sources||[]).filter(x=>x&&/^https?:\/\//.test(x.url||'')).slice(0,8);
-   aiOut.innerHTML=fmt(r.text||'')+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Dibuat AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p>`}
+   tw.target=r.text||tw.target;twGo();await twEnd(my);if(my!==ctl)return;
+   aiOut.innerHTML=fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Dibuat AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
   catch(e){if(e&&e.name==='AbortError')return;const c=e&&e.code;
    if(c==='not_granted'){aiBox.hidden=true;return}
    aiOut.innerHTML=`<p>${c==='rate_limited'?'Batas pemakaian AI sedang tercapai. Coba lagi beberapa saat lagi.':'Jawaban AI belum bisa dibuat saat ini. Hasil pencarian di bawah tetap dapat dipakai.'}</p>`}
