@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+ <defs>
+  <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8f4e"/><stop offset="1" stop-color="#0b4f3a"/></linearGradient>
+  <linearGradient id="hl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8be36b"/><stop offset="1" stop-color="#d6f7a3"/></linearGradient>
+  <linearGradient id="ho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#f37021"/></linearGradient>
+ </defs>
+ <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#hg)"/>
+ <path d="M10 46c7-3 15-4 22-4s15 1 22 4v5a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#08392b" opacity=".55"/>
+ <circle cx="20" cy="51" r="2.2" fill="url(#ho)"/><circle cx="32" cy="53" r="2.6" fill="url(#ho)"/><circle cx="44" cy="51" r="2.2" fill="url(#ho)"/>
+ <path d="M32 45V27" stroke="#d6f7a3" stroke-width="3" stroke-linecap="round"/>
+ <path d="M32 31C32 21 25 15 14 15c0 10 7 16 18 16z" fill="url(#hl)"/>
+ <path d="M32 27c0-9 7-15 18-15 0 10-7 15-18 15z" fill="url(#hl)"/>
+ <path d="M18 19l5 4 4 1M46 16l-5 4-4 1" stroke="#1f8f4e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+ <circle cx="23" cy="23" r="1.7" fill="#0b4f3a"/><circle cx="41" cy="20" r="1.7" fill="#0b4f3a"/>
+ <path d="M32 45l-12 6M32 45l12 6M32 45v8" stroke="#f7b52a" stroke-width="1.4" opacity=".9"/>
+</svg>

@@ -75,7 +75,7 @@
  const potong=t=>{const i=t.lastIndexOf('[');if(i>=0&&t.indexOf(']',i)<0)t=t.slice(0,i);if(((t.match(/\*\*/g)||[]).length)%2)t=t.slice(0,t.lastIndexOf('**'));return t};
  function twFrame(){tw.raf=0;if(tw.my!==ctl)return;const sisa=tw.target.length-tw.shown;
   if(sisa>0){tw.shown+=RM?sisa:Math.max(1,Math.min(sisa,Math.ceil(sisa/28)));let h=fmt(potong(tw.target.slice(0,tw.shown)));
-   h=h.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s,'<span class="ai-car" aria-hidden="true"></span>$1');aiOut.innerHTML=h||'<p><span class="ai-car" aria-hidden="true"></span></p>';tw.raf=requestAnimationFrame(twFrame)}
+   h=h.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s,'<span class="ai-car" aria-hidden="true"></span>$1');aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+(h||'<p><span class="ai-car" aria-hidden="true"></span></p>');tw.raf=requestAnimationFrame(twFrame)}
   else{const w=tw.waiters;tw.waiters=[];w.forEach(f=>f())}}
  const twGo=()=>{if(!tw.raf)tw.raf=requestAnimationFrame(twFrame)};
  const twEnd=my=>new Promise(res=>{if(tw.shown>=tw.target.length||my!==ctl)res();else{tw.waiters.push(res);twGo()}});
@@ -101,12 +101,12 @@ ${kut}
 
 Pertanyaan pengguna: ${q}`;
   if(ctl)ctl.abort();ctl=new AbortController();const my=ctl;
-  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="Menyusun jawaban">Membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
+  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="HARA AI menyusun jawaban">HARA AI sedang membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
   tw.target='';tw.shown=0;tw.my=my;
   try{const r=await sample(prompt,{signal:my.signal,modelTier:'default',cache:true,...(web?{webSearch:true}:{}),onText:({text})=>{if(my===ctl&&text&&text!=='Thinking...'){tw.target=text;twGo()}}});
    if(my!==ctl)return;const src=(r.sources||[]).filter(x=>x&&/^https?:\/\//.test(x.url||'')).slice(0,8);
    tw.target=r.text||tw.target;twGo();await twEnd(my);if(my!==ctl)return;
-   aiOut.innerHTML=fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Dibuat AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
+   aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Disusun HARA AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
   catch(e){if(e&&e.name==='AbortError')return;const c=e&&e.code;
    if(c==='not_granted'){aiBox.hidden=true;return}
    aiOut.innerHTML=`<p>${c==='rate_limited'?'Batas pemakaian AI sedang tercapai. Coba lagi beberapa saat lagi.':'Jawaban AI belum bisa dibuat saat ini. Hasil pencarian di bawah tetap dapat dipakai.'}</p>`}

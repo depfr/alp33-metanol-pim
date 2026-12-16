@@ -842,6 +842,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .cr-more{min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:none;color:#fff;font:600 14px var(--bf);cursor:pointer}
 .cari-n{margin:12px 0 0;font-size:12px;color:#8ea0bd}
 .ai{margin-top:12px}
+.hara{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,rgba(31,143,78,.22),rgba(247,181,42,.08));border:1px solid rgba(139,227,107,.35)}
+.hara-lg{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.hara-t{flex:1 1 220px;min-width:0}.hara-t b{display:block;font:800 18px var(--hf);color:#fff;letter-spacing:.02em}.hara-t span{display:block;font-size:12.5px;color:#c9e9cf;line-height:1.4}
+.ai-go svg{width:22px;height:22px;flex:none}
+.ai-go{display:inline-flex;align-items:center;gap:8px}
+.ai-hd{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 13px var(--hf);color:#a6f0b6}.ai-hd svg{width:22px;height:22px}
 .ai-go{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#f7b52a,#f37021);color:#1f1300;font:800 14px var(--hf);cursor:pointer}
 .ai-go:disabled{opacity:.6;cursor:wait}.ai-go:focus-visible{outline:3px solid #fff}
 .ai-out:not(:empty){margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(247,181,42,.08);border:1px solid rgba(247,181,42,.4);color:#eef3fa;font-size:15px;line-height:1.6}
@@ -1293,9 +1299,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
  <div class="cari-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="cariQ" type="search" autocomplete="off" placeholder="Contoh: harga gas, NPV, KEK Arun, AMDAL" enterkeyhint="search"><button type="button" class="cari-x" data-clrq aria-label="Hapus pencarian">×</button></div></form>
  <div class="cari-c" aria-label="Contoh pencarian"><button data-cq="harga gas HGBT">harga gas HGBT</button><button data-cq="NPV IRR kasus dasar">NPV dan IRR</button><button data-cq="syarat FID">syarat FID</button><button data-cq="KEK Arun pembebasan PPh">KEK Arun</button><button data-cq="Bontang Lhokseumawe skor">Bontang vs Lhokseumawe</button><button data-cq="AMDAL">AMDAL</button><button data-cq="licensor">licensor</button><button data-cq="biodiesel B50">biodiesel B50</button></div>
  <div class="cari-m" role="group" aria-label="Saring hasil"><button data-m="semua" aria-pressed="true">Semua <b>0</b></button><button data-m="lap" aria-pressed="false">Laporan <b>0</b></button><button data-m="qa" aria-pressed="false">Tanya jawab <b>0</b></button></div>
- <div class="ai" id="aiBox" hidden><button type="button" class="ai-go" id="aiGo"><span aria-hidden="true">✦</span> Jawab dengan AI berdasarkan laporan</button><div class="ai-out" id="aiOut" aria-live="polite"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8f4e"/><stop offset="1" stop-color="#0b4f3a"/></linearGradient><linearGradient id="hrL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8be36b"/><stop offset="1" stop-color="#d6f7a3"/></linearGradient><linearGradient id="hrO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#f37021"/></linearGradient>
+<symbol id="haraLogo" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="url(#hrG)"/><path d="M10 46c7-3 15-4 22-4s15 1 22 4v5a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#08392b" opacity=".55"/><path d="M32 45l-12 6M32 45l12 6M32 45v8" stroke="#f7b52a" stroke-width="1.4"/><circle cx="20" cy="51" r="2.2" fill="url(#hrO)"/><circle cx="32" cy="53" r="2.6" fill="url(#hrO)"/><circle cx="44" cy="51" r="2.2" fill="url(#hrO)"/><path d="M32 45V27" stroke="#d6f7a3" stroke-width="3" stroke-linecap="round"/><path d="M32 31C32 21 25 15 14 15c0 10 7 16 18 16z" fill="url(#hrL)"/><path d="M32 27c0-9 7-15 18-15 0 10-7 15-18 15z" fill="url(#hrL)"/><path d="M18 19l5 4 4 1M46 16l-5 4-4 1" stroke="#1f8f4e" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="23" r="1.7" fill="#0b4f3a"/><circle cx="41" cy="20" r="1.7" fill="#0b4f3a"/></symbol></defs></svg> <div class="ai" id="aiBox" hidden><div class="hara"><svg class="hara-lg" aria-hidden="true"><use href="#haraLogo"/></svg><div class="hara-t"><b>HARA AI</b><span>Hasil Analisis Riset ALP · jawaban yang tumbuh dari laporan studi kelayakan kami</span></div><button type="button" class="ai-go" id="aiGo"><svg aria-hidden="true"><use href="#haraLogo"/></svg>Tanya HARA AI</button></div><div class="ai-out" id="aiOut" aria-live="polite"></div></div>
  <p class="cari-s" id="cariStat" aria-live="polite"></p><div class="cari-h" id="cariHasil"></div>
- <p class="cari-n">Hasil pencarian adalah kutipan teks laporan. Jawaban AI (bila tersedia) memakai kutipan teratas sebagai acuan dan menandai terpisah bila dikembangkan di luar laporan; selalu buka halaman sumbernya sebelum mengutip angka.</p></div>
+ <p class="cari-n">Hasil pencarian adalah kutipan teks laporan. Jawaban HARA AI (bila tersedia) memakai kutipan teratas sebagai acuan dan menandai terpisah bila dikembangkan di luar laporan; selalu buka halaman sumbernya sebelum mengutip angka.</p></div>
 <div class="row" style="margin-bottom:12px"><button class="btn" id="qaRand">Pertanyaan acak</button><button class="btn" id="qaAll">Buka semua</button></div>
 <div class="qa" id="qaList"></div>
 </div></section>
@@ -4396,7 +4403,7 @@ show(location.hash.slice(1)||'beranda');
  const potong=t=>{const i=t.lastIndexOf('[');if(i>=0&&t.indexOf(']',i)<0)t=t.slice(0,i);if(((t.match(/\*\*/g)||[]).length)%2)t=t.slice(0,t.lastIndexOf('**'));return t};
  function twFrame(){tw.raf=0;if(tw.my!==ctl)return;const sisa=tw.target.length-tw.shown;
   if(sisa>0){tw.shown+=RM?sisa:Math.max(1,Math.min(sisa,Math.ceil(sisa/28)));let h=fmt(potong(tw.target.slice(0,tw.shown)));
-   h=h.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s,'<span class="ai-car" aria-hidden="true"></span>$1');aiOut.innerHTML=h||'<p><span class="ai-car" aria-hidden="true"></span></p>';tw.raf=requestAnimationFrame(twFrame)}
+   h=h.replace(/(<\/(?:p|li)>)(?!.*<\/(?:p|li)>)/s,'<span class="ai-car" aria-hidden="true"></span>$1');aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+(h||'<p><span class="ai-car" aria-hidden="true"></span></p>');tw.raf=requestAnimationFrame(twFrame)}
   else{const w=tw.waiters;tw.waiters=[];w.forEach(f=>f())}}
  const twGo=()=>{if(!tw.raf)tw.raf=requestAnimationFrame(twFrame)};
  const twEnd=my=>new Promise(res=>{if(tw.shown>=tw.target.length||my!==ctl)res();else{tw.waiters.push(res);twGo()}});
@@ -4422,12 +4429,12 @@ ${kut}
 
 Pertanyaan pengguna: ${q}`;
   if(ctl)ctl.abort();ctl=new AbortController();const my=ctl;
-  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="Menyusun jawaban">Membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
+  aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="HARA AI menyusun jawaban">HARA AI sedang membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
   tw.target='';tw.shown=0;tw.my=my;
   try{const r=await sample(prompt,{signal:my.signal,modelTier:'default',cache:true,...(web?{webSearch:true}:{}),onText:({text})=>{if(my===ctl&&text&&text!=='Thinking...'){tw.target=text;twGo()}}});
    if(my!==ctl)return;const src=(r.sources||[]).filter(x=>x&&/^https?:\/\//.test(x.url||'')).slice(0,8);
    tw.target=r.text||tw.target;twGo();await twEnd(my);if(my!==ctl)return;
-   aiOut.innerHTML=fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Dibuat AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
+   aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Disusun HARA AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
   catch(e){if(e&&e.name==='AbortError')return;const c=e&&e.code;
    if(c==='not_granted'){aiBox.hidden=true;return}
    aiOut.innerHTML=`<p>${c==='rate_limited'?'Batas pemakaian AI sedang tercapai. Coba lagi beberapa saat lagi.':'Jawaban AI belum bisa dibuat saat ini. Hasil pencarian di bawah tetap dapat dipakai.'}</p>`}
