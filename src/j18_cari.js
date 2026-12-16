@@ -64,7 +64,13 @@
 
  /* ---------- jawaban AI berbasis kutipan laporan (hanya bila halaman dibuka di Claude) ---------- */
  const aiBox=box.querySelector('#aiBox'),aiOut=box.querySelector('#aiOut'),aiGo=box.querySelector('#aiGo');let sample=null,ctl=null;
- try{const cl=window.claude;if(cl&&typeof cl.use==='function')cl.use('sample').then(sm=>{sample=sm;if(sm)aiBox.hidden=false}).catch(()=>{})}catch(e){}
+ // HARA AI selalu tampil; tombol aktif setelah layanan Claude tersedia (window.claude bisa muncul belakangan)
+ aiBox.hidden=false;const aiSt=box.querySelector('#aiSt');const setSt=(t,on)=>{aiGo.disabled=!on;aiSt.textContent=t};
+ setSt('Menghubungkan HARA AI…',false);
+ let tries=0,asked=false;const hub=()=>{let cl=null;try{cl=window.claude}catch(e){}
+  if(cl&&typeof cl.use==='function'){if(asked)return;asked=true;cl.use('sample').then(sm=>{sample=sm;if(sm)setSt('',true);else setSt('HARA AI belum tersedia di tampilan ini. Buka website ini sebagai artefak di Claude (claude.ai) untuk memakai HARA AI; pencarian laporan tetap berfungsi.',false)}).catch(()=>setSt('HARA AI belum bisa terhubung. Muat ulang halaman, atau pakai pencarian laporan di atas.',false));return}
+  if(++tries<40)setTimeout(hub,500);else setSt('HARA AI hanya tersedia saat website dibuka sebagai artefak di Claude (claude.ai). Di sini, pencarian laporan tetap berfungsi.',false)};
+ hub();
  const fmt=t=>{let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.replace(/\[hlm\.?\s*(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?\]/gi,(m,a,b)=>{const n=+a;if(n<1||n>187)return m;return `<button class="sbr ai-ref" data-hal="${n+1}">hlm. ${n}${b?'–'+b:''}</button>`});
   const ln=h.split(/\n+/);let o='',ul=false;for(const l of ln){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim()){const hd=l.match(/^\s*<b>(Menurut laporan kami|Pengembangan di luar laporan)<\/b>:?\s*$/);o+=hd?`<h5 class="ai-h ${hd[1][0]==='M'?'lap':'luar'}">${hd[1]}</h5>`:`<p>${l}</p>`}}}return o+(ul?'</ul>':'')};
@@ -108,10 +114,10 @@ Pertanyaan pengguna: ${q}`;
    tw.target=r.text||tw.target;twGo();await twEnd(my);if(my!==ctl)return;
    aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+fmt(tw.target)+'<div class="ai-tail">'+(src.length?`<div class="ai-src"><b>Sumber internet</b><ol>${src.map(x=>`<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title||x.url)}</a></li>`).join('')}</ol></div>`:'')+`<p class="ai-n">Disusun HARA AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halaman dan sumbernya sebelum mengutip.</p></div>`}
   catch(e){if(e&&e.name==='AbortError')return;const c=e&&e.code;
-   if(c==='not_granted'){aiBox.hidden=true;return}
+   if(c==='not_granted'){aiOut.innerHTML='';setSt('Izin HARA AI belum diberikan. Ketuk tombol lagi dan pilih izinkan bila diminta.',true);return}
    aiOut.innerHTML=`<p>${c==='rate_limited'?'Batas pemakaian AI sedang tercapai. Coba lagi beberapa saat lagi.':'Jawaban AI belum bisa dibuat saat ini. Hasil pencarian di bawah tetap dapat dipakai.'}</p>`}
-  finally{if(my===ctl)aiGo.disabled=false}}
+  finally{if(my===ctl)aiGo.disabled=!sample}}
  aiGo.addEventListener('click',tanyaAI);
- inp.addEventListener('input',()=>{if(ctl){ctl.abort();ctl=null}aiOut.innerHTML='';aiGo.disabled=false});
+ inp.addEventListener('input',()=>{if(ctl){ctl.abort();ctl=null}aiOut.innerHTML='';aiGo.disabled=!sample});
  window.cariTest={cari:q=>load().then(()=>cari(q).slice(0,5).map(x=>x.d.k==='qa'?'QA:'+x.d.judul:'hlm '+(x.d.p-1)))};
 })();
