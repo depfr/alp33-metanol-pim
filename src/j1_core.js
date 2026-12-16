@@ -102,7 +102,7 @@ function countUp(el,to,fn,ms=900){const from=+el.dataset.v||0;el.dataset.v=to;co
  const s=.385,ox=70,oy=15,P=(x,y)=>[ox+x*s,oy+y*s];
  const N=[{k:'ring',c:[640,100],r:98,go:'kerangka',t:'Keputusan',d:'Go bersyarat · 5 syarat FID',lx:1},
   {k:'blue',c:[537,340],r:122,go:'peta',t:'Gas Andaman',d:'±91 BBTUD · belum terikat',lx:1},
-  {k:'yel',c:[122,519],r:122,go:'simulator',t:'Pasar B50',d:'Impas US$468/t · simulasikan',lx:0},
+  {k:'yel',c:[122,519],r:122,go:'simulator',t:'Pasar B50',d:'Impas US$444,75/t · simulasikan',lx:0},
   {k:'grn',c:[447,692],r:194,go:'presentasi',t:'Metanol 1 Mtpa',d:'PIM · KEK Arun · COD Mei 2031',lx:1},
   {k:'org',c:[617,1013],r:122,go:'risiko',t:'Risiko',d:'4 tetap Tinggi setelah mitigasi',lx:1}];
  const G={blue:['#2bb0e6','#1f7fc4'],yel:['#f9ec31','#f59e0b'],grn:['#8bc53f','#0a9a48'],org:['#fbac40','#f26f21']};
