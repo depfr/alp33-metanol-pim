@@ -800,6 +800,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .bim-g button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:none;color:#cbd6ea;font:600 12.5px var(--bf);cursor:pointer}
 .bim-g button.on{background:#f7b52a;color:#1f1300}
 .bim-g button:focus-visible{outline:2px solid #fff}
+.bim-zm{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;background:rgba(8,22,52,.78);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
+.bim-zm button{width:40px;height:40px;border:0;border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font:700 20px/1 var(--bf);cursor:pointer;display:grid;place-items:center}
+.bim-zm button:hover{background:rgba(255,255,255,.16)}.bim-zm button:focus-visible{outline:2px solid #f7b52a}.bim-zm svg{width:18px;height:18px}
+.bim-act{display:flex;flex-wrap:wrap;gap:6px}
 .bim-hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#cbd6ea;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
 .bim-tag{position:absolute;right:10px;bottom:10px;font:800 11px var(--hf);letter-spacing:.06em;color:#ffd34d;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
 .bim-pn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;max-height:min(62vh,560px);overflow:auto}
@@ -814,7 +818,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .bim-z button:hover{background:rgba(255,255,255,.08)}.bim-z i{width:12px;height:12px;border-radius:3px;flex:none}
 .bim-note{font-size:12.5px;color:#a9b8d3;line-height:1.5}
 .bim-lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;color:#cbd6ea}.bim-lg span{display:inline-flex;align-items:center;gap:6px}.bim-lg i{width:26px;height:4px;border-radius:2px}
-@media(max-width:600px){.bim-tb{flex-direction:column;align-items:stretch}.bim-g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bim-g button{flex:none;min-height:32px;padding:5px 9px}}
+@media(max-width:600px){.bim-zm{top:auto;bottom:44px;transform:none}.bim-zm button{width:34px;height:34px;font-size:18px}.bim-tag{font-size:10px}.bim-tb{flex-direction:column;align-items:stretch}.bim-g{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bim-g button{flex:none;min-height:32px;padding:5px 9px}}
 @media(max-width:900px){.bim{grid-template-columns:1fr}.bim-pn{max-height:none}.bim-vp{height:48vh;min-height:320px}.bim-hint{display:none}}
 
 .gq{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.gq small{display:block;font-size:11.5px;color:#a9b8d3}.gq>b{display:block;font:800 19px var(--hf);margin:2px 0 4px}.gq span{font-size:13px;color:#d6e0f0;line-height:1.5}
