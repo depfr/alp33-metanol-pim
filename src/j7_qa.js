@@ -15,7 +15,7 @@
   ['Kapan pabrik ini bisa beroperasi?','Bila semua syarat terpenuhi, FID Desember 2027 dan operasi komersial (COD) Mei 2031.','Tahapannya: Gerbang 1 (Mar 2027) HoA gas ≥85 MMSCFD dan persil di KEK Arun, Gerbang 2 (Jun 2027) term sheet PJBG dan HoA offtake ≥60%, Gerbang 3/FID (Des 2027), lalu konstruksi ±40 bulan. Setiap tahun keterlambatan operasi mengurangi NPV sekitar US$84 juta, cukup untuk membuat kasus dasar negatif.']];
  window.QA_DATA=Q;$('#qaList').innerHTML=Q.map((q,i)=>`<button class="qc" data-q="${i}"><h4>${i+1}. ${q[0]}</h4><div class="s">${q[1]}</div><div class="d">${q[2]}</div><div class="hint">Ketuk untuk penjelasan lengkap</div></button>`).join('');
  $('#qaList').onclick=e=>{const c=e.target.closest('.qc');if(c)c.classList.toggle('open')};
- $('#qaRand').onclick=()=>{const c=$$('.qc'),k=Math.random()*c.length|0;c.forEach(x=>x.classList.remove('open'));c[k].scrollIntoView({behavior:'smooth',block:'center'});c[k].style.borderColor='#2ba3e0';setTimeout(()=>c[k].style.borderColor='',1800)};
+ $('#qaRand').onclick=()=>{const c=$$('.qc'),k=Math.random()*c.length|0;c.forEach(x=>x.classList.remove('open'));c[k].scrollIntoView({behavior:'smooth',block:'center'});c[k].style.borderColor='#0a63b0';setTimeout(()=>c[k].style.borderColor='',1800)};
  $('#qaAll').onclick=()=>{const c=$$('.qc'),all=c.every(x=>x.classList.contains('open'));c.forEach(x=>x.classList.toggle('open',!all))};
 })();
 /* start */

@@ -29,3 +29,5 @@ Model 3D pabrik di Bab 6 memakai `lib/pabrik3d.js` (three.js 0.170, lisensi MIT)
 ## Catatan data
 Angka berasal dari Laporan FS V37 (4 Des 2026) dan dek kelompok v1 (7 Des 2026). Angka yang ditandai *ASUMSI* atau *indikatif* (skenario pasar di game, lokasi pesaing, jalur kapal) bersifat ilustratif untuk diskusi.
 Logo dan foto Pupuk Indonesia hanya untuk keperluan internal ALP; konfirmasi izin sebelum dibagikan ke publik.
+
+Warna: palet tema terang diatur di blok "TEMA TERANG" pada akhir `src/p2_body.html`. Bagian berfoto, peta, model 3D, dan permainan sengaja tetap gelap.

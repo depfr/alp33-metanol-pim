@@ -6,10 +6,10 @@
 .lpbab-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .lpbab-h h3{margin:0;font-size:18px}.lpbab-h small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lpbab-s{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
-.lpbab-s button{flex:0 0 auto;width:112px;padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;scroll-snap-align:start;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.lpbab-s button{flex:0 0 auto;width:112px;padding:0;border:1px solid var(--line);border-radius:8px;background:#ffffff;cursor:pointer;scroll-snap-align:start;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
 .lpbab-s button:hover{transform:translateY(-2px);border-color:var(--g)}
 .lpbab-s i{display:block;width:112px;height:158px;background-color:#e9eef4;background-repeat:no-repeat}
-.lpbab-s span{position:absolute;left:4px;bottom:4px;font:700 11px var(--hf);background:rgba(15,27,45,.85);color:#f1f5f9;padding:2px 6px;border-radius:6px}`;
+.lpbab-s span{position:absolute;left:4px;bottom:4px;font:700 11px var(--hf);background:rgba(253,253,253,.85);color:#10243b;padding:2px 6px;border-radius:6px}`;
  document.head.appendChild(st);
  const bab=L.filter(r=>/^Bab \d+$/.test(r[0]));
  bab.forEach((r,i)=>{
