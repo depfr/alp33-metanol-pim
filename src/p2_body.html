@@ -1,15 +1,15 @@
 
 <!-- ================= BERANDA ================= -->
 <style>
-.hero{position:relative;overflow:hidden;isolation:isolate;background:#0a1a3c}
-.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;background:#0a1a3c}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(8,20,48,.93) 0,rgba(8,20,48,.82) 34%,rgba(8,20,48,.38) 62%,rgba(8,20,48,.12) 100%),linear-gradient(0deg,var(--bg) 0,rgba(10,26,60,0) 34%),linear-gradient(180deg,rgba(8,20,48,.55) 0,rgba(8,20,48,0) 18%)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:#0f1b2d}
+.heroimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;background:#0f1b2d}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(11,21,36,.93) 0,rgba(11,21,36,.82) 34%,rgba(11,21,36,.38) 62%,rgba(11,21,36,.12) 100%),linear-gradient(0deg,var(--bg) 0,rgba(15,27,45,0) 34%),linear-gradient(180deg,rgba(11,21,36,.55) 0,rgba(11,21,36,0) 18%)}
 .hvid{position:absolute;right:max(4vw,14px);bottom:64px;z-index:3;display:flex;gap:8px;align-items:center}
-.hvid button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,20,48,.55);color:#fff;cursor:pointer;backdrop-filter:blur(6px);font-size:13px}
+.hvid button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(11,21,36,.55);color:#fff;cursor:pointer;backdrop-filter:blur(6px);font-size:13px}
 .hscroll{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);z-index:3;color:#cfe0ff;font:600 12px var(--hf);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85}
 .hscroll::after{content:"";width:2px;height:28px;background:linear-gradient(#fff,transparent);animation:hs 1.8s ease-in-out infinite}@keyframes hs{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;z-index:-1;animation:orb 16s ease-in-out infinite alternate}
-.orb.b{width:420px;height:420px;background:#24a3dd;right:-80px;top:-120px}.orb.g{width:360px;height:360px;background:#2fa84f;right:22%;bottom:-160px;animation-delay:-5s}.orb.o{width:260px;height:260px;background:#f37021;left:-90px;bottom:10%;opacity:.25;animation-delay:-9s}
+.orb.b{width:420px;height:420px;background:#24a3dd;right:-80px;top:-120px}.orb.g{width:360px;height:360px;background:#3dbe8b;right:22%;bottom:-160px;animation-delay:-5s}.orb.o{width:260px;height:260px;background:#f37021;left:-90px;bottom:10%;opacity:.25;animation-delay:-9s}
 @keyframes orb{to{transform:translate(40px,30px) scale(1.12)}}
 .hero .band{display:grid;grid-template-columns:minmax(0,680px);align-content:center;min-height:clamp(560px,calc(100svh - 64px),900px);padding-top:clamp(28px,5vw,64px);padding-bottom:110px}
 .hero h1,.hsub,.hlogo{text-shadow:0 2px 18px rgba(0,0,0,.45)}
@@ -19,9 +19,9 @@
 .hero h1 em{font-style:normal;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hsub{font-size:clamp(16px,1.6vw,19px);color:#d6e2f5;max-width:46ch;margin:0 0 20px}
 .verdict{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);border-radius:16px;padding:14px 18px;max-width:560px}
-.verdict .vt{grid-row:span 2;font:800 clamp(18px,2.2vw,24px) var(--hf);background:linear-gradient(135deg,#f7b52a,#f37021);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+.verdict .vt{grid-row:span 2;font:800 clamp(18px,2.2vw,24px) var(--hf);background:linear-gradient(135deg,#f59e0b,#f37021);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
 .verdict .chips{display:flex;gap:6px;flex-wrap:wrap}.verdict .chip{font:700 12px var(--hf);padding:4px 10px;border-radius:99px}
-.chip.go{background:rgba(47,168,79,.2);color:#8fe0a0;border:1px solid #2fa84f}.chip.no{background:rgba(229,72,77,.18);color:#ffa1a4;border:1px solid #e5484d}
+.chip.go{background:rgba(61,190,139,.2);color:#4ade80;border:1px solid #3dbe8b}.chip.no{background:rgba(248,113,113,.18);color:#ffa1a4;border:1px solid #f87171}
 .verdict small{color:#c6d3e8;font-size:13.5px;line-height:1.35}
 .hcta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 #mol{width:100%;aspect-ratio:1;max-height:560px;overflow:visible;touch-action:manipulation}
@@ -39,7 +39,7 @@
 .qband q b{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
 .qband p{color:var(--mute);margin:12px auto 0;max-width:62ch}
 .mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mod{position:relative;text-align:left;padding:18px 16px 16px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#183466,#13295a);cursor:pointer;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;min-height:150px;color:inherit;font:inherit}
+.mod{position:relative;text-align:left;padding:18px 16px 16px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#1d3150,#16263d);cursor:pointer;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;min-height:150px;color:inherit;font:inherit}
 .mod:hover,.mod:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:var(--c)}
 .mod .sph{display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2),var(--c) 70%);box-shadow:0 6px 16px rgba(0,0,0,.3);margin-bottom:12px}
 .mod.ring .sph{background:transparent;border:6px solid var(--c);box-shadow:none}
@@ -47,18 +47,18 @@
 .mod::after{content:'→';position:absolute;right:16px;top:16px;font-weight:800;color:var(--c);opacity:.7;transition:transform .3s}.mod:hover::after{transform:translateX(4px)}
 .mod.wide{grid-column:span 2}
 .pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.pill{padding:14px;border-radius:14px;background:linear-gradient(180deg,#183466,#13295a);border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
-.pill::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:#2fa84f}.pill.w::before{background:#f7b52a}.pill.b::before{background:#e5484d}
-.pill .st{display:inline-block;font:700 11px var(--hf);padding:2px 8px;border-radius:99px;margin-bottom:6px;background:rgba(47,168,79,.2);color:#8fe0a0}.pill.w .st{background:rgba(247,181,42,.2);color:#ffd77a}.pill.b .st{background:rgba(229,72,77,.2);color:#ffa1a4}
+.pill{padding:14px;border-radius:14px;background:linear-gradient(180deg,#1d3150,#16263d);border:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
+.pill::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:#3dbe8b}.pill.w::before{background:#f59e0b}.pill.b::before{background:#f87171}
+.pill .st{display:inline-block;font:700 11px var(--hf);padding:2px 8px;border-radius:99px;margin-bottom:6px;background:rgba(61,190,139,.2);color:#4ade80}.pill.w .st{background:rgba(245,158,11,.2);color:#ffd77a}.pill.b .st{background:rgba(248,113,113,.2);color:#ffa1a4}
 .pill h4{font-size:15px;margin-bottom:4px}.pill p{margin:0;font-size:13.5px;color:var(--mute)}
 .road{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:8px}
 .road::before{content:'';position:absolute;left:4%;right:4%;top:23px;height:4px;border-radius:2px;background:var(--brand);opacity:.8}
-.road div{text-align:center;position:relative}.road i{display:block;width:30px;height:30px;margin:8px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2,#fff),var(--c,#24a3dd));border:3px solid #0a1a3c;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.road div{text-align:center;position:relative}.road i{display:block;width:30px;height:30px;margin:8px auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--c2,#fff),var(--c,#24a3dd));border:3px solid #0f1b2d;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
 .road b{font:700 14px var(--hf);display:block}.road span{font-size:12.5px;color:var(--mute);display:block;line-height:1.35}
-.road .now i{animation:pulse 1.8s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(247,181,42,.7)}100%{box-shadow:0 0 0 16px rgba(247,181,42,0)}}
+.road .now i{animation:pulse 1.8s infinite}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.7)}100%{box-shadow:0 0 0 16px rgba(245,158,11,0)}}
 .secH{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.secH h2{margin:0}.secH p{margin:0;color:var(--mute);max-width:52ch}
 @media(max-width:980px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mod.wide{grid-column:span 2}}
-@media(max-width:860px){.hero::before{background:linear-gradient(0deg,var(--bg) 0,rgba(8,20,48,.88) 45%,rgba(8,20,48,.4) 78%,rgba(8,20,48,.2))}.hero .band{grid-template-columns:1fr;align-content:end;min-height:min(100svh,780px)}.hscroll{display:none}.hvid{bottom:auto;top:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(3,minmax(0,1fr))}.road::before{display:none}.ticker{margin-top:0}}
+@media(max-width:860px){.hero::before{background:linear-gradient(0deg,var(--bg) 0,rgba(11,21,36,.88) 45%,rgba(11,21,36,.4) 78%,rgba(11,21,36,.2))}.hero .band{grid-template-columns:1fr;align-content:end;min-height:min(100svh,780px)}.hscroll{display:none}.hvid{bottom:auto;top:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.road{grid-template-columns:repeat(3,minmax(0,1fr))}.road::before{display:none}.ticker{margin-top:0}}
 @media(max-width:480px){.mods{grid-template-columns:1fr}.mod.wide{grid-column:auto}.hlogo img{height:42px}}
 </style>
 <section id="v-beranda" class="view">
@@ -71,6 +71,37 @@
 <p class="hsub">Studi kelayakan pabrik metanol 1 juta ton per tahun di PIM, KEK Arun, Lhokseumawe: apa yang harus benar agar proyek ini layak.</p>
 <div class="hcta"><button class="btn pri" data-scroll="bab">Daftar bab FS</button><button class="btn" data-scroll="tim">Profil tim</button><button class="btn" data-go="presentasi">▶ Mulai presentasi</button></div>
 </div>
+</div></div>
+<style>
+.hk{position:relative;z-index:3;margin-top:-56px}
+.hk-in{background:rgba(22,38,61,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hk-v{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--hf);letter-spacing:.03em;text-transform:uppercase;color:#06231a;background:var(--g);padding:6px 12px;border-radius:999px}
+.hk-v i{width:8px;height:8px;border-radius:50%;background:#06231a}
+.hk-top p{margin:0;color:var(--mute);font-size:14px}.hk-top p b{color:var(--ink)}
+.hk-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hk-c{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,transform .2s}
+.hk-c:hover{border-color:var(--g);transform:translateY(-2px)}
+.hk-c small{display:block;font:600 11.5px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.hk-c b{display:block;font:800 clamp(22px,2.6vw,30px)/1.15 var(--hf);margin:4px 0 2px;color:var(--ink)}
+.hk-c b.p{color:var(--pos)}.hk-c b.n{color:var(--neg)}.hk-c b.a{color:var(--y)}
+.hk-c span{display:block;font-size:12.5px;color:var(--mute);line-height:1.35}
+.hk-note{margin:10px 2px 0;font-size:12px;color:var(--mute)}
+@media(max-width:900px){.hk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.hk{margin-top:-28px}}@media(max-width:520px){.hk-in{padding:14px 12px}.hk-c{padding:10px}.hk-c b{font-size:19px;overflow-wrap:anywhere}.hk-c span{font-size:12px}}
+</style>
+<div class="band hk" aria-label="Angka penting studi kelayakan"><div class="hk-in">
+<div class="hk-top"><span class="hk-v"><i></i>Layak bersyarat</span><p><b>Go bersyarat</b> untuk pengembangan, <b>No-Go</b> untuk FID saat ini: keputusan Desember 2027 hanya bila lima syarat terpenuhi.</p></div>
+<div class="hk-g">
+<button class="hk-c" data-go="bab-11"><small>NPV @10%</small><b class="p">+US$26,64 jt</b><span>Kasus dasar: CAPEX US$1.000 jt, gas US$6,50, netback US$450/t</span></button>
+<button class="hk-c" data-go="bab-11"><small>IRR proyek</small><b class="p">10,33%</b><span>Ambang 10%; bantalan hanya 0,33 poin</span></button>
+<button class="hk-c" data-go="bab-11"><small>Netback impas</small><b class="a">US$444,75/t</b><span>Margin US$5,25/t; rata-rata siklus pasar ±US$360/t</span></button>
+<button class="hk-c" data-go="bab-11"><small>Dengan PPh KEK 10 th</small><b class="p">+US$149,54 jt</b><span>IRR 11,90%; impas turun ke ±US$425/t</span></button>
+<button class="hk-c" data-go="bab-10"><small>CAPEX fisik</small><b>US$1.000 jt</b><span>Utang 70% US$700 jt · ekuitas 30% US$300 jt (SPV 55/35/10)</span></button>
+<button class="hk-c" data-go="bab-5"><small>Gas terkontrak untuk metanol</small><b class="n">0 MMSCFD</b><span>Butuh 85–100 MMSCFD (81,74 BBTUD); baru MoU penjajakan</span></button>
+<button class="hk-c" data-go="bab-4"><small>Kebutuhan metanol 2031</small><b>2,29 juta t</b><span>±68% kebutuhan 2025 masih impor; kapasitas diumumkan 5,66 Mtpa</span></button>
+<button class="hk-c" data-go="bab-13"><small>Jadwal</small><b>FID Des 2027</b><span>Konstruksi ±40 bulan · COD Mei 2031 · operasi 25 tahun</span></button>
+</div>
+<p class="hk-note">Sumber: Laporan FS V55, Ringkasan Eksekutif, Tabel 11.8 dan 13.10. Ketuk kartu untuk membuka babnya.</p>
 </div></div>
 <div class="band qband"><q>Dapatkah PI memproduksi metanol <b>secara kompetitif dari gas baru</b>, tanpa mengurangi gas pupuk, di pasar yang berpotensi jenuh setelah 2030?</q><p>Pertanyaan studi kelompok kami. Jawabannya kami uji lewat 13 bab: pasar, pasokan gas, teknologi, lokasi, regulasi, lingkungan, organisasi, keuangan, sampai risiko.</p><p style="margin-top:18px"><button class="btn pri" data-scroll="bab">Telusuri jawabannya</button></p></div>
 <!-- ================= TIM ================= -->
@@ -88,9 +119,9 @@
 .tim-vp.drag{cursor:grabbing}
 .tk{transition:transform .3s,filter .3s}@media(hover:hover){.tk:hover{transform:scale(1.035);filter:brightness(1.08);z-index:2}}
 .tz-ov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}.tz-ov[hidden]{display:none}
-.tz-bg{position:absolute;inset:0;background:rgba(4,12,30,.78);backdrop-filter:blur(6px)}
-.tz-card{--c:#24a3dd;position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:linear-gradient(160deg,#183466,#0d2250);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.tz-ph{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 40%,#0d2250),#0d2250);display:flex;align-items:flex-end;justify-content:center;min-height:360px}
+.tz-bg{position:absolute;inset:0;background:rgba(9,16,28,.78);backdrop-filter:blur(6px)}
+.tz-card{--c:#24a3dd;position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;border-radius:24px;background:linear-gradient(160deg,#1d3150,#132236);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.tz-ph{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 40%,#132236),#132236);display:flex;align-items:flex-end;justify-content:center;min-height:360px}
 .tz-ph img{width:100%;max-height:72vh;object-fit:cover;object-position:top;display:block}
 .tz-tx{padding:28px 24px 22px;display:flex;flex-direction:column;gap:10px}
 .tz-no{font:700 12px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
@@ -98,7 +129,7 @@
 .tz-bd{margin:0;font:700 15px var(--hf);color:var(--c)}
 .tz-tx dl{display:grid;gap:12px;margin:6px 0 0}.tz-tx dt{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}.tz-tx dd{margin:2px 0 0;font-size:15.5px}
 .tz-nv{display:flex;gap:8px;margin-top:auto;padding-top:12px}.tz-nv .btn{flex:1;min-height:44px}
-.tz-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,12,30,.6);color:#fff;font-size:18px;cursor:pointer}
+.tz-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(9,16,28,.6);color:#fff;font-size:18px;cursor:pointer}
 @media(max-width:640px){.tz-card{grid-template-columns:1fr}.tz-ph{min-height:0;max-height:52vh;overflow:hidden}.tz-ph img{max-height:52vh}.tz-tx{padding:18px 18px 16px}}
 .tim-tr{display:flex;width:max-content;will-change:transform;user-select:none}
 .tk{--w:196px;--h:392px;flex:0 0 var(--w);width:var(--w);padding:0 0 4px;border:0;background:none;text-align:left;color:inherit;cursor:inherit;font:inherit}
@@ -138,7 +169,7 @@
 <style>
 .bab{scroll-margin-top:70px}
 .bab-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:b}
-.bb{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#183466,#13295a);overflow:hidden;transition:transform .25s,border-color .25s}
+.bb{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px 16px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#1d3150,#16263d);overflow:hidden;transition:transform .25s,border-color .25s}
 .bb:hover{transform:translateY(-3px);border-color:var(--s)}
 .bb .no{font:800 34px/1 var(--hf);color:rgba(111,208,255,.22);position:absolute;right:12px;top:10px}
 .bb small{font:700 11px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s)}
@@ -147,7 +178,7 @@
 .bb .act button{min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);cursor:pointer;font:600 12.5px var(--hf);color:inherit}
 .bb .act button:hover{background:var(--card2)}
 .bb .act .m{border-color:rgba(36,163,221,.5);color:#9fdcff}
-.bb:last-child{grid-column:1/-1;border-color:rgba(247,181,42,.45);background:linear-gradient(100deg,#2a3f78,#13295a 70%)}.bb:last-child small{color:var(--y)}.bb:last-child .no{color:rgba(247,181,42,.3)}
+.bb:last-child{grid-column:1/-1;border-color:rgba(245,158,11,.45);background:linear-gradient(100deg,#2a3f78,#16263d 70%)}.bb:last-child small{color:var(--y)}.bb:last-child .no{color:rgba(245,158,11,.3)}
 @media(max-width:1000px){.bab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.bab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.bab-grid{grid-template-columns:1fr}}
@@ -163,8 +194,8 @@
 .bb2 .mb{align-self:flex-start;border:1px solid #f2b632;background:rgba(242,182,50,.2);color:#ffe3a1;font:700 12px var(--hf);padding:4px 10px;border-radius:99px;cursor:pointer}
 .bb2 .act{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
 .bb2 .act button{min-height:36px;padding:6px 10px;border-radius:9px;border:1px solid rgba(255,255,255,.18);background:rgba(9,26,61,.55);cursor:pointer;font:600 12.5px var(--hf);color:inherit;backdrop-filter:blur(4px)}
-.bb2 .act .go{background:rgba(47,168,79,.3);border-color:#2fa84f;color:#d6ffe0}
-.bb2.last{grid-column:1/-1;min-height:150px;border-color:rgba(247,181,42,.55)}.bb2.last::after{background:linear-gradient(100deg,rgba(9,26,61,.95) 30%,rgba(9,26,61,.55))}
+.bb2 .act .go{background:rgba(61,190,139,.3);border-color:#3dbe8b;color:#d6ffe0}
+.bb2.last{grid-column:1/-1;min-height:150px;border-color:rgba(245,158,11,.55)}.bb2.last::after{background:linear-gradient(100deg,rgba(9,26,61,.95) 30%,rgba(9,26,61,.55))}
 .bb2.last small{color:var(--y)}
 /* tiga jalur mulai */
 .jalur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -186,14 +217,14 @@
 </style>
 <div class="band rv" id="mulai"><div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--y);margin:0 0 6px">Mulai dari sini</p><h2>Tiga cara membaca studi ini</h2></div><p>Pilih sesuai waktu Anda: dengar ceritanya, uji angkanya, atau rasakan keputusannya.</p></div>
 <div class="jalur">
-<button class="jl" data-go="presentasi" style="--img:url(img/pabrik-senja.webp);--c:#2fa84f"><span class="jn">01</span><small>±15 menit</small><b>Dengar ceritanya</b><span>Paparan tim dari latar belakang sampai keputusan Go bersyarat.</span><em>Buka Presentasi →</em></button>
-<button class="jl" data-go="simulator" style="--img:url(img/control-room.webp);--c:#f7b52a"><span class="jn">02</span><small>±5 menit</small><b>Uji angkanya sendiri</b><span>Ubah harga gas, netback, CAPEX, dan insentif pajak, lalu lihat NPV bergerak.</span><em>Buka Simulator →</em></button>
+<button class="jl" data-go="presentasi" style="--img:url(img/pabrik-senja.webp);--c:#3dbe8b"><span class="jn">01</span><small>±15 menit</small><b>Dengar ceritanya</b><span>Paparan tim dari latar belakang sampai keputusan Go bersyarat.</span><em>Buka Presentasi →</em></button>
+<button class="jl" data-go="simulator" style="--img:url(img/control-room.webp);--c:#f59e0b"><span class="jn">02</span><small>±5 menit</small><b>Uji angkanya sendiri</b><span>Ubah harga gas, netback, CAPEX, dan insentif pajak, lalu lihat NPV bergerak.</span><em>Buka Simulator →</em></button>
 <button class="jl" data-go="eksplorasi" style="--img:url(img/pabrik-malam.webp);--c:#24a3dd"><span class="jn">03</span><small>±10 menit</small><b>Rasakan keputusannya</b><span>Jadi direktur proyek dan jalankan pabrik selama 25 tahun operasi.</span><em>Main sekarang →</em></button>
 </div></div>
 <div class="band bab rv" id="bab">
-<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V42 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Setiap bab punya halaman sendiri. Bab 7, 11, 12, dan 13 langsung berupa modul interaktif.</p></div>
+<div class="secH"><div><p class="eyebrow" style="font:700 13px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--s);margin:0 0 6px">Laporan FS V55 · 13 bab</p><h2>Daftar bab feasibility study</h2></div><p>Setiap bab punya halaman sendiri. Bab 7, 11, 12, dan 13 langsung berupa modul interaktif.</p></div>
 <div class="bab-grid" id="babGrid"></div>
-<p class="src" style="margin-top:10px">Sumber: Laporan FS Metanol 1 Mtpa PIM, V42. Nomor halaman mengikuti berkas PDF.</p>
+<p class="src" style="margin-top:10px">Sumber: Laporan FS Metanol 1 Mtpa PIM, V55. Nomor halaman mengikuti berkas PDF.</p>
 </div>
 <div class="band rv"><div class="secH"><h2>Jelajahi studinya</h2><p>Tujuh menu di atas, ditambah empat bab yang isinya langsung berupa modul interaktif.</p></div><div class="mods" id="homeMods"></div></div>
 </section>
@@ -204,14 +235,14 @@
 .nav{position:sticky}
 .navbab{flex:none;min-height:44px;padding:10px 12px;border-radius:9px;border:0;background:none;color:var(--mute);font:600 14px var(--bf);cursor:pointer;display:flex;align-items:center;gap:4px}
 .navbab:hover,.navbab[aria-expanded=true]{color:#fff;background:rgba(255,255,255,.08)}
-.navbab.act{color:#2a1300;background:linear-gradient(135deg,#f7b52a,#f37021)}.navbab[hidden]{display:none}
-.babmenu{position:absolute;left:0;right:0;top:100%;background:radial-gradient(900px 300px at 85% -10%,rgba(243,154,30,.16),transparent 60%),radial-gradient(800px 320px at 5% 110%,rgba(59,155,232,.16),transparent 60%),#081634;border-bottom:1px solid var(--line);box-shadow:0 28px 50px rgba(0,0,0,.55);max-height:calc(100svh - 70px);overflow:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.navbab.act{color:#06231a;background:var(--g)}.navbab[hidden]{display:none}
+.babmenu{position:absolute;left:0;right:0;top:100%;background:radial-gradient(900px 300px at 85% -10%,rgba(243,154,30,.16),transparent 60%),radial-gradient(800px 320px at 5% 110%,rgba(59,155,232,.16),transparent 60%),#0f1b2d;border-bottom:1px solid var(--line);box-shadow:0 28px 50px rgba(0,0,0,.55);max-height:calc(100svh - 70px);overflow:auto;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .babmenu:not([hidden]) .kjs{animation:kfIn .35s ease both}.babmenu .kjs:nth-child(2){animation-delay:.05s}.babmenu .kjs:nth-child(3){animation-delay:.1s}.babmenu .kjs:nth-child(4){animation-delay:.15s}
 @keyframes kfIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.babmenu .kjs{animation:none}}
 .babmenu .in2{max-width:1320px;margin:0 auto;padding:18px max(4vw,14px) 22px}
 .babmenu .kjh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.babmenu .kjh-e{font:800 11.5px var(--hf);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#3b9be8,#3daa4a,#f39a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.babmenu .kjh-e{font:800 11.5px var(--hf);letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#3b9be8,#3dbe8b,#f39a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
 .babmenu .kjh h3{margin:2px 0 0;font:800 clamp(18px,2.2vw,24px) var(--hf);color:#fff}
 .babmenu a.kjh-l{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.22);color:#fff;font:700 13px var(--hf);text-decoration:none}
 .babmenu a.kjh-l:hover{background:rgba(255,255,255,.08)}
@@ -261,8 +292,8 @@
 .cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .cd h4{font-size:16px;margin:0}.cd p{margin:0;font-size:14.5px;color:#d5e0f2}.cd ul{margin:0;padding-left:18px;font-size:14.5px;color:#d5e0f2}.cd li{margin:3px 0}
 .cd .tg{align-self:flex-start;font:700 11px var(--hf);letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:99px;background:rgba(36,163,221,.16);color:#9fdcff}
-.cd.ac{border-color:rgba(247,181,42,.5);background:linear-gradient(160deg,#2a3f78,var(--card) 70%)}
-.stt{background:linear-gradient(180deg,#183466,#13295a);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
+.cd.ac{border-color:rgba(245,158,11,.5);background:linear-gradient(160deg,#2a3f78,var(--card) 70%)}
+.stt{background:linear-gradient(180deg,#1d3150,#16263d);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;position:relative;overflow:hidden}
 .stt b{font:800 clamp(22px,2.6vw,30px)/1.1 var(--hf);color:#fff}
 .stt b small{font-size:.5em;font-weight:700;color:var(--mute);margin-left:4px}
 .stt span{font-size:13.5px;color:#d5e0f2;line-height:1.35}
@@ -273,7 +304,7 @@
 .cat{border-radius:14px;padding:12px 14px;font-size:14px;display:flex;flex-direction:column;gap:4px;border:1px solid}
 .cat b{font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase}
 .cat p{margin:0;color:#d5e0f2}
-.cat.tj{background:rgba(247,181,42,.09);border-color:rgba(247,181,42,.45)}.cat.tj b{color:var(--y)}
+.cat.tj{background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.45)}.cat.tj b{color:var(--y)}
 .cat.tj b::before{content:"⚑ "}
 .cat.ks{background:rgba(174,189,216,.07);border-color:rgba(174,189,216,.35);border-style:dashed}.cat.ks b{color:var(--mute)}
 .cat.in{background:rgba(36,163,221,.08);border-color:rgba(36,163,221,.4)}.cat.in b{color:#9fdcff}
@@ -285,9 +316,9 @@
 @keyframes bgrow{from{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.bar .fl{animation:none}}
 .tb{width:100%;border-collapse:collapse;font-size:14px}
-.tb th{font:700 12px var(--hf);letter-spacing:.04em;text-transform:uppercase;text-align:left;color:#cfe0ff;background:#1e386b;padding:9px 10px}
+.tb th{font:700 12px var(--hf);letter-spacing:.04em;text-transform:uppercase;text-align:left;color:#cfe0ff;background:#1d3150;padding:9px 10px}
 .tb td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:#e3ebf8}
-.tb tr.hl td{background:rgba(247,181,42,.08)}
+.tb tr.hl td{background:rgba(245,158,11,.08)}
 .tbw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
 .chip2{display:inline-block;font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px;background:rgba(36,163,221,.16);color:#9fdcff;margin:1px 2px;cursor:pointer;border:0}
 .chip2:hover{background:rgba(36,163,221,.32)}
@@ -299,9 +330,9 @@
 .flow .st:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--y);font-weight:800}
 .flow .st b{display:block;font:700 14px var(--hf)}.flow .st span{font-size:13px;color:var(--mute)}
 .scale{position:relative;height:64px;margin:10px 8px 24px}
-.scale .ln{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:linear-gradient(90deg,#2fa84f,#f7b52a,#e5484d)}
+.scale .ln{position:absolute;left:0;right:0;top:30px;height:4px;border-radius:2px;background:linear-gradient(90deg,#3dbe8b,#f59e0b,#f87171)}
 .scale .pt{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:11.5px;line-height:1.2;width:110px}
-.scale .pt i{display:block;width:14px;height:14px;border-radius:50%;margin:19px auto 4px;background:#fff;border:3px solid var(--c,#1e386b)}
+.scale .pt i{display:block;width:14px;height:14px;border-radius:50%;margin:19px auto 4px;background:#fff;border:3px solid var(--c,#1d3150)}
 .scale .pt b{position:absolute;top:0;left:0;right:0;font:700 12.5px var(--hf)}
 .scale .pt.up b{top:-2px}.scale .pt span{color:var(--mute)}
 .bnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:34px;margin-top:20px;border-top:1px solid var(--line)}
@@ -314,14 +345,14 @@
 .qlist li::before{content:counter(q);font:800 18px var(--hf);color:var(--y);text-align:center}
 .vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .vs>div{padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}
-.vs .h{font:700 12.5px var(--hf);text-transform:uppercase;letter-spacing:.05em;background:#1e386b}
-.vs .y::before{content:"✓ ";color:#8fe0a0;font-weight:800}.vs .n::before{content:"✕ ";color:#ffa1a4;font-weight:800}
-.b3vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#071a3a}
+.vs .h{font:700 12.5px var(--hf);text-transform:uppercase;letter-spacing:.05em;background:#1d3150}
+.vs .y::before{content:"✓ ";color:#4ade80;font-weight:800}.vs .n::before{content:"✕ ";color:#ffa1a4;font-weight:800}
+.b3vid{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#132338}
 .b3vid video{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;opacity:.85}
 .b3jalan{list-style:none;margin:0;padding:14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:j;position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,rgba(7,20,46,.96) 40%,rgba(7,20,46,0))}
 .b3jalan li{counter-increment:j;display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#cfdcf2;padding-top:26px;position:relative}
 .b3jalan li::before{content:counter(j);position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;background:var(--y);color:#2a1300;font:800 12px/22px var(--hf);text-align:center}
-.b3jalan li:not(:last-child)::after{content:"";position:absolute;top:10px;left:28px;right:-6px;height:2px;background:rgba(247,181,42,.5)}
+.b3jalan li:not(:last-child)::after{content:"";position:absolute;top:10px;left:28px;right:-6px;height:2px;background:rgba(245,158,11,.5)}
 .b3jalan b{font:700 13.5px var(--hf);color:#fff}
 @media(max-width:860px){.b3vid video{aspect-ratio:16/9}.b3jalan{position:static;grid-template-columns:1fr;background:#0d2149}.b3jalan li{padding:0 0 0 34px}.b3jalan li:not(:last-child)::after{display:none}}
 .b3int{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:10px 0;align-items:center}
@@ -332,7 +363,7 @@
 .b3own span{flex:var(--w) 1 0;background:var(--c);color:#06203d;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 4px;min-width:0;line-height:1.1}
 .b3time{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;position:relative;padding-top:6px}
 .b3time>div{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mute);border-top:4px solid var(--c);padding-top:10px;position:relative}
-.b3time>div.p{--c:#6f8fd0}.b3time>div.c{--c:#f37021}.b3time>div.o{--c:#2fa84f}
+.b3time>div.p{--c:#6f8fd0}.b3time>div.c{--c:#f37021}.b3time>div.o{--c:#3dbe8b}
 .b3time>div i{position:absolute;top:-10px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
 .b3time>div.k i{background:var(--c)}
 .b3time b{font:700 13px var(--hf);color:#fff}
@@ -340,12 +371,12 @@
 .bp{background:#0b2d5c;border:1px solid rgba(143,211,255,.35);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 280px}
 .bp-sc{overflow-x:auto}.bp-svg{display:block;width:100%;min-width:720px;height:auto}
 .bp-k{cursor:pointer;outline:none}.bp-k rect{transition:fill .2s}
-.bp-k:hover rect,.bp-k:focus-visible rect,.bp-k.on rect{fill:rgba(247,181,42,.18);stroke:#f7b52a}
-.bp-info{border-left:1px solid rgba(143,211,255,.3);padding:16px;font-size:14px;background:rgba(4,18,42,.35);display:flex;flex-direction:column;gap:6px}
-.bp-info b{font:700 15px var(--hf);color:#f7b52a}.bp-info p{margin:0;color:#d5e0f2}
+.bp-k:hover rect,.bp-k:focus-visible rect,.bp-k.on rect{fill:rgba(245,158,11,.18);stroke:#f59e0b}
+.bp-info{border-left:1px solid rgba(143,211,255,.3);padding:16px;font-size:14px;background:rgba(9,17,30,.35);display:flex;flex-direction:column;gap:6px}
+.bp-info b{font:700 15px var(--hf);color:#f59e0b}.bp-info p{margin:0;color:#d5e0f2}
 @media(max-width:900px){.bp{grid-template-columns:1fr}.bp-info{border-left:0;border-top:1px solid rgba(143,211,255,.3)}}
 .pill-r,.pill-y{display:inline-block;font:700 11px var(--hf);padding:2px 8px;border-radius:99px;margin-right:4px}
-.pill-r{background:rgba(229,72,77,.2);color:#ffa1a4}.pill-y{background:rgba(247,181,42,.18);color:#ffd77a}
+.pill-r{background:rgba(248,113,113,.2);color:#ffa1a4}.pill-y{background:rgba(245,158,11,.18);color:#ffd77a}
 .vs .dm{grid-column:1/-1;background:rgba(255,255,255,.03);font:700 12px var(--hf);color:var(--s);padding:6px 14px;text-transform:uppercase;letter-spacing:.05em}
 @media(max-width:640px){.vs{grid-template-columns:1fr}.flow .st{margin-right:0;margin-bottom:18px}.flow .st:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-19px;transform:translateX(-50%)}}
 </style>
@@ -388,7 +419,7 @@
 .kf-node .st{font:700 11px var(--hf);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);display:block;margin-bottom:4px}
 .kf-node b{font-family:var(--hf);font-size:14px;display:block;margin-bottom:3px}
 .kf-node:not(:last-child)::after{content:'›';position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--y);font-weight:800;font-size:20px}
-.kf-node.end{border-color:var(--r);background:rgba(229,72,77,.12)}.kf-node.mid{border-color:var(--y);background:rgba(245,183,0,.1)}
+.kf-node.end{border-color:var(--r);background:rgba(248,113,113,.12)}.kf-node.mid{border-color:var(--y);background:rgba(245,183,0,.1)}
 .kf-legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .kf-legend div{border-radius:12px;padding:12px;border:1px solid var(--line);background:var(--card)}
 .kf-legend b{font-family:var(--hf)}
@@ -433,18 +464,18 @@
 </style>
 <div class="band">
 <div class="lp">
-<div class="lpc"><div class="glow"></div><a class="bk" href="#laporan" data-rd="1" aria-label="Baca laporan"><img src="img/cover-v38.webp" alt="Sampul Laporan Studi Kelayakan Pabrik Metanol Berbasis Gas Bumi 1 Mtpa, Kelompok 33" width="900" height="1272"></a></div>
+<div class="lpc"><div class="glow"></div><a class="bk" href="#laporan" data-rd="1" aria-label="Baca laporan"><img src="img/cover-v55.webp" alt="Sampul Laporan Studi Kelayakan Pabrik Metanol Berbasis Gas Bumi 1 Mtpa, Kelompok 33" width="900" height="1272"></a></div>
 <div>
-<span class="eye">Laporan Studi Kelayakan · Versi Final V42</span>
+<span class="eye">Laporan Studi Kelayakan · Versi Final V55</span>
 <h2 style="font:800 clamp(26px,3.6vw,40px)/1.12 var(--hf);margin:8px 0 6px">Pabrik Metanol Berbasis Gas Bumi 1 Mtpa</h2>
 <p style="font-size:16px;color:#cfe0f7;margin:0">Kompleks PT Pupuk Iskandar Muda, KEK Arun, Lhokseumawe · Action Learning Program Kelompok 33 · PT Pupuk Indonesia (Persero) × SBM ITB × P3MDI</p>
-<div class="lpm"><span>188 halaman</span><span>PDF · 8,9 MB</span><span>13 bab + 5 lampiran</span><span>Desember 2026</span></div>
-<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V42.pdf" download="ALP_33_Laporan_FS_Final_V42.pdf">⬇ Unduh laporan (PDF)</a><button class="btn" data-rd="1">📖 Baca di sini</button><button class="btn" id="lpCp">Salin tautan</button></div>
+<div class="lpm"><span>196 halaman</span><span>PDF · 9,1 MB</span><span>13 bab + 6 lampiran</span><span>Desember 2026</span></div>
+<div class="lpb"><a class="btn pri" id="lpDl" href="laporan/ALP_33_Laporan_FS_Final_V55.pdf" download="ALP_33_Laporan_FS_Final_V55.pdf">⬇ Unduh laporan (PDF)</a><button class="btn" data-rd="1">📖 Baca di sini</button><button class="btn" id="lpCp">Salin tautan</button></div>
 <p class="mute" id="lpMsg" style="font-size:13px;min-height:1.2em;margin:8px 0 0"></p>
 </div></div>
 <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Daftar isi: buka halaman laporan atau lihat versi interaktifnya</h3><span class="src">Seluruh menu website memakai angka laporan ini</span></div>
 <div style="overflow-x:auto;margin-top:8px"><table class="lpt" id="lpToc"></table></div></div>
-<div class="rd" id="rd" role="dialog" aria-modal="true" aria-label="Pembaca laporan"><div class="rdb"><button class="btn" id="rdX" aria-label="Tutup">✕</button><button class="btn" id="rdP" aria-label="Halaman sebelumnya">←</button><input id="rdN" inputmode="numeric" aria-label="Nomor halaman"><span class="mute">/ 188</span><button class="btn" id="rdF" aria-label="Halaman berikutnya">→</button><select id="rdC" aria-label="Lompat ke bab"></select><button class="btn hm" id="rdZ">Perbesar</button><span style="flex:1"></span><button class="btn pri" id="rdD">⬇ Unduh</button></div><div class="rdv" id="rdV"><img id="rdI" alt="Halaman laporan"></div></div>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-label="Pembaca laporan"><div class="rdb"><button class="btn" id="rdX" aria-label="Tutup">✕</button><button class="btn" id="rdP" aria-label="Halaman sebelumnya">←</button><input id="rdN" inputmode="numeric" aria-label="Nomor halaman"><span class="mute">/ 196</span><button class="btn" id="rdF" aria-label="Halaman berikutnya">→</button><select id="rdC" aria-label="Lompat ke bab"></select><button class="btn hm" id="rdZ">Perbesar</button><span style="flex:1"></span><button class="btn pri" id="rdD">⬇ Unduh</button></div><div class="rdv" id="rdV"><img id="rdI" alt="Halaman laporan"></div></div>
 <p class="src" style="margin-top:10px">Tautan "Hlm." membuka pembaca laporan langsung di halaman bab tersebut. Studi meja berbasis data sekunder hingga 2 Desember 2026; CAPEX AACE Kelas 5.</p>
 </div></section>
 
@@ -471,7 +502,7 @@
 </div>
 <div class="band" style="padding-top:0">
 <div class="kfd">
-<div class="kfd-tz" id="kpTz" role="button" tabindex="0" aria-label="Buka dek Bagian A–C"><div class="tzs"><img src="img/ipt/02.webp" alt="" loading="lazy" class="on"><img src="img/ipt/03.webp" alt="" loading="lazy" class=""><img src="img/ipt/07.webp" alt="" loading="lazy" class=""><img src="img/ipt/10.webp" alt="" loading="lazy" class=""><img src="img/ipt/11.webp" alt="" loading="lazy" class=""><img src="img/ipt/13.webp" alt="" loading="lazy" class=""><img src="img/ipt/15.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0b2149"/></svg></span><span class="bd">17 slide</span></div>
+<div class="kfd-tz" id="kpTz" role="button" tabindex="0" aria-label="Buka dek Bagian A–C"><div class="tzs"><img src="img/ipt/02.webp" alt="" loading="lazy" class="on"><img src="img/ipt/03.webp" alt="" loading="lazy" class=""><img src="img/ipt/07.webp" alt="" loading="lazy" class=""><img src="img/ipt/10.webp" alt="" loading="lazy" class=""><img src="img/ipt/11.webp" alt="" loading="lazy" class=""><img src="img/ipt/13.webp" alt="" loading="lazy" class=""><img src="img/ipt/15.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0f1b2d"/></svg></span><span class="bd">17 slide</span></div>
 <div><span class="eye">Sumber kerangka pikir</span><h2 style="margin:6px 0 6px">Dek Bagian A–C: dari business immersion sampai proyek ALP</h2><p class="mute" style="margin:0 0 12px;max-width:62ch">Kerangka pikir di atas diturunkan dari sub bab ini: profil bisnis dan peta proses (A1–A5), temuan, risiko, dan akar masalah (B1–B4), lalu ideasi, pemilihan proyek, quick win, prototipe, dan timeline (C1–C6). Halaman 1–17 dari Interactive Presentation.</p><div class="row" style="gap:8px"><button class="btn pri" id="kpOpen">▶ Lihat dek A–C</button><span class="mute" id="kpTzC" style="font-size:13px">Slide 2 · Ringkasan Eksekutif</span></div></div>
 </div>
 <div id="kpBox" style="display:none;margin-top:16px"><div class="dkv" id="kpwrap">
@@ -481,9 +512,9 @@
 <div class="gdbar"><button class="btn" data-p aria-label="Sebelumnya">←</button><button class="btn pri" data-n>Berikutnya →</button><div class="prog"><i data-pr></i></div><span class="mute" data-num></span><button class="btn" data-pres>Presenter</button><button class="btn" data-full>Layar penuh</button></div>
 <div class="kpres" data-presp><div class="card notes" data-notes style="font-size:15px"></div><div class="card"><div class="mute">Waktu</div><div class="timer" data-time>00:00</div><button class="btn" data-reset>Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div data-nextt style="font-weight:600"></div></div></div>
 <div class="gdth" data-th></div>
-<p class="src" style="margin-top:6px">Dek "ALP 33 Interactive Presentation (Final)", halaman 1–17.</p>
+<p class="src" style="margin-top:6px">Dek "ALP 33 Interactive Presentation (Final V55)", halaman 1–17.</p>
 </div></div>
-<style>.kfd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:20px;border-radius:20px;background:linear-gradient(150deg,#143f86,#0b2149);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+<style>.kfd{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center;padding:20px;border-radius:20px;background:linear-gradient(150deg,#143f86,#0f1b2d);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
 @media(max-width:800px){.kfd{grid-template-columns:1fr}}
 .kfd-tz{position:relative;aspect-ratio:16/9;cursor:pointer;border-radius:12px;overflow:hidden;background:#0b1f44}.kfd-tz .tzs{inset:0}.kfd-tz .bd{position:absolute;top:10px;right:10px;font:700 11px var(--hf);padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.2)}
 .kfd-tz .tzp{right:14px;bottom:14px}</style>
@@ -505,12 +536,12 @@
 .slide .lead{color:#3c4c66;font-size:clamp(10px,1.35cqw,18px)}
 .slide ul,.slide ol{margin:0;padding-left:1.1em}.slide li{margin:.28em 0}
 .slide .ph{border-radius:clamp(6px,1cqw,14px);background:#0b2a5b center/cover;position:relative;overflow:hidden}
-.slide .ph span{position:absolute;left:0;right:0;bottom:0;padding:.6em .8em;background:linear-gradient(0deg,rgba(4,18,42,.9),transparent);color:#fff;font-size:.8em}
+.slide .ph span{position:absolute;left:0;right:0;bottom:0;padding:.6em .8em;background:linear-gradient(0deg,rgba(9,17,30,.9),transparent);color:#fff;font-size:.8em}
 .slide .box{background:#fff;border:1px solid #dbe2ec;border-radius:clamp(6px,1cqw,12px);padding:clamp(8px,1.3cqw,16px)}
 .slide .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,1cqw,12px)}
 .slide .kp div{background:#fff;border-left:4px solid #e87722;border-radius:6px;padding:clamp(6px,1cqw,12px)}.slide .kp b{display:block;font:800 clamp(14px,2.4cqw,32px) var(--hf)}.slide .kp small{color:#5b6b85;font-size:.78em;line-height:1.25;display:block}
-.slide.dark{background:#071a3a;color:#fff}.slide.dark h2{color:#fff}.slide.dark .foot{color:#a9b8d3;border-color:rgba(255,255,255,.15)}.slide.dark .trk{color:#a9b8d3}.slide.dark .trk i{background:rgba(255,255,255,.2)}.slide.dark .lead{color:#d5e0f2}
-.slide .bg{position:absolute;inset:0;background:center/cover;z-index:0}.slide .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,18,42,.96) 0,rgba(4,18,42,.85) 45%,rgba(4,18,42,.3))}
+.slide.dark{background:#132338;color:#fff}.slide.dark h2{color:#fff}.slide.dark .foot{color:#a9b8d3;border-color:rgba(255,255,255,.15)}.slide.dark .trk{color:#a9b8d3}.slide.dark .trk i{background:rgba(255,255,255,.2)}.slide.dark .lead{color:#d5e0f2}
+.slide .bg{position:absolute;inset:0;background:center/cover;z-index:0}.slide .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,17,30,.96) 0,rgba(9,17,30,.85) 45%,rgba(9,17,30,.3))}
 .slide>*:not(.bg){position:relative;z-index:1}.slide>.foot{position:absolute}
 .slide .jump{position:absolute;right:clamp(14px,3vw,44px);top:clamp(12px,2.4cqw,34px);font-size:clamp(9px,1cqw,13px);min-height:30px;padding:4px 12px;z-index:2;background:#0b2a5b;color:#fff;border:0}
 .slide svg text{font-family:'Fira Sans',sans-serif}
@@ -592,13 +623,13 @@
 .pa-dn{transform-box:fill-box;transform-origin:center;animation:paSpin 9s linear infinite}@keyframes paSpin{to{transform:rotate(360deg)}}
 .pa-pulse{animation:paP 2s ease-in-out infinite}@keyframes paP{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.pcard,.pa-sl,.pa-cur,.pa-rip,.pa-bar,.pa-ln,.pa-dn,.pa-pulse{animation:none!important}.pa-ln{stroke-dashoffset:0}}
-.itbw{border-radius:20px;padding:40px 24px;text-align:center;background:linear-gradient(160deg,#123a7a,#0b2149);border:1px dashed rgba(255,255,255,.25)}
+.itbw{border-radius:20px;padding:40px 24px;text-align:center;background:linear-gradient(160deg,#123a7a,#0f1b2d);border:1px dashed rgba(255,255,255,.25)}
 #v-presentasi[data-mode="keu"] .ppt{display:none}#v-presentasi[data-mode="ppt"] .keu{display:none}
 .kst{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
 .kst button{flex:0 0 auto;display:flex;gap:7px;align-items:center;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;border-radius:99px;padding:6px 12px 6px 6px;cursor:pointer;font:inherit;font-size:13px}
 .kst button i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);font:800 12px var(--hf)}
 .kst button.on{border-color:var(--y);background:rgba(245,183,0,.14)}.kst button.on i{background:var(--y);color:#0b1f44}
-.kscene{position:relative;border-radius:20px;padding:24px 26px 20px;background:linear-gradient(150deg,#163d75,#0f2b5a 55%,#0b2149);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.35);min-height:500px;overflow:hidden}
+.kscene{position:relative;border-radius:20px;padding:24px 26px 20px;background:linear-gradient(150deg,#163d75,#0f2b5a 55%,#0f1b2d);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 50px rgba(0,0,0,.35);min-height:500px;overflow:hidden}
 .kscene::after{content:attr(data-n);position:absolute;right:-6px;top:-36px;font:900 210px/1 var(--hf);color:rgba(255,255,255,.04);pointer-events:none}
 .kscene>*{position:relative;z-index:1}
 @media(max-width:600px){.kscene{padding:16px 14px;min-height:0}}
@@ -607,7 +638,7 @@
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
 @media(max-width:900px){.kgrid{grid-template-columns:1fr}}
 .kf{font:600 14.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(6,24,54,.6);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;color:#e6eefb;overflow-x:auto}
-.kf b{color:var(--y)}.kf .r{color:#ff8a8d}.kf .g{color:#7fe08b}.kf .m{color:#8fa3c2;font-weight:400}
+.kf b{color:var(--y)}.kf .r{color:#f87171}.kf .g{color:#4ade80}.kf .m{color:#8fa3c2;font-weight:400}
 .kcalc{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.kcalc td{padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.kcalc td:last-child{text-align:right;font-weight:700;white-space:nowrap}
 .kcalc tr.t td{border-top:2px solid rgba(255,255,255,.35);font-size:15.5px}.kcalc tr.t td:last-child{color:var(--y)}
 .kcalc .s{color:#8fa3c2;font-size:12.5px}
@@ -626,8 +657,8 @@
 @media(max-width:600px){.kctl .prog{order:9;flex-basis:100%}#kFull{display:none}}
 </style>
 <div class="phome" id="pHome">
-<button class="pcard" data-m="ppt" style="--c1:#143f86;--c2:#0b2149;--ac:#f2b632"><div class="art tz" id="pTz"><div class="tzs"><img src="img/ipt/19.webp" alt="" loading="lazy" class="on"><img src="img/ipt/20.webp" alt="" loading="lazy" class=""><img src="img/ipt/23.webp" alt="" loading="lazy" class=""><img src="img/ipt/27.webp" alt="" loading="lazy" class=""><img src="img/ipt/34.webp" alt="" loading="lazy" class=""><img src="img/ipt/37.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0b2149"/></svg></span><span class="bd">20 slide</span><span class="tzc" id="pTzC">Slide 19 · Studi Kelayakan Pabrik Metanol 1 Mtpa</span></div><div class="tx"><span class="no">01</span><h3>Interactive Presentation</h3><p>Dek resmi bertema ITB: output ALP dan studi kelayakan Bab 1–13, dengan mode presenter, catatan pembicara, dan tautan ke menu terkait.</p><span class="go">Mulai presentasi →</span></div></button>
-<button class="pcard" data-m="itb" style="--c1:#0f4a5f;--c2:#0b2149;--ac:#6fd0ff"><div class="art tz" id="pTz2"><div class="tzs"><img src="img/gdt/02.webp" alt="" loading="lazy" class="on"><img src="img/gdt/05.webp" alt="" loading="lazy" class=""><img src="img/gdt/08.webp" alt="" loading="lazy" class=""><img src="img/gdt/15.webp" alt="" loading="lazy" class=""><img src="img/gdt/17.webp" alt="" loading="lazy" class=""><img src="img/gdt/19.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true" style="background:#6fd0ff;box-shadow:0 0 0 0 rgba(111,208,255,.6)"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0b2149"/></svg></span><span class="bd">19 slide</span><span class="tzc" id="pTzC2">Slide 2 · Layak bersyarat</span></div><div class="tx"><span class="no">02</span><h3>Graphic and Data Based Presentation</h3><p>Satu slide per bab, penuh grafik dan angka: impor 68%, matriks NPV gas × netback, heat map risiko, empat skenario, dan Opsi D.</p><span class="go">Mulai presentasi →</span></div></button>
+<button class="pcard" data-m="ppt" style="--c1:#143f86;--c2:#0f1b2d;--ac:#f2b632"><div class="art tz" id="pTz"><div class="tzs"><img src="img/ipt/19.webp" alt="" loading="lazy" class="on"><img src="img/ipt/20.webp" alt="" loading="lazy" class=""><img src="img/ipt/23.webp" alt="" loading="lazy" class=""><img src="img/ipt/27.webp" alt="" loading="lazy" class=""><img src="img/ipt/34.webp" alt="" loading="lazy" class=""><img src="img/ipt/37.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0f1b2d"/></svg></span><span class="bd">20 slide</span><span class="tzc" id="pTzC">Slide 19 · Sampul Bagian D</span></div><div class="tx"><span class="no">01</span><h3>Interactive Presentation</h3><p>Dek resmi bertema ITB: output ALP dan studi kelayakan Bab 1–13, dengan mode presenter, catatan pembicara, dan tautan ke menu terkait.</p><span class="go">Mulai presentasi →</span></div></button>
+<button class="pcard" data-m="itb" style="--c1:#0f4a5f;--c2:#0f1b2d;--ac:#6fd0ff"><div class="art tz" id="pTz2"><div class="tzs"><img src="img/gdt/02.webp" alt="" loading="lazy" class="on"><img src="img/gdt/05.webp" alt="" loading="lazy" class=""><img src="img/gdt/08.webp" alt="" loading="lazy" class=""><img src="img/gdt/15.webp" alt="" loading="lazy" class=""><img src="img/gdt/17.webp" alt="" loading="lazy" class=""><img src="img/gdt/19.webp" alt="" loading="lazy" class=""></div><span class="tzp" aria-hidden="true" style="background:#6fd0ff;box-shadow:0 0 0 0 rgba(111,208,255,.6)"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="#0f1b2d"/></svg></span><span class="bd">19 slide</span><span class="tzc" id="pTzC2">Slide 2 · Layak bersyarat</span></div><div class="tx"><span class="no">02</span><h3>Graphic and Data Based Presentation</h3><p>Satu slide per bab, penuh grafik dan angka: impor 68%, matriks NPV gas × netback, heat map risiko, empat skenario, dan Opsi D.</p><span class="go">Mulai presentasi →</span></div></button>
 </div>
 <button class="btn pback" id="pBack" style="display:none">← Menu presentasi</button>
 <div class="itb">
@@ -652,9 +683,9 @@
 <div class="gdbar"><button class="btn" data-p aria-label="Sebelumnya">←</button><button class="btn pri" data-n>Berikutnya →</button><div class="prog"><i data-pr></i></div><span class="mute" data-num></span><button class="btn" data-pres>Presenter</button><button class="btn" data-full>Layar penuh</button></div>
 <div class="kpres" data-presp><div class="card notes" data-notes style="font-size:15px"></div><div class="card"><div class="mute">Waktu</div><div class="timer" data-time>00:00</div><button class="btn" data-reset>Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div data-nextt style="font-weight:600"></div></div></div>
 <div class="gdth" data-th></div>
-<p class="src" style="margin-top:6px">Dek "ALP 33 Design &amp; Data Presentation (Final)", 20 slide, angka Laporan FS V42.</p>
+<p class="src" style="margin-top:6px">Dek "ALP 33 Design &amp; Data Presentation (Final V56)", 20 slide, angka Laporan FS V55.</p>
 </div>
-<script type="application/json" id="gdNotesData">["Pembuka: studi kelayakan pabrik metanol 1 juta ton per tahun berbasis gas bumi di kompleks PIM, KEK Arun.", "", "", "", "", "", "", "Laut Andaman punya beberapa sumber gas. Yang paling siap adalah Tangkulo di Blok South Andaman, dioperasikan Mubadala Energy: gas in place lebih dari 2 TCF, cadangan terambil sekitar 1 TCF, produksi sekitar 300 MMSCFD, dan POD I sudah disetujui Maret 2026. Tetapi 160 MMSCFD sudah diikat PLN dan sisa 140 diarahkan ke petrokimia. Sumber yang lebih besar adalah Layaran, juga Mubadala, dengan gas in place 6 sampai 8 TCF, tetapi belum punya POD. Di sebelahnya ada Timpan di Andaman II, dioperasikan Harbour Energy bersama bp dan Mubadala, dengan potensi blok 5 sampai 6 TCF. Andaman I, Central, dan Southwest Andaman masih eksplorasi. Total gas in place yang sudah ditemukan sekitar 11 TCF, jauh di atas kebutuhan metanol 25 tahun sekitar 0,7 sampai 0,8 TCF. Jadi masalahnya bukan potensi, tetapi waktu dan alokasi: PJBG metanol harus dikaitkan ke Layaran atau fase lanjutan, bukan Tangkulo saja. Gas darat seperti Blok A, Blok B, dan Gebang diperuntukkan bagi pupuk.", "", "", "", "", "", "", "", "", "\n\nTambahan Tabel 12.9: bila COD mundur 2 tahun dan utilisasi 80%, Terganjal Gas menjadi −559 s.d. −448 (IRR 2,8–4,6%), dengan PPh −533 s.d. −400 (3,1–5,2%); Terdampar −1.232 s.d. −946. Netback impas tanpa/dengan PPh: gas 6,0–6,5 → 438–453 / 417–432; gas 9 → 529 / 508.", "", "", ""]</script>
+<script type="application/json" id="gdNotesData">["Pembuka: studi kelayakan pabrik metanol 1 juta ton per tahun berbasis gas bumi di kompleks PIM, KEK Arun.", "", "", "", "Pesan: pasar Indonesia masih bergantung impor (68%, 1,30 juta t, sekitar US$406 juta), tetapi bila semua proyek diumumkan terbangun kapasitas nasional 5,66 juta t, sekitar 2,5 kali kebutuhan 2031 skenario Dasar (2,29 juta t). Harga yang dipakai adalah harga rasional: netback pasar ketat 450-480 dan pasar longgar 300-360 US$/t, dengan APCP acuan 360-370. Titik impas US$444,75/t sehingga proyek layak hanya di pasar ketat, dan kontrak offtake dengan harga lantai menjadi kunci.", "Pesan: pasokan pesaing yang berbobot peluang naik dari 0,56 juta t (2031) menjadi 3,11 (2040) dan melampaui permintaan P50 (2,74), sehingga penjualan domestik PIM turun dari 0,90 ke 0,65 juta t. Permintaan Indonesia pada skenario Dasar naik dari 1,9 juta t (2025) menjadi 2,29 (2031), 2,92 (2051), dan 3,01 (2056); dunia 95 menjadi 109,5, 142,1, dan 149,7 juta t; Asia Tenggara 4,7 menjadi 5,7, 7,9, dan 8,4. Implikasi bagi PIM: pada 2031-2034 serapan domestik hampir penuh (0,89 juta t, utilisasi 99%), sehingga kontrak take-or-pay harus dikunci sebelum pesaing beroperasi. Setelah 2035 serapan turun ke sekitar 0,67 juta t dan PIM perlu ekspor 0,23 juta t (P50) sampai 0,45 (P90), yaitu pangsa 2% sampai 5-6% dari keranjang impor India, Korea Selatan, dan SEA.", "Tiga tingkat harga gas yang ditampilkan adalah target negosiasi US$5,00/MMBtu, kasus dasar US$6,50/MMBtu, dan skenario tekanan US$9,00/MMBtu. Dengan konsumsi spesifik acuan 30 MMBtu/ton dan produksi stabil 900 ribu ton per tahun, biaya gas masing-masing sekitar US$150, US$195, dan US$270 per ton; biaya tahunan masing-masing US$135 juta, US$175,50 juta, dan US$243 juta. Target US$5,00/MMBtu belum merupakan penawaran atau kontrak. Pada netback US$450/ton, sensitivitas menunjukkan NPV +US$257,14 juta untuk gas US$5,00/MMBtu dan +US$26,64 juta untuk gas US$6,50/MMBtu. Pada gas US$9,00/MMBtu dan netback US$400/ton, NPV menjadi −US$613,52 juta. Angka tersebut adalah simulasi satu variabel, bukan komitmen komersial. US$7,00/MMBtu hanya pembanding kebijakan HGBT untuk penggunaan gas sebagai bahan bakar.", "Laut Andaman memiliki beberapa sumber gas potensial. Tangkulo di Blok South Andaman merupakan pengembangan yang paling maju. Proyeksi produksi yang dikutip dalam kajian sekitar 300 MMSCFD; sumber lain menyebut 160 MMSCFD telah dikontrak PLN dan sekitar 140 MMSCFD diarahkan kepada pembeli kilang/petrokimia lain. Rincian 160 + 140 = 300 MMSCFD menyisakan selisih 12 MMSCFD dari proyeksi 300 yang harus dikonfirmasi kepada SKK Migas, BPMA, dan Mubadala Energy. Angka produksi lapangan tidak sama dengan volume gas yang tersedia untuk pabrik metanol. MoU PI–Mubadala masih merupakan penjajakan dan tidak mengikat volume, harga, atau tanggal; volume gas yang terikat khusus untuk metanol masih 0 MMSCFD.\n\nLayaran dan Timpan merupakan sumber potensial lain, tetapi status pengembangan, jadwal produksi, dan volume yang dapat dikontrakkan perlu diverifikasi. Angka GIIP pada peta menunjukkan gas in place, bukan seluruhnya cadangan terambil atau pasokan yang sudah tersedia. Karena itu, pengamanan gas jangka panjang tidak boleh hanya didasarkan pada besarnya angka sumber daya.\n\nKebutuhan energi desain pabrik 1 Mtpa dengan 330 hari operasi 81,74 BBTUD (NHV). Pada produksi stabil 900 ribu ton per tahun, kebutuhan energi rata-rata kalender sekitar 66,5 BBTUD (NHV). Rentang 85–100 MMSCFD masih merupakan rentang perencanaan indikatif, bukan konversi final dari BBTUD dan bukan volume yang telah tersedia. Konversi memerlukan nilai kalor gas aktual (HHV/LHV), komposisi, dan kondisi standar yang disepakati. Kebutuhan gas metanol harus berasal dari pasokan tambahan setelah kebutuhan pupuk dipenuhi.", "", "", "", "", "", "", "", "", "Tabel 12.9 (Bab 12 v4, CAPEX US$1.000 jt). Bila COD mundur 2 tahun dan utilisasi 80%: Terganjal Gas −180 (IRR 8,0%), dengan PPh −87 (9,0%); Terdampar −553 (2,4%), dengan PPh −531 (2,7%). Netback impas tanpa/dengan PPh: gas 5 → 399 / 380; gas 7 → 460 / 440; kasus dasar 6,5 → 445 / 425. Sumbu pasar (US$380 vs 480/t) menggeser NPV sekitar US$507 jt, sumbu gas (US$5 vs 7) sekitar US$307 jt: kontrak offtake dengan harga dasar di atas impas sama pentingnya dengan kontrak gas. Gas US$7 masih di bawah harga South Andaman yang dilaporkan (US$9–10); pada gas 9 dan netback 480, NPV −205.", "", "", ""]</script>
 </div>
 <div class="pmode" id="pMode" role="tablist"><button class="btn on" data-m="ppt" role="tab">Dek PPT</button></div>
 <div class="keu" id="keuwrap">
@@ -662,7 +693,7 @@
 <article class="kscene" id="kScene" aria-live="polite"></article>
 <div class="kctl"><button class="btn" id="kPrev" aria-label="Sebelumnya">←</button><button class="btn pri" id="kNext">Langkah berikutnya →</button><div class="prog"><i id="kProg"></i></div><span class="mute" id="kNum"></span><button class="btn" id="kPresB">Presenter</button><button class="btn" id="kFull">Layar penuh</button></div>
 <div class="kpres" id="kPres"><div class="card notes" id="kNotes" style="font-size:15px"></div><div class="card"><div class="mute">Waktu</div><div class="timer" id="kTime">00:00</div><button class="btn" id="kReset">Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div id="kNextT" style="font-weight:600"></div></div></div>
-<p class="src" style="margin-top:8px">Dihitung langsung dengan model arus kas Bab 11 (Laporan FS V42): CAPEX US$1.050 jt, gas US$7/MMBtu, netback US$400/t, diskonto 10%, umur 25 tahun. ← → untuk pindah langkah.</p>
+<p class="src" style="margin-top:8px">Dihitung langsung dengan model arus kas Bab 11 (Laporan FS V55): CAPEX US$1.000 jt, gas US$6,50/MMBtu, netback US$450/t, diskonto 10%, umur 25 tahun. ← → untuk pindah langkah.</p>
 </div>
 <div class="ppt">
 <div class="dkv" id="ipwrap">
@@ -672,9 +703,9 @@
 <div class="gdbar"><button class="btn" data-p aria-label="Sebelumnya">←</button><button class="btn pri" data-n>Berikutnya →</button><div class="prog"><i data-pr></i></div><span class="mute" data-num></span><button class="btn" data-pres>Presenter</button><button class="btn" data-full>Layar penuh</button></div>
 <div class="kpres" data-presp><div class="card notes" data-notes style="font-size:15px"></div><div class="card"><div class="mute">Waktu</div><div class="timer" data-time>00:00</div><button class="btn" data-reset>Reset timer</button><div class="mute" style="margin-top:10px">Berikutnya</div><div data-nextt style="font-weight:600"></div></div></div>
 <div class="gdth" data-th></div>
-<p class="src" style="margin-top:6px">Dek "ALP 33 Interactive Presentation (Final)", halaman 18–37 (Bagian D: studi kelayakan Bab 1–13). Halaman 1–17 (Bagian A–C) ada di menu Kerangka Pikir.</p>
+<p class="src" style="margin-top:6px">Dek "ALP 33 Interactive Presentation (Final V55)", halaman 18–37 (Bagian D: studi kelayakan Bab 1–13). Halaman 1–17 (Bagian A–C) ada di menu Kerangka Pikir.</p>
 </div>
-<script type="application/json" id="ipNotesData">["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Sebelum masuk ke materi, kami tunjukkan dulu dua output ALP Kelompok 33. Pertama, laporan studi kelayakan 189 halaman, Bab 1 sampai 13 plus lampiran. Kesimpulannya layak bersyarat: dengan CAPEX US$1.050 juta, NPV pada diskonto 10% masih negatif US$345 juta dan IRR 5,41%, sehingga proyek butuh netback sekitar US$468 per ton. Rekomendasinya Opsi D, maju lewat gerbang keputusan, bukan langsung FID. Kedua, website interaktif dengan sembilan menu, dari ringkasan keputusan, simulator NPV, peta risiko, alur 7I, peta 3D pemilihan lokasi, sampai simulasi bisnis. Laporan adalah rujukan lengkap, website adalah alat untuk menguji angka itu bersama-sama.", "", "", "", "Indonesia masih mengimpor sekitar 68 persen kebutuhan metanolnya, dan kebutuhan itu naik ke sekitar 2,5 juta ton per tahun ketika B50 berjalan, sementara produsen dalam negeri hanya KMI di Bontang. Celah inilah yang dijawab proyek kami: satu train metanol grade AA berkapasitas 1 juta ton per tahun berbahan gas bumi. Pabrik tumbuh di atas aset PIM Lhokseumawe, yang terpilih bersyarat karena sudah memiliki MoU gas dengan Mubadala Energy; Bontang menjadi alternatif, sedangkan Fakfak dan Yamdena tidak dilanjutkan karena gasnya sudah terikat untuk pupuk. Lahan, utilitas, dan dermaga dipakai bersama, tetapi kontrak gasnya terpisah sehingga gas pupuk tidak berkurang. Rantainya sederhana: gas dari Mubadala, diolah oleh perusahaan proyek milik grup PI bersama mitra dan pembeli, lalu dijual terutama ke produsen biodiesel lewat kontrak take-or-pay dengan floor US$400 per ton. Setelah FID Desember 2027 dan konstruksi sekitar 40 bulan, pabrik beroperasi Mei 2031 dan stabil di 900 ribu ton per tahun, dengan pendapatan sekitar US$360 juta dan EBITDA sekitar US$110 juta per tahun. Karena impasnya baru tercapai di sekitar US$468 per ton, kelayakan bergantung pada dua kontrak: gas yang pasti dan pembeli yang mau mengikat harga floor.", "Pesan: pasar metanol Indonesia besar dan naik karena B50, tetapi pasokan baru (Butonas target 2029, BEC belum ada jadwal komisioning, PI Mei 2031) membuat kapasitas nasional bisa 5,66 juta t, sekitar dua kali kebutuhan. Angka 5,66 juta t adalah batas atas, karena proyek gasifikasi batu bara punya rekam jejak tertunda dan batal (Air Products, 2023). Pembeli terdekat PIM, biodiesel Riau (5,09 juta kl) dan Lampung (1,48 juta kl), menyerap kurang dari separuh keluaran pabrik. Gas: kebutuhan sekitar 91 BBTUD, kontrak PIM 54 dengan realisasi 37, South Andaman belum FID. HoA gas Maret 2027, term sheet PJBG Juni 2027, dan PJBG diteken Desember 2027 harus berjalan paralel dengan kontrak offtake.", "Urutan mengikuti sub bab: 4.5 harga, 4.6 Porter, 4.7 offtake, 4.9 kesimpulan. Bab 4 tidak memproyeksikan harga; harga rata-rata siklus US$360/t jauh di bawah titik impas US$468/t (gas US$7) atau US$453/t (gas US$6,5); netback pasar ketat US$450/t pun masih NPV negatif pada gas US$7. Porter: pendatang baru, pemasok, dan pembeli berdaya tinggi; pesaing sedang dan naik setelah 2030; substitusi rendah-sedang; daya tarik industri sedang-rendah. Karena pembeli kuat dan margin ditentukan gas, proyek butuh kontrak offtake berformula dengan floor, gas maksimal US$6,5/MMBtu. Serapan 1 juta t: biodiesel 60-70% (take-or-pay minimal 10 tahun), kimia 15-20%, ekspor 10-15%, captive 3-5%. Empat syarat menutup slide.", "", "", "", "", "", "", "", "", "", "", "", "", "Bab 13 menyimpulkan studi dengan Systemic Foresight 7I. Intelligence: dua ketidakpastian tertinggi, gas (81) dan pasar metanol (72), menjadi sumbu. Imagination: empat skenario; hanya Jalan Mulus yang bisa positif, sampai +US$215 juta tanpa insentif atau +US$378 juta dengan pembebasan PPh 10 tahun, sedangkan Terdampar bisa −US$1.298 juta. Integration: Opsi D mendapat skor tertinggi 3,50 dan tidak gagal di skenario mana pun. Kesimpulannya proyek layak bersyarat: pada kasus dasar NPV −US$345 juta dan IRR 5,41%, karena impas US$468/t di atas harga siklus US$360/t. Karena itu PI melanjutkan pengembangan, tetapi FID Desember 2027 hanya diambil bila lima syarat terpenuhi melalui tiga gerbang 2027."]</script>
+<script type="application/json" id="ipNotesData">["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Sebelum masuk ke materi, kami tunjukkan dulu dua output ALP Kelompok 33. Pertama, laporan studi kelayakan 196 halaman, Bab 1 sampai 13 plus lampiran. Kesimpulannya layak bersyarat: dengan CAPEX US$1.000 juta, gas US$6,50/MMBtu, dan netback US$450 per ton, NPV pada diskonto 10% positif tipis US$26,64 juta dan IRR 10,33%. Titik impasnya US$444,75 per ton, hanya US$5,25 di bawah netback acuan, sehingga rekomendasinya Opsi D: maju lewat tiga gerbang keputusan 2027, bukan langsung FID. Kedua, website interaktif untuk menguji angka itu bersama, dari simulator NPV, peta risiko, alur 7I, peta 3D pemilihan lokasi, sampai simulasi bisnis.", "", "Indonesia masih mengimpor sekitar 68% kebutuhan metanol, sekitar 1,3 juta ton senilai US$406 juta per tahun. Dengan B50, kebutuhan diproyeksikan 2,29 juta ton pada 2031. Dari empat kandidat lokasi, PIM Lhokseumawe didahulukan karena sudah memegang MoU gas Andaman, sedangkan Bontang menjadi alternatif. Pada kasus dasar, gas US$6,5 dan netback US$450 per ton, NPV positif tipis US$26,64 juta dengan impas US$444,75. Harga rata-rata siklus US$360 jauh di bawahnya, sehingga kelayakan bergantung pada kontrak gas dan offtake yang berlantai.", "", "Indonesia masih mengimpor sekitar 68% kebutuhan metanolnya, dan kebutuhan itu diproyeksikan naik ke 2,29 juta ton pada 2031 seiring B50, sementara produsen dalam negeri hanya KMI di Bontang. Proyek kami adalah satu train metanol grade AA berkapasitas 1 juta ton per tahun berbahan gas bumi di atas aset PIM Lhokseumawe. Lahan, utilitas, dan dermaga dipakai bersama, tetapi kontrak gasnya terpisah sehingga gas pupuk tidak berkurang. Pemiliknya SPV JV BUMN: Grup PI 55%, Pertamina 35%, dan PTPN PalmCo 10%, dengan take-or-pay 540 ribu ton atau 60% output stabil. Setelah FID Desember 2027 dan konstruksi sekitar 40 bulan, pabrik beroperasi Mei 2031 dan stabil di 900 ribu ton per tahun, dengan pendapatan US$405 juta dan EBITDA US$168 juta per tahun. Investasinya US$1,00 miliar dan impasnya US$444,75 per ton, hanya sedikit di bawah netback acuan US$450.", "Pesan: pasar Indonesia masih bergantung impor (68%, 1,30 juta t, sekitar US$406 juta), tetapi bila semua proyek diumumkan terbangun kapasitas nasional 5,66 juta t, sekitar 2,5 kali kebutuhan 2031 skenario Dasar (2,29 juta t). Harga yang dipakai adalah harga rasional: netback pasar ketat 450-480 dan pasar longgar 300-360 US$/t, dengan APCP acuan 360-370. Titik impas US$444,75/t sehingga proyek layak hanya di pasar ketat, dan kontrak offtake dengan harga lantai menjadi kunci.", "Pesan: pasokan pesaing yang berbobot peluang naik dari 0,56 juta t (2031) menjadi 3,11 (2040) dan melampaui permintaan P50 (2,74), sehingga penjualan domestik PIM turun dari 0,90 ke 0,65 juta t. Permintaan Indonesia pada skenario Dasar naik dari 1,9 juta t (2025) menjadi 2,29 (2031), 2,92 (2051), dan 3,01 (2056); dunia 95 menjadi 109,5, 142,1, dan 149,7 juta t; Asia Tenggara 4,7 menjadi 5,7, 7,9, dan 8,4. Implikasi bagi PIM: pada 2031-2034 serapan domestik hampir penuh (0,89 juta t, utilisasi 99%), sehingga kontrak take-or-pay harus dikunci sebelum pesaing beroperasi. Setelah 2035 serapan turun ke sekitar 0,67 juta t dan PIM perlu ekspor 0,23 juta t (P50) sampai 0,45 (P90), yaitu pangsa 2% sampai 5-6% dari keranjang impor India, Korea Selatan, dan SEA.", "", "", "", "", "", "", "Bab 10 menjawab bagaimana proyek dimiliki dan dijalankan. Dari tiga skema, SPV JV Sinergi BUMN 55/35/10 mendapat skor tertinggi 92,45: Grup PI 55% sebagai pengendali dan tuan rumah tapak, Pertamina 35% untuk operasi petrokimia, gas, dan offtake lewat Patra Niaga, serta PTPN PalmCo 10% sebagai pembeli captive FAME. Pendanaannya 70% kredit sindikasi Himbara (US$700 juta) dan 30% ekuitas (US$300 juta). Karena seluruh ekuitas domestik, proyek terhindar dari pajak minimum global sehingga manfaat PPh KEK +US$122,9 juta tetap utuh. Serapan dikunci dengan split take-or-pay 540 ribu ton (60%), kontrak dibagi tiga paket dengan EPCC LSTK US$750 juta, dan SDM operasi 195 organik plus 85 alih daya.", "Kasus acuan Bab 11: CAPEX US$1.000 juta, gas US$6,50 per MMBtu, netback US$450 per ton, diskonto 10%, 25 tahun operasi. Hasilnya NPV +US$26,64 juta dan IRR 10,33%, dengan impas US$444,75 per ton. Biaya per ton kapasitas US$1.000 sejajar dengan Butonas dan lebih rendah dari Bumi Etam; Geismar 3 lebih murah karena skala lebih besar dan fasilitas bersama.", "Pada operasi stabil 900 ribu ton dan netback US$450, pendapatan US$405 juta, OPEX tunai US$237 juta (gas US$175,5 juta), sehingga EBITDA US$168 juta per tahun. Pembebasan PPh 10 tahun di KEK Arun menaikkan NPV kasus dasar dari +US$27 juta ke +US$150 juta dan menurunkan impas dari US$445 ke US$425 per ton. Di empat skenario, Jalan Mulus dan Terganjal Gas positif tanpa insentif, Pasar Sesak hanya impas dengan PPh, dan Terdampar tetap negatif.", "Sensitivitas satu asumsi: kenaikan netback 10% menambah NPV US$228 juta, pembebasan PPh 10 tahun US$123 juta, penurunan gas 10% US$100 juta, dan penurunan CAPEX 10% US$82 juta. Karena margin kasus dasar hanya US$5,25 per ton, arah sebaliknya cepat membuat NPV negatif: gas US$7 menjadi −US$50 juta, CAPEX US$1.050 juta menjadi −US$14 juta, dan netback rata-rata siklus US$360 menjadi −US$430 juta. Tabel di bawah menunjukkan titik impas naik sekitar US$15 per ton untuk setiap kenaikan gas US$0,5.", "", "Empat skenario 2026–2031 dibentuk dari dua sumbu: gas untuk metanol (terjamin US$5 atau mahal US$7) dan pasar metanol (kelebihan pasokan US$380 atau ketat US$480 per ton). Jalan Mulus memberi NPV +US$409 juta dan Terganjal Gas +US$102 juta bila tepat waktu. Pasar Sesak −US$98 juta dan baru impas dengan pembebasan PPh. Terdampar −US$405 juta. Karena itu uji pertama hanya lolos tipis dan bergantung PPh, kerugian Terdampar dihindari lewat syarat pra-FID, dan modal tidak masuk sebelum PJBG gas ≤US$6,5 ditandatangani.", "Bab 13 menyimpulkan studi dengan Systemic Foresight 7I. Intelligence: dua ketidakpastian tertinggi, gas (81) dan pasar metanol (72), menjadi sumbu skenario. Imagination: empat skenario; Jalan Mulus +US$409 juta dan Terganjal Gas +US$102 juta, Pasar Sesak −US$98 juta, Terdampar −US$405 juta. Integration: Opsi D mendapat skor tertinggi 3,50 dan tidak gagal di skenario mana pun. Kesimpulannya proyek layak bersyarat: kasus dasar NPV +US$26,64 juta dan IRR 10,33%, tetapi impas US$444,75 hanya US$5,25 di bawah netback acuan, jadi margin mudah hilang bila gas naik ke US$7 atau CAPEX naik ke US$1.050 juta. Karena itu PI melanjutkan pengembangan, dan FID Desember 2027 hanya diambil bila lima syarat terpenuhi melalui tiga gerbang 2027 (Tabel 13.11)."]</script>
 </div></div>
 </section>
 
@@ -687,7 +718,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .res .kpi b{font-size:clamp(20px,2.6vw,32px)}
 .light{display:flex;align-items:center;gap:14px;white-space:normal;padding:14px 18px;border-radius:14px;font-family:var(--hf);font-weight:800;font-size:22px}
-.light.r{background:rgba(229,72,77,.18);border:1px solid var(--r)}.light.k{background:rgba(245,183,0,.16);border:1px solid var(--y)}.light.h{background:rgba(61,170,74,.18);border:1px solid var(--g)}
+.light.r{background:rgba(248,113,113,.18);border:1px solid var(--r)}.light.k{background:rgba(245,183,0,.16);border:1px solid var(--y)}.light.h{background:rgba(61,170,74,.18);border:1px solid var(--g)}
 .light span{white-space:nowrap}.light small{font-family:var(--bf);font-weight:400;font-size:14px;color:var(--ink)}
 .scen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .scen button{text-align:left;padding:10px;min-height:64px}.scen button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
@@ -706,12 +737,12 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .ckg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .ckf{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;min-width:0}.ckf legend{font:700 13px var(--hf);color:#cfe1ff;padding:0 6px}
 .ckf label{display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-radius:10px;cursor:pointer}.ckf label:hover{background:rgba(255,255,255,.05)}
-.ckf input{width:20px;height:20px;margin-top:2px;accent-color:#f5b700;flex:none}.ckf b{display:block;font-size:14px}.ckf small{display:block;color:var(--mute);font-size:12.5px}
+.ckf input{width:20px;height:20px;margin-top:2px;accent-color:#f59e0b;flex:none}.ckf b{display:block;font-size:14px}.ckf small{display:block;color:var(--mute);font-size:12.5px}
 .ckr{margin-top:14px;border-radius:16px;padding:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#14284f),#10224a 70%)}
 .ckr h4{margin:0;font:800 22px var(--hf);color:var(--c)}.ckr .k{font:700 12px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:#9fb0cc}
 .ckn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.ckn>div{border-left:2px solid rgba(255,255,255,.15);padding-left:12px}
 .ckn small{display:block;color:#9fb0cc;font-size:12px}.ckn b{display:block;font:800 clamp(18px,2.4vw,26px)/1.2 var(--hf);margin:3px 0}.ckn span{font-size:13px;color:#d6e0f0}
-.ckm{margin-top:10px;font-size:13.5px}.ckm .ok{color:#8fe0a0;font-weight:700}.ckm .nt{color:#ffd27a;font-weight:700}
+.ckm{margin-top:10px;font-size:13.5px}.ckm .ok{color:#4ade80;font-weight:700}.ckm .nt{color:#ffd27a;font-weight:700}
 .ckb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ckb .btn{min-height:40px}
 @media(max-width:900px){.ckg{grid-template-columns:1fr}.ckn{grid-template-columns:1fr}}
 .adm{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:16px}
@@ -728,7 +759,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .ck4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .ck4c{text-align:left;display:flex;flex-direction:column;gap:3px;padding:12px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,#10224a);color:inherit;font:inherit;cursor:pointer}
 .ck4c.on{outline:3px solid var(--y);outline-offset:1px}.ck4c b{font:800 16px var(--hf);color:var(--c)}.ck4c small{font-size:11.5px;color:#9fb0cc}
-.ck4c strong{font:800 18px var(--hf);margin-top:4px}.ck4c span{font-size:12.5px;color:#d6e0f0}.ck4c em{font-style:normal;font-size:12px;color:#8fe0a0;font-weight:700}
+.ck4c strong{font:800 18px var(--hf);margin-top:4px}.ck4c span{font-size:12.5px;color:#d6e0f0}.ck4c em{font-style:normal;font-size:12px;color:#4ade80;font-weight:700}
 @media(max-width:1000px){.ck4{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.ck4{grid-template-columns:1fr}}
 #ckCard{container-type:inline-size}
 @container (max-width:760px){.ckg{grid-template-columns:1fr!important}.ckn{grid-template-columns:1fr!important}}
@@ -740,7 +771,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .cari{margin:4px 0 22px;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(36,163,221,.14),rgba(255,255,255,.03) 60%);border:1px solid rgba(143,211,255,.25)}
 .cari-l{display:block;font:700 14px var(--hf);color:#fff;margin-bottom:8px}
 .cari-in{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 6px 0 14px;color:#0b1d43;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.cari-in:focus-within{outline:3px solid #f7b52a}
+.cari-in:focus-within{outline:3px solid #f59e0b}
 .cari-in svg{width:20px;height:20px;flex:none;color:#3b5b8c}
 .cari-in input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 16px var(--bf);color:#0b1d43;padding:14px 0}
 .cari-in input::-webkit-search-cancel-button{display:none}
@@ -752,58 +783,58 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .cari-m{display:none;gap:6px;margin-top:12px;flex-wrap:wrap}.cari.ada .cari-m{display:flex}
 .cari-m button{min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:none;color:#cbd6ea;font:600 13px var(--bf);cursor:pointer}
 .cari-m button b{margin-left:4px;font-weight:800;color:#8fd3ff}
-.cari-m button[aria-pressed=true]{background:#f7b52a;color:#1f1300;border-color:#f7b52a}.cari-m button[aria-pressed=true] b{color:#1f1300}
+.cari-m button[aria-pressed=true]{background:#f59e0b;color:#1f1300;border-color:#f59e0b}.cari-m button[aria-pressed=true] b{color:#1f1300}
 .cari-s{margin:10px 0 0;font-size:13px;color:#a9b8d3}
 .cari-h{display:grid;gap:8px;margin-top:8px}
 .cr{padding:12px 14px;border-radius:14px;background:rgba(8,22,52,.7);border:1px solid rgba(255,255,255,.1)}
-.cr-qa{border-color:rgba(247,181,42,.45)}
-.cr-b{display:inline-block;font:700 11.5px var(--hf);color:#8fd3ff;margin-right:8px}.cr-qa .cr-b{color:#f7b52a}
+.cr-qa{border-color:rgba(245,158,11,.45)}
+.cr-b{display:inline-block;font:700 11.5px var(--hf);color:#8fd3ff;margin-right:8px}.cr-qa .cr-b{color:#f59e0b}
 .cr-h{font:700 11.5px var(--hf);color:#ffd34d}
 .cr h4{margin:4px 0 2px;font:700 15px var(--hf);color:#fff}
 .cr p{margin:6px 0 8px;font-size:14px;line-height:1.55;color:#dbe4f2}
-.cr mark{background:rgba(247,181,42,.35);color:#fff;border-radius:3px;padding:0 2px}
+.cr mark{background:rgba(245,158,11,.35);color:#fff;border-radius:3px;padding:0 2px}
 .cr-go{min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid rgba(143,211,255,.35);background:rgba(36,163,221,.12);color:#cfeaff;font:600 13px var(--bf);cursor:pointer}
 .cr-go:hover{background:rgba(36,163,221,.25)}
 .cr-kosong{font-size:14px;color:#cbd6ea}
 .cr-more{min-height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.25);background:none;color:#fff;font:600 14px var(--bf);cursor:pointer}
 .cari-n{margin:12px 0 0;font-size:12px;color:#8ea0bd}
 .ai{margin-top:12px}
-.hara{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,rgba(31,143,78,.22),rgba(247,181,42,.08));border:1px solid rgba(139,227,107,.35)}
+.hara{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,rgba(31,143,78,.22),rgba(245,158,11,.08));border:1px solid rgba(139,227,107,.35)}
 .hara-lg{width:46px;height:46px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
 .hara-t{flex:1 1 220px;min-width:0}.hara-t b{display:block;font:800 18px var(--hf);color:#fff;letter-spacing:.02em}.hara-t span{display:block;font-size:12.5px;color:#c9e9cf;line-height:1.4}
 .ai-go svg{width:22px;height:22px;flex:none}
 .ai-go{display:inline-flex;align-items:center;gap:8px}
 .ai-hd{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:800 13px var(--hf);color:#a6f0b6}.ai-hd svg{width:22px;height:22px}
-.ai-go{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#f7b52a,#f37021);color:#1f1300;font:800 14px var(--hf);cursor:pointer}
+.ai-go{min-height:44px;padding:10px 16px;border-radius:12px;border:0;background:linear-gradient(135deg,#f59e0b,#f37021);color:#1f1300;font:800 14px var(--hf);cursor:pointer}
 .ai-go:disabled{opacity:.55;cursor:not-allowed}
 .ai-st:not(:empty){margin:8px 2px 0;font-size:13px;color:#c9e9cf;line-height:1.45}.ai-go:focus-visible{outline:3px solid #fff}
-.ai-out:not(:empty){margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(247,181,42,.08);border:1px solid rgba(247,181,42,.4);color:#eef3fa;font-size:15px;line-height:1.6}
+.ai-out:not(:empty){margin-top:10px;padding:14px 16px;border-radius:14px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.4);color:#eef3fa;font-size:15px;line-height:1.6}
 .ai-out p{margin:0 0 8px}.ai-out ul{margin:0 0 8px;padding-left:20px}.ai-out li{margin:3px 0}
 .ai-ref{margin:0 2px;font-size:12.5px}
 .ai-wait{color:#ffd34d;display:flex;align-items:center;gap:6px}
 .ai-dots{display:inline-flex;gap:4px}.ai-dots i{width:6px;height:6px;border-radius:50%;background:#ffd34d;animation:aiDot 1.1s infinite ease-in-out}.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
 @keyframes aiDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
-.ai-car{display:inline-block;width:8px;height:1.05em;margin-left:2px;vertical-align:-.15em;border-radius:2px;background:#f7b52a;animation:aiCar .9s steps(1) infinite}
+.ai-car{display:inline-block;width:8px;height:1.05em;margin-left:2px;vertical-align:-.15em;border-radius:2px;background:#f59e0b;animation:aiCar .9s steps(1) infinite}
 @keyframes aiCar{50%{opacity:0}}
 .ai-tail{animation:aiTail .5s ease both}@keyframes aiTail{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .ai-out:not(:empty){transition:min-height .2s}
 .ai-h{margin:6px 0 6px;font:800 12.5px var(--hf);letter-spacing:.02em;padding:4px 10px;border-radius:99px;display:inline-block}
-.ai-h.lap{background:rgba(47,168,79,.2);color:#a6f0b6}.ai-h.luar{background:rgba(167,139,250,.2);color:#d8ccff;margin-top:10px}
+.ai-h.lap{background:rgba(61,190,139,.2);color:#a6f0b6}.ai-h.luar{background:rgba(167,139,250,.2);color:#d8ccff;margin-top:10px}
 .ai-src{margin-top:8px;font-size:13px}.ai-src b{font-size:12px;color:#cbd6ea}.ai-src ol{margin:4px 0 0;padding-left:20px}.ai-src a{color:#8fd3ff;overflow-wrap:anywhere}.ai-n{font-size:12px;color:#a9b8d3;margin-top:8px!important}
-.qc.cr-flash{box-shadow:0 0 0 3px #f7b52a}
+.qc.cr-flash{box-shadow:0 0 0 3px #f59e0b}
 
 .bim{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
-.bim-vp{position:relative;height:min(62vh,560px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(143,211,255,.25);background:#0b2346}
+.bim-vp{position:relative;height:min(62vh,560px);min-height:380px;border-radius:16px;overflow:hidden;border:1px solid rgba(143,211,255,.25);background:#16263d}
 .bim-vp canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
-.bim-vp canvas:focus-visible{box-shadow:inset 0 0 0 2px #f7b52a}
+.bim-vp canvas:focus-visible{box-shadow:inset 0 0 0 2px #f59e0b}
 .bim-tb{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;pointer-events:none}
 .bim-g{display:flex;flex-wrap:wrap;gap:4px;pointer-events:auto;background:rgba(8,22,52,.78);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
 .bim-g button{min-height:34px;padding:6px 10px;border-radius:9px;border:0;background:none;color:#cbd6ea;font:600 12.5px var(--bf);cursor:pointer}
-.bim-g button.on{background:#f7b52a;color:#1f1300}
+.bim-g button.on{background:#f59e0b;color:#1f1300}
 .bim-g button:focus-visible{outline:2px solid #fff}
 .bim-zm{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;background:rgba(8,22,52,.78);padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.14)}
 .bim-zm button{width:40px;height:40px;border:0;border-radius:9px;background:rgba(255,255,255,.06);color:#fff;font:700 20px/1 var(--bf);cursor:pointer;display:grid;place-items:center}
-.bim-zm button:hover{background:rgba(255,255,255,.16)}.bim-zm button:focus-visible{outline:2px solid #f7b52a}.bim-zm svg{width:18px;height:18px}
+.bim-zm button:hover{background:rgba(255,255,255,.16)}.bim-zm button:focus-visible{outline:2px solid #f59e0b}.bim-zm svg{width:18px;height:18px}
 .bim-act{display:flex;flex-wrap:wrap;gap:6px}
 .bim-hint{position:absolute;left:10px;bottom:10px;font-size:12px;color:#cbd6ea;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
 .bim-tag{position:absolute;right:10px;bottom:10px;font:800 11px var(--hf);letter-spacing:.06em;color:#ffd34d;background:rgba(8,22,52,.7);padding:5px 9px;border-radius:8px;pointer-events:none}
@@ -824,7 +855,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 
 .gq{margin:10px 0;padding:10px 12px;border-radius:12px;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.gq small{display:block;font-size:11.5px;color:#a9b8d3}.gq>b{display:block;font:800 19px var(--hf);margin:2px 0 4px}.gq span{font-size:13px;color:#d6e0f0;line-height:1.5}
 .pfdimg{margin:16px 0 0;background:#fff;border-radius:14px;padding:10px;overflow:hidden}.pfdimg img{display:block;width:100%;height:auto;border-radius:8px}.pfdimg figcaption{color:#334;font-size:13px;margin:8px 4px 2px;line-height:1.5}.pfdimg figcaption .sbr{color:#1d4f9a}
-.q8{margin-top:6px}.q8 .q2c{opacity:.82;transition:.2s}.q8 .q2c.q8on{opacity:1;box-shadow:0 0 0 2px var(--c)}.q8 .q2n{padding-top:6px;padding-bottom:6px}.q8 .q2n.on{background:rgba(245,183,0,.16);outline:2px solid #f5b700;outline-offset:-2px}.q8 em.q8m{color:#9fb0cc;font-size:10.5px}.q8 .q2n small{white-space:normal}
+.q8{margin-top:6px}.q8 .q2c{opacity:.82;transition:.2s}.q8 .q2c.q8on{opacity:1;box-shadow:0 0 0 2px var(--c)}.q8 .q2n{padding-top:6px;padding-bottom:6px}.q8 .q2n.on{background:rgba(245,183,0,.16);outline:2px solid #f59e0b;outline-offset:-2px}.q8 em.q8m{color:#9fb0cc;font-size:10.5px}.q8 .q2n small{white-space:normal}
 .q2{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:stretch}
 .q2m{display:flex;flex-direction:column;gap:10px;min-width:0}
 .q2g{display:grid;grid-template-columns:30px repeat(2,minmax(0,1fr));gap:12px}
@@ -860,11 +891,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .lv{width:100%;border-collapse:collapse;font-size:14px}.lv th{text-align:left;color:var(--mute);font-weight:600;font-size:12.5px;padding:6px 8px;border-bottom:1px solid var(--line)}.lv td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 .lvb{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:52px;font-weight:600;padding:8px 10px}.lvb .sw{flex:none;width:40px;height:22px;border-radius:99px;background:#33466b;position:relative;transition:.25s}.lvb .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s}.lvb.on .sw{background:var(--g)}.lvb.on .sw::after{left:21px}.lvb.neg.on .sw{background:var(--r)}.lvb small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
 @media(max-width:600px){.lv thead{display:none}.lv tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.lv td{display:block;border:0;padding:3px 0}.lv td:first-child{display:none}#gmtTab td:first-child{display:block}#gmtTab td[data-k]::before{content:attr(data-k)': ';color:var(--mute);font-size:12.5px}}
-.chip{display:inline-flex;gap:6px;align-items:center;margin:4px 6px 0 0;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13px;cursor:pointer;min-height:36px}.chip b{color:#7fe08b}
+.chip{display:inline-flex;gap:6px;align-items:center;margin:4px 6px 0 0;padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card2);font-size:13px;cursor:pointer;min-height:36px}.chip b{color:#4ade80}
 .insight{background:linear-gradient(90deg,rgba(245,183,0,.15),transparent);border-left:4px solid var(--y);padding:12px 14px;border-radius:8px;font-size:15.5px}
 @media(max-width:900px){.sim{grid-template-columns:1fr}.res{grid-template-columns:repeat(2,minmax(0,1fr))}.scen{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}}
 </style>
-<section id="v-simulator" class="view"><header class="pb" style="--img:url(img/control-room.webp);--pos:center 40%"><div class="band"><span class="eye">Modul A · Simulator Go/No-Go · Bab 11 V42</span><h2>Apa yang harus benar agar proyek bernilai?</h2><p>Model arus kas Bab 11 (V42) dihitung ulang langsung di halaman ini: CAPEX PIM US$1.050 juta, diskonto 10%, 25 tahun operasi, pajak 22%. Kasus acuan: NPV −US$345 juta, IRR 5,41%, netback impas US$467,98/t.</p></div></header><div class="band">
+<section id="v-simulator" class="view"><header class="pb" style="--img:url(img/control-room.webp);--pos:center 40%"><div class="band"><span class="eye">Modul A · Simulator Go/No-Go · Bab 11 V55</span><h2>Apa yang harus benar agar proyek bernilai?</h2><p>Model arus kas Bab 11 (V55) dihitung ulang langsung di halaman ini: CAPEX PIM US$1.000 juta, gas US$6,50/MMBtu, netback US$450/t, diskonto 10%, 25 tahun operasi, pajak 22%. Kasus acuan: NPV +US$26,64 juta, IRR 10,33%, netback impas US$444,75/t (margin hanya US$5,25/t).</p></div></header><div class="band">
 <style>
 .ctl .seg .btn{font-size:13px;padding:7px 4px;min-height:38px}.ctl label{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-weight:600;font-size:14px}.ctl label output{color:var(--y);font-weight:700}
 .ctl .tick{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:-2px}
@@ -877,32 +908,32 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .stk{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:6px 0}.stk i{display:block;height:100%}
 .lg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mute)}.lg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
 .ind{width:100%;border-collapse:collapse;font-size:13.5px}.ind td,.ind th{padding:7px 6px;border-bottom:1px solid var(--line)}.ind th{color:var(--mute);font-weight:600;text-align:left}
-.okb{font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px}.okb.y{background:rgba(61,170,74,.2);color:#8fe0a0}.okb.n{background:rgba(229,72,77,.2);color:#ffa1a4}
+.okb{font:700 11.5px var(--hf);padding:2px 8px;border-radius:99px}.okb.y{background:rgba(61,170,74,.2);color:#4ade80}.okb.n{background:rgba(248,113,113,.2);color:#ffa1a4}
 @media(max-width:1100px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div class="card" id="ckCard"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Uji kelayakan dengan checklist kriteria</h3><span class="src">Centang kriteria: pengaturan, NPV, dan lampu keputusan simulator di bawah langsung ikut berubah</span></div>
 <div class="ckg">
  <fieldset class="ckf"><legend>Harga gas sampai pabrik</legend>
-  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$6,0–6,5/MMBtu (PJBG terikat)</small></span></label>
-  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$9,0/MMBtu (harga Andaman yang diberitakan)</small></span></label></fieldset>
+  <label><input type="radio" name="ckGas" value="t" checked><span><b>Terjamin, ≤HGBT</b><small>US$5,0/MMBtu, di bawah HGBT US$6,5 (PJBG terikat)</small></span></label>
+  <label><input type="radio" name="ckGas" value="m"><span><b>Mahal atau langka</b><small>US$7,0/MMBtu, di atas HGBT (Andaman dilaporkan US$9–10)</small></span></label></fieldset>
  <fieldset class="ckf"><legend>Pasar metanol</legend>
-  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$450–480/t (offtake di atas impas)</small></span></label>
-  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$300–360/t (rata-rata siklus)</small></span></label></fieldset>
+  <label><input type="radio" name="ckPas" value="k" checked><span><b>Ketat</b><small>Netback US$480/t (B50 bertahan, Indonesia importir neto)</small></span></label>
+  <label><input type="radio" name="ckPas" value="l"><span><b>Kelebihan pasokan</b><small>Netback US$380/t (kapasitas pesaing masuk, impor murah)</small></span></label></fieldset>
  <fieldset class="ckf"><legend>Kondisi tambahan</legend>
   <label><input type="checkbox" id="ckKek"><span><b>Pembebasan PPh badan 10 tahun</b><small>Tapak di dalam delineasi KEK Arun (R19)</small></span></label>
   <label><input type="checkbox" id="ckDel"><span><b>COD mundur 2 tahun, utilisasi 80%</b><small>Operasi Mei 2033, produksi stabil 800 ribu t/tahun</small></span></label></fieldset>
 </div>
 <div id="ckNote" class="cknote" aria-live="polite"></div><div id="ckOut"></div>
-<p class="src">Rentang dihitung pada empat sudut kisi (gas terendah/tertinggi × netback terendah/tertinggi) dengan CAPEX US$1.050 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5. Simulator memakai titik terendah kisi (mis. Jalan Mulus: gas US$6,5, netback US$450/t); tombol "Terapkan titik tertinggi" memindahkannya ke sudut terbaik.</p>
+<p class="src">Titik skenario mengikuti kutub Tabel 12.7–12.8 (gas US$5 atau US$7/MMBtu; netback US$480 atau US$380/t) dengan CAPEX US$1.000 juta, diskonto 10%, umur 25 tahun, seperti Subbab 12.2.5.</p>
 <p id="scenTxt" hidden></p><div id="simScen" hidden></div><div id="plans" hidden></div><div id="planOut" hidden></div>
 </div>
 <div style="height:16px"></div>
 <div class="sim">
 <div class="card ctl">
 <h3>Asumsi model</h3>
-<label>Harga gas sampai pabrik <output id="oGas"></output></label><input type="range" id="iGas" min="5.5" max="10" step="0.1" value="7"><div class="tick"><span>5,5</span><span>HGBT 6,5</span><span>acuan 7</span><span>Andaman 9</span><span>10</span></div>
-<label>Netback metanol <output id="oNb"></output></label><input type="range" id="iNb" min="300" max="520" step="5" value="400"><div class="tick"><span>300 ekspor</span><span>360 siklus</span><span>400 floor</span><span>450</span><span>520</span></div>
-<label>CAPEX fisik <output id="oCap"></output></label><input type="range" id="iCap" min="900" max="1270" step="5" value="1050"><div class="tick"><span>900</span><span>945 (−10%)</span><span>1.050 PIM</span><span>1.100 pemb.</span><span>1.270</span></div>
+<label>Harga gas sampai pabrik <output id="oGas"></output></label><input type="range" id="iGas" min="4.5" max="10" step="0.05" value="6.5"><div class="tick"><span>4,5</span><span>5 terjamin</span><span>acuan 6,5</span><span>Andaman 9</span><span>10</span></div>
+<label>Netback metanol <output id="oNb"></output></label><input type="range" id="iNb" min="300" max="520" step="5" value="450"><div class="tick"><span>300</span><span>360 siklus</span><span>380 sesak</span><span>450 acuan</span><span>520</span></div>
+<label>CAPEX fisik <output id="oCap"></output></label><input type="range" id="iCap" min="900" max="1270" step="5" value="1000"><div class="tick"><span>900</span><span>1.000 PIM</span><span>1.050</span><span>1.100 Bontang</span><span>1.270</span></div>
 <label>Produksi stabil <output id="oSt"></output></label><input type="range" id="iSt" min="800" max="900" step="10" value="900">
 <label>Porsi ekspor (netback US$350/t) <output id="oEx"></output></label><input type="range" id="iEx" min="0" max="30" step="1" value="0">
 
@@ -911,7 +942,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <label>Umur operasi</label><div class="seg" id="sLife"><button class="btn" data-v="25">25 th</button><button class="btn" data-v="20">20 th</button></div>
 
 <div class="row" style="margin-top:16px"><button class="btn" id="simReset">Kembali ke kasus acuan</button></div>
-<p class="src">Kasus acuan (Tabel 11.1): gas US$7, netback US$400, CAPEX US$1.050 jt, tanpa insentif. Ekspor: contoh Subbab 11.7. Pajak: KEK + GMT 15% dari Bab 10.</p>
+<p class="src">Kasus acuan (Tabel 11.1): gas US$6,50, netback US$450, CAPEX US$1.000 jt, tanpa insentif. Ekspor: contoh Subbab 4.7. "KEK + GMT 15%" adalah ilustrasi model, tidak dihitung di laporan.</p>
 </div>
 <div class="grid">
 <div id="simLight"></div>
@@ -919,18 +950,18 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="insight" id="simIns"></div>
 
 <div class="card" id="lvCard" hidden style="display:none"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Pengungkit menuju FID</h3><div class="row" style="gap:6px"><button class="btn" id="lvAll" style="min-height:38px;padding:6px 12px;font-size:13px">Terapkan semua pengungkit positif</button><button class="btn" id="lvNone" style="min-height:38px;padding:6px 12px;font-size:13px">Kasus acuan</button></div></div>
-<p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus acuan (NPV −US$345 jt); grafik air terjun menjumlahkan pengungkit aktif secara berurutan.</p>
+<p class="mute" style="font-size:14px;margin:6px 0 10px">Ketuk pengungkit untuk menyalakan atau mematikannya. Dampak "sendiri" dihitung terhadap kasus acuan (NPV +US$26,64 jt); grafik air terjun menjumlahkan pengungkit aktif secara berurutan.</p>
 <table class="lv stack" id="lvTab"><thead><tr><th>#</th><th>Pengungkit</th><th>Dampak sendiri</th><th>Siapa yang mengendalikan</th></tr></thead><tbody></tbody></table>
 <div class="fig" id="lvFig" style="min-height:270px;margin-top:12px"><svg id="lvSvg"></svg></div>
 <div class="insight" id="lvOut" style="margin-top:8px"></div>
 <div id="lvCombo" style="margin-top:12px"></div>
-<p class="src">Model Bab 11 V42 (Tabel 11.4, 11.8, 11.10). Pengungkit tidak saling aditif karena pajak dan modal kerja ikut berubah.</p></div>
+<p class="src">Model Bab 11 V55 (Tabel 11.4, 11.8, 11.9). Pengungkit tidak saling aditif karena pajak dan modal kerja ikut berubah.</p></div>
 
-<div class="card" id="gmtCard"><h3 style="margin:0">Gerbang pajak sebelum FID: insentif PPh KEK dan GMT 15% (Bab 10)</h3>
-<p class="mute" style="font-size:14px;margin:6px 0 10px">Fasilitas PPh KEK Arun menambah NPV sekitar US$57 jt, tetapi bila mitra asing 25% atau konsolidasi grup memicu pajak minimum global (GMT 15%), sekitar dua pertiga manfaat itu hilang. Ketuk baris untuk menerapkannya ke simulator.</p>
-<table class="lv stack" id="gmtTab"><thead><tr><th>Kombinasi</th><th>Laporan V42</th><th>Model simulator</th></tr></thead><tbody></tbody></table>
-<div class="insight" style="margin-top:10px"><b>Aturan Gerbang Pajak (sebelum Gerbang 2, Juni 2027):</b> PI Holding wajib memperoleh Tax Opinion GMT independen sebelum menandatangani term sheet JV final. Bila ekuitas asing 25% terbukti menggerus fasilitas PPh KEK, SPV beralih ke 100% ekuitas domestik, dan mitra operator global diikat melalui TSA dan Export Marketing Agreement tanpa saham.</div>
-<p class="src">Laporan V42, Subbab 10.1–10.2 (hlm. 129 dan 131) dan Tabel 11.8–11.9. Model: PPh 0% tahun 1–10 (KEK) atau minimum 15% (tergerus GMT), lalu 22%.</p></div>
+<div class="card" id="gmtCard"><h3 style="margin:0">Insentif pajak sebelum FID: PPh KEK Arun 10 tahun (Bab 8, 10, 11)</h3>
+<p class="mute" style="font-size:14px;margin:6px 0 10px">Pembebasan PPh badan 10 tahun di KEK Arun menaikkan NPV +US$122,90 juta menjadi +US$149,54 juta (IRR 11,90%) dan menurunkan netback impas dari US$445/t ke ±US$425/t. Manfaat ini hanya berlaku bila tapak di dalam delineasi KEK Arun dan dapat tergerus pajak minimum global 15% bila ada ekuitas asing. Ketuk baris untuk menerapkannya ke simulator.</p>
+<table class="lv stack" id="gmtTab"><thead><tr><th>Kombinasi</th><th>Laporan V55</th><th>Model simulator</th></tr></thead><tbody></tbody></table>
+<div class="insight" style="margin-top:10px"><b>Pagar tata kelola pra-Gerbang 2 (Subbab 10.2.3):</b> delineasi KEK Arun dikonfirmasi sebelum Gerbang 1 (Maret 2027) dengan tax allowance sebagai cadangan; SPV JV Sinergi BUMN 55/35/10 100% domestik, mitra asing hanya lewat kontrak lisensi/EPCC/TSA, dan opini pajak KEK dikukuhkan sebelum Gerbang 2 (Juni 2027).</div>
+<p class="src">Laporan V55, Subbab 10.2.3, Tabel 11.9, dan Tabel 12.9. Model: PPh 0% tahun 1–10 (KEK) atau minimum 15% (ilustrasi tergerus GMT), lalu 22%.</p></div>
 
 <div class="two">
 <div class="card"><h3>Sensitivitas harga jual × gas (Tabel 11.8)</h3><div id="g9"></div><p class="src">NPV US$ juta pada pengaturan CAPEX, pajak, dan konsumsi gas Anda saat ini. Ketuk sel untuk menerapkannya. Kolom pertama: netback impas.</p></div>
@@ -960,7 +991,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .hmap{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(58px,1fr)) 28px;gap:3px;position:relative}
 .hmap .c{border-radius:6px}.hmap .ax{font-size:12px;color:var(--mute);display:flex;align-items:center;justify-content:center}
 .dots{position:absolute;left:31px;right:0;top:0;bottom:31px;pointer-events:none}
-.dot{position:absolute;width:36px;height:24px;margin:-12px 0 0 -18px;border-radius:99px;background:#fff;color:#071a3a;font:700 10.5px var(--hf);display:flex;align-items:center;justify-content:center;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .3s;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);border:2px solid transparent}
+.dot{position:absolute;width:36px;height:24px;margin:-12px 0 0 -18px;border-radius:99px;background:#fff;color:#132338;font:700 10.5px var(--hf);display:flex;align-items:center;justify-content:center;transition:left .9s cubic-bezier(.5,0,.2,1),top .9s cubic-bezier(.5,0,.2,1),opacity .3s;pointer-events:auto;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);border:2px solid transparent}
 .dot.sel{border-color:var(--y);transform:scale(1.15)}.dot.dim{opacity:.18}
 .fl{display:flex;flex-wrap:wrap;gap:6px}.fl .btn{min-height:38px;padding:6px 12px;font-size:13px}
 .rcard dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 10px;margin:10px 0;font-size:14px}.rcard dt{color:var(--mute)}.rcard dd{margin:0}
@@ -981,7 +1012,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="row" style="justify-content:space-between"><h3 style="margin:0">Heat map 20 risiko (Gambar 12.1)</h3><div class="seg" id="rkMode" style="margin:0"><button class="btn on" data-v="pre">Sebelum</button><button class="btn" data-v="post">Sesudah mitigasi</button></div></div>
 <div class="fl" id="rkFil" style="margin:10px 0"></div>
 <div class="hmap" id="hmap"></div>
-<p class="src">Sumbu X = dampak, Y = kemungkinan (Tabel 12.1); RPN = kemungkinan × dampak. Posisi mengikuti Gambar 12.1 laporan V42. Penilaian awal tim berbasis data sekunder, belum divalidasi Pupuk Indonesia.</p>
+<p class="src">Sumbu X = dampak, Y = kemungkinan (Tabel 12.1); RPN = kemungkinan × dampak. Posisi mengikuti Gambar 12.1 laporan V55. Penilaian awal tim berbasis data sekunder, belum divalidasi Pupuk Indonesia.</p>
 </div>
 <div class="card rcard" id="rcard"></div>
 </div>
@@ -1010,7 +1041,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <details class="card" style="margin-top:16px"><summary style="cursor:pointer;font:700 16px var(--hf)">Rincian gate review: tiga uji dasar investasi</summary><div id="gateRv" style="margin-top:10px"></div></details>
 <div class="card" style="margin-top:16px">
 <div class="row" style="justify-content:space-between"><h3 style="margin:0">Simulasi Monte Carlo (2.000 iterasi)</h3><div class="row" style="gap:6px"><div class="seg" id="mcMode" style="margin:0"><button class="btn on" data-v="0">Tanpa kontrak</button><button class="btn" data-v="1">Dengan syarat FID 1–2</button></div><button class="btn" id="mcRun">Jalankan ulang</button></div></div>
-<p class="note">ASUMSI DISTRIBUSI, bukan data laporan: gas ~ segitiga(6,0; 7,0; 9,5) US$/MMBtu, netback ~ segitiga(300; 380; 480) US$/t; CAPEX US$1.050 jt. Mode "dengan syarat FID 1–2": gas dikunci ≤US$6,5 dan 60% volume take-or-pay pada netback impas US$453/t, sisanya pasar.</p>
+<p class="note">ASUMSI DISTRIBUSI, bukan data laporan: gas ~ segitiga(5,0; 6,5; 9,5) US$/MMBtu, netback ~ segitiga(300; 380; 480) US$/t; CAPEX US$1.000 jt. Mode "dengan syarat FID 1–2": gas dikunci ≤US$6,5 dan 60% volume take-or-pay pada netback US$450/t, sisanya pasar.</p>
 <div class="fig" id="mcFig" style="min-height:240px"><svg id="mcSvg"></svg></div>
 <p id="mcOut" style="font-size:15px"></p>
 </div>
@@ -1046,7 +1077,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .stsec{scroll-margin-top:80px}
 .ft.wr td,.ft.wr th{white-space:normal;vertical-align:top;text-align:left}
 .cld{width:100%;height:auto;aspect-ratio:720/340;display:block}
-.cld .nd rect{fill:#183466;stroke:rgba(255,255,255,.35)}.cld .nd.hot rect{fill:#22508f;stroke:#f5b700;stroke-width:2}
+.cld .nd rect{fill:#1d3150;stroke:rgba(255,255,255,.35)}.cld .nd.hot rect{fill:#22508f;stroke:#f59e0b;stroke-width:2}
 .cld .nd text{fill:#fff;font-size:12px;text-anchor:middle}
 .cld .ed{fill:none;stroke-width:2.2;marker-end:url(#arw)}.cld .ed.flow{stroke-dasharray:7 6;animation:cldf 1s linear infinite}
 @keyframes cldf{to{stroke-dashoffset:-13}}
@@ -1056,7 +1087,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .obar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;margin:9px 0;font-size:14px}
 .obar .tr{height:24px;background:rgba(255,255,255,.06);border-radius:6px;overflow:hidden}.obar .tr i{display:block;height:100%;border-radius:6px;transition:width .45s}
 .obar b{text-align:right}
-.rb td.u{background:rgba(61,170,74,.28);color:#bff3c6;font-weight:700}.rb td.t{background:rgba(245,183,0,.2);color:#ffe08a}.rb td.g{background:rgba(229,72,77,.25);color:#ffb3b5;font-weight:700}
+.rb td.u{background:rgba(61,170,74,.28);color:#bff3c6;font-weight:700}.rb td.t{background:rgba(245,183,0,.2);color:#ffe08a}.rb td.g{background:rgba(248,113,113,.25);color:#ffb3b5;font-weight:700}
 .rb td{text-align:center!important}.rb tr.hl td{outline:2px solid var(--y);outline-offset:-2px}
 .lanes{display:grid;grid-template-columns:7.5em repeat(4,minmax(0,1fr));gap:6px;font-size:13.5px}
 .lanes .h{font:700 13px var(--hf);color:var(--mute);padding:4px 6px}.lanes .ln{font:700 14px var(--hf);display:flex;align-items:center;padding:6px;border-left:4px solid var(--c)}
@@ -1073,11 +1104,11 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .asp div{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-left:5px solid var(--c)}
 .asp b{display:block;font-size:14.5px}.asp em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}.asp span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.35}
 .dec{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.dec{grid-template-columns:1fr}}
-.dec div{border-radius:14px;padding:14px}.dec .go{background:rgba(61,170,74,.16);border:1px solid #3daa4a}.dec .no{background:rgba(229,72,77,.16);border:1px solid #e5484d}
+.dec div{border-radius:14px;padding:14px}.dec .go{background:rgba(61,170,74,.16);border:1px solid #3dbe8b}.dec .no{background:rgba(248,113,113,.16);border:1px solid #f87171}
 .dec b{font:800 20px var(--hf);display:block;margin-bottom:4px}
 .gpath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:800px){.gpath{grid-template-columns:1fr}}
 .gpath .g{border-radius:14px;border:1px solid var(--line);padding:12px;background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
-.gpath .g.ok{border-color:#3daa4a;background:rgba(61,170,74,.12)}.gpath .g.bad{border-color:#e5484d;background:rgba(229,72,77,.12)}.gpath .g.off{opacity:.4}
+.gpath .g.ok{border-color:#3dbe8b;background:rgba(61,170,74,.12)}.gpath .g.bad{border-color:#f87171;background:rgba(248,113,113,.12)}.gpath .g.off{opacity:.4}
 .gpath .seg .btn{font-size:13px}
 .rec li{margin:6px 0}
 </style>
@@ -1094,7 +1125,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="card stsec" id="st-imag" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">2 · Imagination: model lingkar sebab-akibat (Gambar 13.2)</h3><div class="seg" id="cldMode" style="margin:0;min-width:min(100%,420px)"><button class="btn on" data-v="r1">R1 mesin kontrak</button><button class="btn" data-v="b1">B1 rem pasokan</button><button class="btn" data-v="d">Efek opsi D</button></div></div>
 <div class="two" style="margin-top:8px"><div style="overflow-x:auto"><svg class="cld" id="cld" style="min-width:560px;max-width:none"></svg></div><div id="cldT" class="insight" style="align-self:start"></div></div></div>
 
-<div class="card" style="margin-top:16px"><h3>Empat skenario dari persilangan sumbu gas dan pasar (Bab 12, Tabel 12.9)</h3><div id="stScen"></div><p class="src">Model Bab 11 pada CAPEX US$1.050 jt tanpa insentif pajak, diskonto 10%. Kasus dasar NPV −US$345 jt, IRR 5,41%. Rentang +US$215 jt sampai −US$1.298 jt: sumbu gas paling menentukan.</p></div>
+<div class="card" style="margin-top:16px"><h3>Empat skenario dari persilangan sumbu gas dan pasar (Bab 12, Tabel 12.9)</h3><div id="stScen"></div><p class="src">Model Bab 11 pada CAPEX US$1.000 jt tanpa insentif pajak, diskonto 10%. Kasus dasar NPV +US$26,64 jt, IRR 10,33%. Rentang +US$409 jt (Jalan Mulus) sampai −US$405 jt (Terdampar; −US$553 jt bila COD mundur): sumbu pasar menggeser NPV ±US$507 jt, sumbu gas ±US$307 jt.</p></div>
 
 <div class="card stsec" id="st-integ" style="margin-top:16px"><h3>3 · Integration: empat opsi strategis (Tabel 13.2)</h3><div style="overflow-x:auto"><table class="ft wr" id="stOpt"></table></div></div>
 
@@ -1121,7 +1152,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 
 <div class="two" style="margin-top:16px">
 <div class="card"><h3>Indikator keuangan dan harga impas (Tabel 13.10)</h3><div style="overflow-x:auto"><table class="ft wr" id="stFin"></table></div><p class="src">Harga pasar rata-rata siklus US$360/t. Sumber: Bab 10 dan Bab 11.</p><button class="btn" id="stToSim">Uji di Simulator Bab 11</button></div>
-<div class="card"><h3>Keputusan yang dipilih</h3><div class="dec"><div class="go"><b style="color:#7fe08b">GO BERSYARAT</b>untuk pengembangan: studi bankable, negosiasi gas dan offtake, CAPEX Kelas 3, AMDAL awal, tanpa komitmen pengadaan.</div><div class="no"><b style="color:#ff8a8d">NO-GO</b>untuk FID saat ini: FID Desember 2027 hanya bila kelima syarat terpenuhi.</div></div>
+<div class="card"><h3>Keputusan yang dipilih</h3><div class="dec"><div class="go"><b style="color:#4ade80">GO BERSYARAT</b>untuk pengembangan: studi bankable, negosiasi gas dan offtake, CAPEX Kelas 3, AMDAL awal, tanpa komitmen pengadaan.</div><div class="no"><b style="color:#f87171">NO-GO</b>untuk FID saat ini: FID Desember 2027 hanya bila kelima syarat terpenuhi.</div></div>
 <p style="font-size:14.5px;margin:12px 0 0"><b>Mengapa sekarang?</b> Volume gas Andaman sedang dialokasikan, pesaing menuju FID, dan pembeli biodiesel mencari pasokan untuk B50. <b>Mengapa PIM?</b> Dekat klaster biodiesel Sumatra, fasilitas bersama menurunkan CAPEX, CO₂ dari unit amonia, dan fasilitas KEK Arun.</p></div>
 </div>
 
@@ -1137,7 +1168,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="band">
 <div class="mapw" id="mapw"><canvas id="mapc"></canvas>
 <div class="steps" id="mapSteps"></div>
-<div class="legend"><div><i style="background:#f5b700"></i>Kandidat lolos bersyarat</div><div><i style="background:#e5484d"></i>Gugur G1</div><div><i style="background:#2ba3e0"></i>Sumber gas</div><div><i style="background:#e87722"></i>Klaster biodiesel (FAME)</div></div>
+<div class="legend"><div><i style="background:#f59e0b"></i>Kandidat lolos bersyarat</div><div><i style="background:#f87171"></i>Gugur G1</div><div><i style="background:#2ba3e0"></i>Sumber gas</div><div><i style="background:#e87722"></i>Klaster biodiesel (FAME)</div></div>
 <div class="card subk" id="subk"></div>
 <div class="mact"><div class="card" id="mapCard"></div><div class="actnav"><button class="btn" id="mPrev">←</button><button class="btn" id="mPlay">Putar otomatis</button><button class="btn pri" id="mNext">Lanjut →</button></div></div>
 </div>
@@ -1152,7 +1183,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .gpanel.on{display:block}.gpanel h3{font-size:19px}.gpanel p{margin:6px 0;font-size:14.5px}
 .gpanel .ph{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .opts{display:grid;gap:8px;margin-top:8px}.opts button{text-align:left;font-weight:500;font-size:14px}
-.opts button.ok{background:rgba(61,170,74,.3);border-color:var(--g)}.opts button.no{background:rgba(229,72,77,.25);border-color:var(--r)}
+.opts button.ok{background:rgba(61,170,74,.3);border-color:var(--g)}.opts button.no{background:rgba(248,113,113,.25);border-color:var(--r)}
 .hud{position:absolute;top:10px;left:10px;right:10px;display:none;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
 .hud .card{pointer-events:auto;padding:10px 12px;background:rgba(6,24,54,.85);backdrop-filter:blur(4px);font-size:13px;max-width:300px}
 .hud .card h4{font-size:13.5px;margin-bottom:4px}.ms{list-style:none;margin:0;padding:0}.ms li{margin:3px 0}.ms li::before{content:'○ ';color:var(--mute)}.ms li.d::before{content:'● ';color:var(--g)}
@@ -1184,7 +1215,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <div class="band">
 <div class="gdemo" id="gDemo">
 <style>
-.gdemo{border-radius:20px;padding:18px;margin-bottom:18px;background:linear-gradient(150deg,#163d75,#0b2149);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.gdemo{border-radius:20px;padding:18px;margin-bottom:18px;background:linear-gradient(150deg,#163d75,#0f1b2d);border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .gdemo .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .gddirs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:760px){.gddirs{grid-template-columns:1fr}}
 .gdd{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
@@ -1192,7 +1223,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 .gdr:empty{display:none}.gdr{margin-top:10px}.gdr.in{animation:kin .5s both}
 .gdk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}@media(max-width:480px){.gdk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gdk div{background:rgba(0,0,0,.25);border-radius:10px;padding:8px}.gdk small{display:block;font-size:11.5px;color:#a9b8d3}.gdk b{font:800 15px var(--hf)}
-.gdc{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px}.gdc li{font-size:12px;padding:3px 8px;border-radius:99px}.gdc li.y{background:rgba(61,170,74,.25);color:#bff3c6}.gdc li.n{background:rgba(229,72,77,.22);color:#ffc2c4}
+.gdc{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:5px}.gdc li{font-size:12px;padding:3px 8px;border-radius:99px}.gdc li.y{background:rgba(61,170,74,.25);color:#bff3c6}.gdc li.n{background:rgba(248,113,113,.22);color:#ffc2c4}
 .gdw{font-size:12.5px;color:#ffb3b5;margin:6px 0 0}
 .gdv{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}.gdv td{padding:3px 0;border-bottom:1px solid rgba(255,255,255,.08)}.gdv td:last-child{text-align:right;font-weight:700}
 .gdq{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gdq div{border-radius:12px;padding:10px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);display:flex;flex-direction:column;gap:2px}.gdq strong{font:800 16px var(--hf)}.gdq em{font-style:normal;font:700 11.5px var(--hf);color:#fff;padding:3px 8px;border-radius:99px;align-self:flex-start;margin-top:4px}
@@ -1208,13 +1239,13 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 <p class="src" style="margin-top:8px">Sumber: model arus kas Bab 11 (Tabel 11.8), skenario Bab 12 (Tabel 12.9), register risiko Bab 12 (Tabel 12.4) dan syarat pra-FID (Tabel 12.10). Direktur A = kuadran Terdampar (gas US$9, netback US$360); Direktur B = kuadran Jalan Mulus dengan kontrak (gas US$6,5, netback US$450, PPh 10 tahun).</p>
 </div>
 <div class="gw" id="gw"><canvas id="gc"></canvas>
-<div class="hud" id="hud"><div class="card"><h4 id="hudSite"></h4><p id="hudQ" style="margin:2px 0 6px;color:#f5b700;font-weight:700;font-size:12.5px"></p><ul class="ms" id="hudMs"></ul><div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="hudDec" style="min-height:38px;padding:6px 10px;font-size:13px">Ruang keputusan</button><button class="btn" id="hudExit" style="min-height:38px;padding:6px 10px;font-size:13px">Ganti lokasi</button></div></div><canvas id="mini" width="264" height="200"></canvas></div>
+<div class="hud" id="hud"><div class="card"><h4 id="hudSite"></h4><p id="hudQ" style="margin:2px 0 6px;color:#f59e0b;font-weight:700;font-size:12.5px"></p><ul class="ms" id="hudMs"></ul><div class="row" style="margin-top:8px;gap:6px"><button class="btn" id="hudDec" style="min-height:38px;padding:6px 10px;font-size:13px">Ruang keputusan</button><button class="btn" id="hudExit" style="min-height:38px;padding:6px 10px;font-size:13px">Ganti lokasi</button></div></div><canvas id="mini" width="264" height="200"></canvas></div>
 <div class="gzoom" id="gzoom"><button class="btn" data-z="1" aria-label="Perbesar">+</button><button class="btn" data-z="-1" aria-label="Perkecil">−</button></div><div class="joy" id="joy"><i></i></div><button class="btn abtn" id="abtn">Aksi</button>
 <div class="prompt" id="gprompt"></div>
 <div class="sitepick" id="pick"><svg id="pickmap" viewBox="0 0 1000 520" preserveAspectRatio="xMidYMid meet"></svg><div class="side" id="pickSide"></div></div>
 <div class="gpanel" id="gpanel"></div>
 </div>
-<p class="src">Ekonomi memakai model arus kas Bab 11 (dasar V42: NPV −US$345 jt pada CAPEX US$1.050 jt). Skenario pasar tahunan, kejadian acak, denda take-or-pay, opsi 0,5 Mtpa dan risiko cost-plus adalah ASUMSI simulasi untuk pembelajaran. Foto: Company Profile Pupuk Indonesia 2024.</p>
+<p class="src">Ekonomi memakai model arus kas Bab 11 (dasar V55: NPV +US$26,64 jt pada CAPEX US$1.000 jt). Skenario pasar tahunan, kejadian acak, denda take-or-pay, opsi 0,5 Mtpa dan risiko cost-plus adalah ASUMSI simulasi untuk pembelajaran. Foto: Company Profile Pupuk Indonesia 2024.</p>
 </div></section>
 
 <!-- ================= Q&A ================= -->
@@ -1226,16 +1257,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
 @media(max-width:800px){.qa{grid-template-columns:1fr}}
 </style>
 <section id="v-qa" class="view"><header class="pb" style="--img:url(img/dermaga.webp);--pos:center 70%"><div class="band"><span class="eye">Tanya jawab</span><h2>Pertanyaan umum tentang proyek metanol</h2><p>Jawaban dari tim ALP Kelompok 33, berdasarkan laporan studi kelayakan. Ketuk kartu untuk membaca penjelasan lengkap.</p></div></header><div class="band">
-<div class="cari" id="cariBox"><form role="search" aria-label="Cari di laporan studi kelayakan"><label for="cariQ" class="cari-l">Cari jawaban di laporan FS V42 (188 halaman) dan kartu tanya jawab</label>
+<div class="cari" id="cariBox"><form role="search" aria-label="Cari di laporan studi kelayakan"><label for="cariQ" class="cari-l">Cari jawaban di laporan FS V55 (196 halaman) dan kartu tanya jawab</label>
  <div class="cari-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><input id="cariQ" type="search" autocomplete="off" placeholder="Contoh: harga gas, NPV, KEK Arun, AMDAL" enterkeyhint="search"><button type="button" class="cari-x" data-clrq aria-label="Hapus pencarian">×</button></div></form>
  <div class="cari-c" aria-label="Contoh pencarian"><button data-cq="harga gas HGBT">harga gas HGBT</button><button data-cq="NPV IRR kasus dasar">NPV dan IRR</button><button data-cq="syarat FID">syarat FID</button><button data-cq="KEK Arun pembebasan PPh">KEK Arun</button><button data-cq="Bontang Lhokseumawe skor">Bontang vs Lhokseumawe</button><button data-cq="AMDAL">AMDAL</button><button data-cq="licensor">licensor</button><button data-cq="biodiesel B50">biodiesel B50</button></div>
  <div class="cari-m" role="group" aria-label="Saring hasil"><button data-m="semua" aria-pressed="true">Semua <b>0</b></button><button data-m="lap" aria-pressed="false">Laporan <b>0</b></button><button data-m="qa" aria-pressed="false">Tanya jawab <b>0</b></button></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="hrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f8f4e"/><stop offset="1" stop-color="#0b4f3a"/></linearGradient><linearGradient id="hrL" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8be36b"/><stop offset="1" stop-color="#d6f7a3"/></linearGradient><linearGradient id="hrO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#f37021"/></linearGradient>
-<symbol id="haraLogo" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="url(#hrG)"/><path d="M10 46c7-3 15-4 22-4s15 1 22 4v5a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#08392b" opacity=".55"/><path d="M32 45l-12 6M32 45l12 6M32 45v8" stroke="#f7b52a" stroke-width="1.4"/><circle cx="20" cy="51" r="2.2" fill="url(#hrO)"/><circle cx="32" cy="53" r="2.6" fill="url(#hrO)"/><circle cx="44" cy="51" r="2.2" fill="url(#hrO)"/><path d="M32 45V27" stroke="#d6f7a3" stroke-width="3" stroke-linecap="round"/><path d="M32 31C32 21 25 15 14 15c0 10 7 16 18 16z" fill="url(#hrL)"/><path d="M32 27c0-9 7-15 18-15 0 10-7 15-18 15z" fill="url(#hrL)"/><path d="M18 19l5 4 4 1M46 16l-5 4-4 1" stroke="#1f8f4e" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="23" r="1.7" fill="#0b4f3a"/><circle cx="41" cy="20" r="1.7" fill="#0b4f3a"/></symbol></defs></svg> <div class="ai" id="aiBox" hidden><div class="hara"><svg class="hara-lg" aria-hidden="true"><use href="#haraLogo"/></svg><div class="hara-t"><b>HARA AI</b><span>Hasil Analisis Riset ALP · jawaban yang tumbuh dari laporan studi kelayakan kami</span></div><button type="button" class="ai-go" id="aiGo"><svg aria-hidden="true"><use href="#haraLogo"/></svg>Tanya HARA AI</button></div><p class="ai-st" id="aiSt" aria-live="polite"></p><div class="ai-out" id="aiOut" aria-live="polite"></div></div>
+<symbol id="haraLogo" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="18" fill="url(#hrG)"/><path d="M10 46c7-3 15-4 22-4s15 1 22 4v5a10 10 0 0 1-10 10H20a10 10 0 0 1-10-10z" fill="#08392b" opacity=".55"/><path d="M32 45l-12 6M32 45l12 6M32 45v8" stroke="#f59e0b" stroke-width="1.4"/><circle cx="20" cy="51" r="2.2" fill="url(#hrO)"/><circle cx="32" cy="53" r="2.6" fill="url(#hrO)"/><circle cx="44" cy="51" r="2.2" fill="url(#hrO)"/><path d="M32 45V27" stroke="#d6f7a3" stroke-width="3" stroke-linecap="round"/><path d="M32 31C32 21 25 15 14 15c0 10 7 16 18 16z" fill="url(#hrL)"/><path d="M32 27c0-9 7-15 18-15 0 10-7 15-18 15z" fill="url(#hrL)"/><path d="M18 19l5 4 4 1M46 16l-5 4-4 1" stroke="#1f8f4e" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="23" r="1.7" fill="#0b4f3a"/><circle cx="41" cy="20" r="1.7" fill="#0b4f3a"/></symbol></defs></svg> <div class="ai" id="aiBox" hidden><div class="hara"><svg class="hara-lg" aria-hidden="true"><use href="#haraLogo"/></svg><div class="hara-t"><b>HARA AI</b><span>Hasil Analisis Riset ALP · jawaban yang tumbuh dari laporan studi kelayakan kami</span></div><button type="button" class="ai-go" id="aiGo"><svg aria-hidden="true"><use href="#haraLogo"/></svg>Tanya HARA AI</button></div><p class="ai-st" id="aiSt" aria-live="polite"></p><div class="ai-out" id="aiOut" aria-live="polite"></div></div>
  <p class="cari-s" id="cariStat" aria-live="polite"></p><div class="cari-h" id="cariHasil"></div>
  <p class="cari-n">Hasil pencarian adalah kutipan teks laporan. Jawaban HARA AI (bila tersedia) memakai kutipan teratas sebagai acuan dan menandai terpisah bila dikembangkan di luar laporan; selalu buka halaman sumbernya sebelum mengutip angka.</p></div>
 <div class="row" style="margin-bottom:12px"><button class="btn" id="qaRand">Pertanyaan acak</button><button class="btn" id="qaAll">Buka semua</button></div>
 <div class="qa" id="qaList"></div>
 </div></section>
 
-<footer class="band src" style="border-top:1px solid var(--line);margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" style="height:32px;width:auto">Action Learning Program · Kelompok 33 | SBM ITB × PT Pupuk Indonesia (Persero) · Data: Laporan FS V42 (Des 2026) · Angka indikatif untuk diskusi.</footer>
+<footer class="band src" style="border-top:1px solid var(--line);margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><img src="img/logo-pi-light.webp" alt="Pupuk Indonesia" style="height:32px;width:auto">Action Learning Program · Kelompok 33 | SBM ITB × PT Pupuk Indonesia (Persero) · Data: Laporan FS V55 (Des 2026) · Angka indikatif untuk diskusi.</footer>

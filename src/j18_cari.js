@@ -1,4 +1,4 @@
-/* ===== Tanya Jawab · mesin pencari laporan FS V42 =====
+/* ===== Tanya Jawab · mesin pencari laporan FS V55 =====
    Indeks dibangun di peramban dari laporan/teks.json (teks per halaman PDF) dan kartu tanya jawab.
    Peringkat BM25 sederhana + bonus frasa; teks dari berkas diperlakukan sebagai teks (di-escape). */
 (()=>{
@@ -90,7 +90,7 @@
   
   const kut=(!lap.length&&!qa.length)?'(Tidak ada kutipan laporan yang cocok dengan pertanyaan ini.)':[...lap.map(({d})=>{const b=babOf(d.p);return `<kutipan hlm="${d.p-1}" bab="${b[0]} ${b[1]}">\n${d.teks.slice(0,2600)}\n</kutipan>`}),...qa.map(({d})=>`<kutipan sumber="Kartu tanya jawab tim">\n${d.judul}\n${d.teks}\n</kutipan>`)].join('\n\n');
   let web=false;try{web=!!(await sample.limits()).webSearch}catch(e){}
-  const prompt=`Anda membantu tim ALP Kelompok 33 menjawab pertanyaan tentang Studi Kelayakan Pabrik Metanol 1 Mtpa di PIM Lhokseumawe (Laporan FS V42, Pupuk Indonesia).
+  const prompt=`Anda membantu tim ALP Kelompok 33 menjawab pertanyaan tentang Studi Kelayakan Pabrik Metanol 1 Mtpa di PIM Lhokseumawe (Laporan FS V55, Pupuk Indonesia).
 Jawab dalam Bahasa Indonesia yang jelas dan ringkas. Data laporan adalah BASELINE jawaban dan selalu diutamakan.
 
 Tulis SATU jawaban utuh yang sudah dikompilasi (tanpa subjudul atau pembagian bagian), 3–8 kalimat atau daftar pendek bila isinya berupa butir:

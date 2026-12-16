@@ -7,7 +7,7 @@
  const sb=(l,p)=>`<button class="sbr" data-hal="${p}" title="Buka halaman ini di laporan">${l}, hlm. ${p-1}</button>`;
  /* ---------- material ---------- */
  const C={steel:'#c3ccd6',vessel:'#e4e9ee',ins:'#d7dde3',furn:'#c8692e',refr:'#8c4a26',stack:'#8b949e',blue:'#2f6da8',green:'#4f9e5d',tank:'#eef1f4',conc:'#a9aeb4',bldg:'#dfe3e8',roof:'#6f7a86',glass:'#3c5a78',hull:'#a63d34',rack:'#5c6b7b',ct:'#b8c9d6',flare:'#7b8794',yel:'#e8b931',rail:'#e0b23a',dark:'#3a434d',pipeG:'#d9b43c',pipeB:'#5b9fd1',pipeW:'#cfd6dd'};
- const ZC={'Z-1':'#f7b52a','Z-2':'#f37021','Z-3':'#24a3dd','Z-4':'#8bd66a','Z-5':'#2fa84f','Z-6':'#18b6c9','Z-7':'#a78bfa','Z-8':'#e5e7eb'};
+ const ZC={'Z-1':'#f59e0b','Z-2':'#f37021','Z-3':'#24a3dd','Z-4':'#8bd66a','Z-5':'#3dbe8b','Z-6':'#18b6c9','Z-7':'#a78bfa','Z-8':'#e5e7eb'};
  /* ---------- geometri: bidang {p,n,cen,c,o,d} (d=1: detail, hanya saat dekat) ---------- */
  const F=[],OBJ=[];let DL=0,SM=0;
  const add=(pts,col,ctr,o)=>{const a=pts[0],b=pts[1],c=pts[2];let n=[(b[1]-a[1])*(c[2]-a[2])-(b[2]-a[2])*(c[1]-a[1]),(b[2]-a[2])*(c[0]-a[0])-(b[0]-a[0])*(c[2]-a[2]),(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])];
@@ -72,13 +72,13 @@
   [[8.8,.5,C.pipeG],[9.7,.4,C.pipeW],[10.6,.6,C.pipeB],[11.6,.35,C.green]].forEach(([z,r,c])=>hcyl(o,60,8.4+r,z,116,r,c,'x',8));det(()=>[[9,.35,C.pipeW],[10.3,.45,C.pipeG],[11.5,.3,C.blue]].forEach(([z,r,c])=>hcyl(o,60,4.4+r,z,116,r,c,'x',8)))},[60,10,10],60);
  /* ---------- jalur aliran (Gambar 6.1) ---------- */
  const L=[
-  {k:'gas',n:'Gas bumi',c:'#f7b52a',p:[[-24,1.5,0],[-11,1.5,0],[-11,4,0],[5.5,4,0],[5.5,9,0],[10.5,9,0],[10.5,6,0],[17,6,0]]},
+  {k:'gas',n:'Gas bumi',c:'#f59e0b',p:[[-24,1.5,0],[-11,1.5,0],[-11,4,0],[5.5,4,0],[5.5,9,0],[10.5,9,0],[10.5,6,0],[17,6,0]]},
   {k:'syn',n:'Syngas H₂, CO, CO₂',c:'#5cc8ff',p:[[39,8,0],[43,8,0],[49,12,0],[49,6,0],[62,6,0],[62,4,-1],[74,4,-1],[74,6,0],[76.4,6,0]]},
   {k:'o2',n:'Oksigen dari ASU',c:'#7ee0e6',p:[[47,16,32],[47,16,10],[46,16,10],[46,21,3.2]]},
   {k:'mtc',n:'Metanol mentah',c:'#8bd66a',p:[[80,2,-3.6],[80,7.5,-9],[86,4,-6],[88,4,-2],[90,3,-2]]},
   {k:'rec',n:'Recycle syngas',c:'#5cc8ff',d:true,p:[[90,12,0],[90,16,4],[72,16,4],[72,7,0]]},
-  {k:'mtp',n:'Metanol ke tangki & kapal',c:'#2fa84f',p:[[92,3,0],[98.6,3,0],[103.5,2,0],[109,2,0],[115.2,6,0],[124,6,0],[124,2,-12],[125,2,-12],[157,2,-5],[166,2,-2],[204,2,-2],[204,10,-8],[204,10,-12]]},
-  {k:'prg',n:'Purge gas & light ends → bahan bakar reformer',c:'#e5484d',p:[[101,37,0],[101,40,14],[24,40,14],[24,15,6]]},
+  {k:'mtp',n:'Metanol ke tangki & kapal',c:'#3dbe8b',p:[[92,3,0],[98.6,3,0],[103.5,2,0],[109,2,0],[115.2,6,0],[124,6,0],[124,2,-12],[125,2,-12],[157,2,-5],[166,2,-2],[204,2,-2],[204,10,-8],[204,10,-12]]},
+  {k:'prg',n:'Purge gas & light ends → bahan bakar reformer',c:'#f87171',p:[[101,37,0],[101,40,14],[24,40,14],[24,15,6]]},
   {k:'co2',n:'Opsi: CO₂ dari amonia PIM',c:'#6f9cff',d:true,opsi:true,p:[[64,1,-24],[64,9,-24],[64,9,6],[66,6,0]]}];
  /* ---------- bayangan: kulit cembung per kelompok bidang diproyeksikan ke tanah searah cahaya ---------- */
  const LD=(()=>{const v=[-.42,.78,-.46],m=Math.hypot(...v);return v.map(x=>x/m)})();

@@ -12,7 +12,7 @@
    PICTURE: molekul metanol, peta Indonesia 3D, pabrik low-poly, heat map risiko.
    COLOUR+TYPE: navy sampul laporan + hijau/kuning/oranye/biru Pupuk Indonesia; Poppins + Fira Sans.
    LAYOUT: tab sticky, satu modul per layar, kartu angka besar, panel kendali kiri/hasil kanan. */
-:root{color-scheme:dark;--bg:#0a1a3c;--bg2:#1e386b;--card:#13295a;--card2:#1b3a76;--line:rgba(255,255,255,.12);--ink:#eef3fb;--mute:#aebdd8;--g:#2fa84f;--y:#f7b52a;--o:#f37021;--s:#24a3dd;--r:#e5484d;--navy:#1e386b;--brand:linear-gradient(90deg,#24a3dd,#2fa84f 35%,#f7b52a 68%,#f37021);--hf:'Poppins',system-ui,sans-serif;--bf:'Fira Sans',system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0f1b2d;--bg2:#1d3150;--card:#16263d;--card2:#1d3150;--line:#26384f;--ink:#f1f5f9;--mute:#b8c4d6;--g:#3dbe8b;--y:#f59e0b;--o:#f37021;--s:#38a9e0;--r:#f87171;--pos:#4ade80;--neg:#f87171;--navy:#132338;--brand:linear-gradient(90deg,#3dbe8b,#3dbe8b 55%,#f59e0b);--hf:'Poppins',system-ui,sans-serif;--bf:'Fira Sans',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bf);overflow-x:clip}
 h1,h2,h3,h4{font-family:var(--hf);line-height:1.1;margin:0 0 .4em;text-wrap:balance}
@@ -30,23 +30,23 @@ a{color:var(--s)}button,select,input{font:inherit;color:inherit}
 .view{display:none}.view.act{display:block}
 .note{font-size:13px;color:var(--mute);border-left:3px solid var(--y);padding-left:10px}
 .pb{position:relative;isolation:isolate;min-height:260px;display:flex;align-items:flex-end;background:#0b2a5b var(--img) var(--pos,center)/cover no-repeat}
-.pb::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,18,42,.95) 0,rgba(4,18,42,.78) 45%,rgba(4,18,42,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)}
+.pb::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,17,30,.95) 0,rgba(9,17,30,.78) 45%,rgba(9,17,30,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)}
 .pb .band{width:100%;padding-top:56px;padding-bottom:26px}.pb h2{font-size:clamp(26px,3.6vw,44px);max-width:22ch}.pb p{max-width:64ch;color:#d5e0f2;margin:0}
 .eye{display:inline-block;font:600 13px var(--hf);color:#2a1b00;background:var(--y);padding:3px 10px;border-radius:6px;margin-bottom:10px}
 .card{box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06);background:linear-gradient(180deg,#123569,#0f2f63)}
 
 /* ===== TEMA PUPUK INDONESIA: navy korporat + molekul biru-hijau-kuning-oranye ===== */
-body{background:radial-gradient(1200px 700px at 110% -10%,rgba(36,163,221,.16),transparent 60%),radial-gradient(900px 600px at -10% 40%,rgba(47,168,79,.12),transparent 60%),radial-gradient(800px 600px at 60% 120%,rgba(243,112,33,.10),transparent 60%),var(--bg);background-attachment:fixed}
-.nav{background:rgba(10,26,60,.9)!important;border-bottom:0!important}
+body{background:radial-gradient(1200px 700px at 110% -10%,rgba(61,190,139,.10),transparent 60%),radial-gradient(800px 600px at 60% 120%,rgba(245,158,11,.06),transparent 60%),var(--bg);background-attachment:fixed}
+.nav{background:rgba(15,27,45,.9)!important;border-bottom:0!important}
 .nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--brand)}
 .nav .brandb{display:flex;align-items:center;gap:10px;margin-right:14px}.nav .brandb img{height:34px;width:auto;display:block}.nav .brandb span{font:600 12px var(--hf);color:var(--mute);border-left:1px solid var(--line);padding-left:10px;white-space:nowrap}
-.nav a.act{background:linear-gradient(135deg,#f7b52a,#f37021)!important;color:#2a1300!important}
+.nav a.act{background:var(--g)!important;color:#06231a!important}
 .btn.pri{background:linear-gradient(135deg,#0a9a48,#5cb848);border-color:transparent;color:#fff}
 .btn.pri:hover{filter:brightness(1.08)}
 .btn.on{background:var(--s);border-color:var(--s)}
-.eye{background:var(--brand)!important;color:#0a1a3c!important}
-.card{border-color:rgba(255,255,255,.1)!important;background:linear-gradient(180deg,#183466,#13295a)!important;position:relative}
-.pb::before{background:linear-gradient(90deg,rgba(10,26,60,.96) 0,rgba(30,56,107,.82) 45%,rgba(10,26,60,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)!important}
+.eye{background:var(--brand)!important;color:#0f1b2d!important}
+.card{border-color:rgba(255,255,255,.1)!important;background:linear-gradient(180deg,#1d3150,#16263d)!important;position:relative}
+.pb::before{background:linear-gradient(90deg,rgba(15,27,45,.96) 0,rgba(29,49,80,.82) 45%,rgba(15,27,45,.25) 100%),linear-gradient(0deg,var(--bg) 0,transparent 40%)!important}
 .pb .band::after{content:'';display:block;width:120px;height:4px;border-radius:2px;background:var(--brand);margin-top:14px}
 h2{letter-spacing:-.01em}
 @media(max-width:700px){.nav .brandb span{display:none}.nav .brandb img{height:28px}}
@@ -55,7 +55,7 @@ h2{letter-spacing:-.01em}
 </head>
 <body>
 <style>
-.nav{position:sticky;top:0;z-index:50;background:rgba(7,26,58,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(19,35,56,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .in{display:flex;gap:6px;align-items:center;max-width:1320px;margin:0 auto;padding:8px max(4vw,14px);overflow-x:auto;scrollbar-width:none}
 .nav b{flex:none;font-family:var(--hf);white-space:nowrap;margin-right:10px;font-size:15px}.nav b i{color:var(--g);font-style:normal}
 .nav a{flex:none;text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:9px;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
