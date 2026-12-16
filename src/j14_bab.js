@@ -302,6 +302,38 @@
    const r=g.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-6)+'px'};
   ['mouseover','focusin','click'].forEach(n=>document.addEventListener(n,buka));addEventListener('scroll',()=>tip.hidden=true,{passive:true})}
 
+ /* ---------- Bab 4: pohon produk metanol (Gambar 4.1 dan 4.2 V55) ---------- */
+ const KEL4={p:['Terkait pupuk PI','#2fa577'],e:['Bahan bakar dan energi','#2492cf'],k:['Kimia lain dan petrokimia','#7f8db0']};
+ const POH4=[
+  {n:'Formaldehida',g:'p',m:'±1,15 t/t',r:'Oksidasi metanol',but:'±1,15 t per ton formaldehida 100% (±0,43 t per ton formalin 37%)',l:'Resin UF dan MF, UFC-85, ureaform (pupuk lepas lambat), heksamin',a:'Perekat kayu lapis/MDF, aditif granulasi urea, pupuk lepas lambat',pi:'Urea (UF, UFC, ureaform); amonia (heksamin)',rel:'Tinggi',d:'Kayu lapis & MDF',ik:'M9 3h6M10 3v6L5 19a1.5 1.5 0 0 0 1.4 2h11.2A1.5 1.5 0 0 0 19 19L14 9V3M7.5 15h9',x:330,y:85,mx:56,my:80},
+  {n:'Metilamina',g:'p',m:'±1,4 t/t DMA',r:'Metanol + amonia, menghasilkan MMA/DMA/TMA',but:'±1,4 t metanol + ±0,4 t amonia per ton DMA',l:'DMF, DMAc, kolin klorida, garam herbisida',a:'Pelarut serat dan kulit sintetis, aditif pakan, agrokimia',pi:'Amonia',rel:'Sedang',d:'Agrokimia',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5',x:298,y:208,mx:50,my:180},
+  {n:'FAME/biodiesel',g:'e',m:'±0,10–0,11 t/t',r:'Transesterifikasi',but:'±0,10–0,11 t per ton FAME',l:'Gliserin (produk samping), lalu oleokimia',a:'Bahan bakar B40/B50',pi:'',rel:'Sangat tinggi',d:'Biodiesel B40/B50',ik:'M5 19c0-9 5-14 15-14 0 10-5 15-12 14M5 21c1-5 4-9 9-11',x:300,y:345,mx:56,my:280},
+  {n:'Asam asetat',g:'k',m:'±0,54 t/t',r:'Karbonilasi metanol',but:'±0,54 t per ton',l:'VAM, ester asetat, PTA',a:'Cat, perekat, tekstil/PET',pi:'CO dari gas sintesis',rel:'Sedang',d:'Tekstil & PET',ik:'M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4',x:296,y:465,mx:60,my:380},
+  {n:'MTBE',g:'e',m:'±0,36 t/t',r:'',but:'±0,36 t per ton',l:'Tanpa turunan lanjutan',a:'Peningkat oktan bensin',pi:'',rel:'Sedang',d:'Bensin',ik:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11',x:670,y:85,mx:304,my:80},
+  {n:'DME',g:'e',m:'±1,4 t/t',r:'Dehidrasi metanol',but:'±1,4 t per ton',l:'Tanpa turunan lanjutan',a:'Substitusi LPG, propelan',pi:'',rel:'Sedang',d:'Pengganti LPG',ik:'M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2.5-5 0 2 1 3 2 3 1.500-2 2-5 1.500-9',x:702,y:208,mx:310,my:180},
+  {n:'Bahan bakar langsung',s:'BBM langsung',g:'e',m:'1 t/t',r:'',but:'1 t per ton',l:'Bunker kapal, campuran bensin',a:'Pelayaran, transportasi',pi:'',rel:'Sedang',d:'Bunker kapal',ik:'M13 3L5 14h6l-1 7 8-11h-6z',x:700,y:345,mx:304,my:280},
+  {n:'MTO/MTP',g:'k',m:'±2,6–3,0 t/t olefin',r:'Metanol menjadi olefin',but:'±2,6–3,0 t metanol per ton olefin',l:'Etilena, propilena, lalu PE/PP',a:'Plastik',pi:'',rel:'Rendah',d:'Plastik PE/PP',ik:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',x:704,y:465,mx:300,my:380}];
+ function pohon4(hp){
+  const cx=hp?180:500,W=hp?360:1000,H=hp?560:630,by=hp?470:455,mt=hp?500:525,R=hp?25:29;let c='',n='';
+  const batang=hp?`M140 558C168 535 162 490 166 410L194 410C198 490 192 535 220 558Z`:`M440 626C482 600 470 520 478 425L522 425C530 520 518 600 560 626Z`;
+  c+=`<path d="${batang}" class="kayu"/><path d="M${cx} ${hp?420:440}V${hp?300:118}" class="dahan" stroke-width="${hp?16:18}"/>`;
+  POH4.forEach((p,i)=>{const x=hp?p.mx:p.x,y=hp?p.my:p.y,k=x<cx?1:-1,j=i%4,s=hp?(j===3?435:440):[400,425,445,462][j],c2=[[55,300],[74,330],[60,425],[60,468]][j],
+    lk=hp?(j===3?`${cx-k*40} ${s} ${x+k*50} ${y+12}`:`${cx-k*4} ${Math.min(s-60,y+70)} ${x+k*50} ${y+40}`):`${cx-k*100} ${s} ${x+k*c2[0]} ${c2[1]}`;
+   const dx=cx-k*(hp?52:58),dy=[70,145,220,295][j];
+   n+=`<g class="ph4" data-ph="${i}" role="button" tabindex="0" aria-label="${p.n}: lihat rincian" aria-pressed="${!i}" style="--c:${KEL4[p.g][1]}">`
+    +`<path d="M${cx} ${s}C${lk} ${x} ${y}" class="dahan" stroke-width="${hp?9:11}"/>`
+    +(hp?'':`<path d="M${cx} ${dy+50}Q${cx-k*8} ${dy+14} ${dx} ${dy}" class="dahan" stroke-width="6"/><circle cx="${dx}" cy="${dy}" r="13" class="daun"/><text x="${dx}" y="${dy+29}" text-anchor="middle" class="ph-d">${p.d}</text>`)
+    +(p.pi?`<circle cx="${x}" cy="${y}" r="${R+5}" fill="none" stroke="#ffc24d" stroke-width="2.5"/>`:'')
+    +`<circle cx="${x}" cy="${y}" r="${R}" class="buah"/><path d="${p.ik}" transform="translate(${x-13} ${y-13}) scale(1.08)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>`
+    +(hp?`<text x="${x}" y="${y+R+20}" text-anchor="middle" class="ph-n">${p.s||p.n}</text>`
+      :`<rect x="${k>0?x-250:x+30}" y="${y-30}" width="220" height="60" fill="transparent"/><text x="${x-k*44}" y="${y-2}" text-anchor="${k>0?'end':'start'}" class="ph-n">${p.n}</text><text x="${x-k*44}" y="${y+19}" text-anchor="${k>0?'end':'start'}" class="ph-m">Metanol ${p.m}</text>`)+'</g>'});
+  return `<svg viewBox="0 ${hp?40:38} ${W} ${H-(hp?40:38)}" class="poh4 ${hp?'hp':'dk'}" role="group" aria-label="Pohon produk metanol: delapan turunan langsung">${c}${n}<circle cx="${cx}" cy="${mt}" r="${hp?38:46}" fill="#177565" stroke="#e9f3ff" stroke-width="3"/><text x="${cx}" y="${mt+1}" text-anchor="middle" class="ph-n" style="font-size:${hp?14:17}px">METANOL</text><text x="${cx}" y="${mt+19}" text-anchor="middle" class="ph-m" style="fill:#d7f5ea">CH₃OH</text></svg>`}
+ const rinci4=i=>{const p=POH4[i],b=(l,v)=>v?`<div><dt>${l}</dt><dd>${v}</dd></div>`:'';
+  return `<h4><i style="background:${KEL4[p.g][1]}"></i>${p.n}<small>${KEL4[p.g][0]}</small></h4><dl>${b('Cara dibuat',p.r)}${b('Kebutuhan metanol',p.but)}${b('Turunan lanjutan',p.l)}${b('Aplikasi akhir',p.a)}${b('Bahan pendamping dari PI',p.pi||'Tidak ada')}${b('Relevansi di Indonesia',p.rel)}</dl>`};
+ {const pilih=e=>{const g=e.target.closest&&e.target.closest('[data-ph]');if(!g)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}
+   const i=g.dataset.ph;document.querySelectorAll('[data-ph]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.ph===i));document.getElementById('rinci4').innerHTML=rinci4(+i)};
+  document.addEventListener('click',pilih);document.addEventListener('keydown',pilih)}
+
  /* ======================= BAB 4 · ANALISIS PASAR ======================= */
  halaman(4,{eye:'Bab 4 · Analisis Pasar',img:'img/kapal.webp',pos:'center 55%',
   judul:'Gantikan impor dulu, siapkan ekspor setelah 2035',
@@ -313,6 +345,13 @@
     <h4 style="margin:20px 0 8px">Potensi pasar metanol bagi PIM (juta ton/tahun)</h4>
     ${peta4([2031,2035,2040,2045,2051,2056],[['Indonesia · ruang bersih setelah pesaing',1.61,.45,0,0,.31,.65],['India · impor',4.06,4.57,4.92,5.3,5.8,6.25],['Korea Selatan · impor',2.29,2.43,2.53,2.62,2.74,2.85],['Asia Tenggara lain · impor',.74,.85,.91,.98,1.07,1.16]],7,n=>k4(n),'Pasar',[['PIM terjual di dalam negeri (P50)',.9,.75,.65,.69,.77,.83],['PIM perlu diekspor (P50)',0,.15,.25,.21,.13,.07]])}
     <p class="mute" style="font-size:13px;margin:8px 0 0">Empat baris pertama memakai skenario Dasar; dua baris PIM adalah hasil simulasi. Saat ruang bersih nol, PIM tetap menjual di dalam negeri karena simulasi membagi pasar menurut porsi kapasitas tiap produsen.</p>${src('Gambar 4.9',44)} ${src('Tabel 4.10',42)}`},
+  {id:'b4-pohon',no:'4.2',judul:'Pohon produk metanol',pendek:'Pohon produk',
+   lead:'Metanol diolah menjadi delapan turunan langsung. Ketuk salah satu cabang untuk melihat kebutuhan metanol, produk lanjutan, dan kaitannya dengan produk Pupuk Indonesia.',
+   isi:`<div class="cd pohw">${pohon4(0)}${pohon4(1)}
+     <p class="leg4">${Object.values(KEL4).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}<span><i style="background:none;border:2px solid #ffc24d"></i>Memakai bahan pendamping dari PI</span></p>
+     <div id="rinci4" class="rinci4" aria-live="polite">${rinci4(0)}</div></div>
+    ${src('Gambar 4.2',32)} ${src('Gambar 4.1',30)}
+    <div class="g2" style="margin-top:12px">${info('Penyerap utama di Indonesia','Biodiesel dan formaldehida. Kebutuhan pasar untuk enam cabang lain belum dikuantifikasi dalam studi ini.')}${info('Nilai tambah bagi PI','Resin dan aditif urea-formaldehida, heksamin, dan metilamina sekaligus memakai urea atau amonia PI. Integrasi hilir menjadi penyangga permintaan, bukan dasar kelayakan proyek.')}</div>`},
   {id:'b4-proyeksi',no:'4.4–4.5',judul:'Proyeksi permintaan 2025–2056',pendek:'Proyeksi permintaan',
    lead:'Permintaan dihitung dari pendorongnya: biodiesel (FAME) ditambah penggunaan lain seperti resin, formaldehida, dan pelarut. Tiga skenario dipakai karena arah kebijakan jangka panjang belum pasti.',
    isi:`<div class="g2"><div class="cd"><h4>Permintaan per wilayah (juta ton/tahun)</h4>
