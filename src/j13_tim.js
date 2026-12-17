@@ -13,13 +13,12 @@
   ['Dhio Novansyah, S.M.','Dhio Novansyah',['Project Financing','Commodity Trading'],'PT Bank Mandiri (Persero) Tbk','International ICT Business Management','Telkom University','#3dbb5c'],
   ['Ella Fitria Amanda, S.Ds','Ella Fitria',['Product Development'],'Perum Peruri','Desain Produk','Institut Teknologi Sepuluh Nopember (ITS)','#f7a531']
  ];
+ // simbol unsur: dua huruf dari nama panggilan ('M. Averilljo' -> 'Av')
+ const sim=t=>t[1].replace(/^M\. /,'').slice(0,2),no2=i=>String(i+1).padStart(2,'0');
  const gab=a=>a.length<3?a.join(' & '):a.slice(0,-1).join(', ')+', & '+a[a.length-1];
  const tr=$('#timTr'),vp=$('#timVp');if(!tr)return;
  const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${gab(bid)}. ${inst}. Ketuk untuk memperbesar profil.">
-  <div class="tk-ph"><div class="tk-in">
-   <div class="tk-f"><img src="img/tim/${String(i+1).padStart(2,'0')}.webp" alt="" width="420" height="840" draggable="false"></div>
-   <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${gab(bid)}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
-  </div></div>
+  <div class="tk-f"><img src="img/tim/${no2(i)}.webp" alt="" width="420" height="840" draggable="false"><span class="un" aria-hidden="true"><small>${i+1}</small>${sim(T[i])}</span></div>
   <div class="tk-cap"><b>${nama}</b><span class="bd">${gab(bid)}</span><span class="in">${inst}</span></div></button>`;
  // tiga salinan: tengah asli, kiri-kanan klon, supaya putaran tidak pernah habis
  tr.innerHTML=[1,0,1].map(k=>T.map((t,i)=>kartu(t,i,k)).join('')).join('');
@@ -29,7 +28,6 @@
  const rapi=()=>{if(!set)return 0;const x0=x;while(x<=-2*set)x+=set;while(x>-set)x-=set;const d=x-x0;if(d)rodaAwal+=d;if(d&&tween){tween.a+=d;tween.b+=d}if(d&&drag)drag.x0+=d;return d};
  const keKartu=(p,arah)=>arah<-12?Math.floor(p/lebar)*lebar:arah>12?Math.ceil(p/lebar)*lebar:Math.round(p/lebar)*lebar;
  const pasang=()=>{tr.style.transform=`translate3d(${x}px,0,0)`};
- const adaTerbuka=()=>!!tr.querySelector('.tk.on');
  const step=t=>{const dt=Math.min(64,t-(lastT||t));lastT=t;
   if(tween){const k=Math.min(1,(t-tween.t0)/(tween.d||420)),e=1-Math.pow(1-k,3);x=tween.a+(tween.b-tween.a)*e;if(k>=1)tween=null}
   else if(jalan&&!hover&&!drag&&!rodaT&&t>tahan&&zm.hidden&&terlihat)x-=dt*.035;
@@ -60,13 +58,23 @@
 
  /* ---------- kartu membesar saat disentuh ---------- */
  const zm=document.createElement('div');zm.className='tz-ov';zm.hidden=true;zm.setAttribute('role','dialog');zm.setAttribute('aria-modal','true');zm.setAttribute('aria-label','Profil anggota');
- zm.innerHTML=`<div class="tz-bg" data-x></div><article class="tz-card"><button class="tz-x" data-x aria-label="Tutup">✕</button><div class="tz-ph"><img alt=""></div><div class="tz-tx"><span class="tz-no"></span><h3></h3><p class="tz-bd"></p><dl><div><dt>Instansi</dt><dd class="tz-in"></dd></div><div><dt>Pendidikan</dt><dd class="tz-ed"></dd></div></dl><div class="tz-nv"><button class="btn" data-z="-1" aria-label="Anggota sebelumnya">‹ Sebelumnya</button><button class="btn" data-z="1" aria-label="Anggota berikutnya">Berikutnya ›</button></div></div></article>`;
+ zm.innerHTML=`<div class="tz-bg" data-x></div><article class="tz-card"><button class="tz-x" data-x aria-label="Tutup">✕</button>
+  <div class="tz-ph"><img alt=""><div class="tz-nv"><button data-z="-1" aria-label="Anggota sebelumnya">‹</button><button data-z="1" aria-label="Anggota berikutnya">›</button></div></div>
+  <div class="tz-tx"><h3></h3><div class="tz-mol"><span class="un" aria-hidden="true"></span><svg aria-hidden="true"></svg><ul aria-label="Bidang keahlian"></ul></div>
+  <dl><div><dt>Instansi</dt><dd class="tz-in"></dd></div><div><dt>Pendidikan</dt><dd class="tz-ed"></dd></div></dl>
+  <div class="tz-tb" role="group" aria-label="Pilih anggota">${T.map((t,i)=>`<button data-i="${i}" style="--c:${t[6]}" aria-label="${t[0]}"><small>${i+1}</small>${sim(t)}</button>`).join('')}</div></div></article>`;
  document.body.appendChild(zm);
  const zc=zm.querySelector('.tz-card');let zi=0,asal=null;
  const isi=i=>{zi=(i+T.length)%T.length;const[nama,,bid,inst,jur,univ,c]=T[zi];zc.style.setProperty('--c',c);
-  zm.querySelector('img').src=`img/tim/${String(zi+1).padStart(2,'0')}.webp`;zm.querySelector('img').alt='Foto '+nama;
-  zm.querySelector('.tz-no').textContent=`Anggota ${zi+1} dari ${T.length}`;zm.querySelector('h3').textContent=nama;
-  zm.querySelector('.tz-bd').textContent=gab(bid);zm.querySelector('.tz-in').textContent=inst;zm.querySelector('.tz-ed').innerHTML=`${jur}<br><span class="mute">${univ}</span>`};
+  zm.querySelector('img').src=`img/tim/${no2(zi)}.webp`;zm.querySelector('img').alt='Foto '+nama;
+  zm.querySelector('h3').textContent=nama;
+  zm.querySelector('.tz-mol .un').innerHTML=`<small>${zi+1}</small>${sim(T[zi])}`;
+  // ikatan molekul: satu garis dari simbol ke tiap bidang keahlian
+  const R=52,h=Math.max(104,bid.length*R),y0=(h-bid.length*R)/2,g=zm.querySelector('.tz-mol svg');g.setAttribute('viewBox',`0 0 56 ${h}`);g.style.height=h+'px';
+  g.innerHTML=bid.map((b,k)=>{const y=y0+(k+.5)*R;return `<path pathLength="1" d="M0 ${h/2}L46 ${y}"/><circle cx="46" cy="${y}" r="8"/>`}).join('');
+  zm.querySelector('.tz-mol ul').innerHTML=bid.map(b=>`<li>${b}</li>`).join('');
+  zm.querySelector('.tz-in').textContent=inst;zm.querySelector('.tz-ed').innerHTML=`${jur}<span>${univ}</span>`;
+  zm.querySelectorAll('.tz-tb button').forEach((b,k)=>k===zi?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))};
  function buka(i,k){isi(i);asal=k;zm.hidden=false;document.body.style.overflow='hidden';
   // animasi: kartu tumbuh dari posisi foto yang disentuh
   if(k&&!diam&&zc.animate){const a=k.getBoundingClientRect(),b=zc.getBoundingClientRect();
@@ -74,7 +82,7 @@
   zm.querySelector('.tz-bg').animate&&zm.querySelector('.tz-bg').animate([{opacity:0},{opacity:1}],{duration:300});
   zm.querySelector('.tz-x').focus()}
  const tutup=()=>{if(zm.hidden)return;zm.hidden=true;document.body.style.overflow='';if(asal)asal.focus({preventScroll:true})};
- zm.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return tutup();const z=e.target.closest('[data-z]');if(z){isi(zi+ +z.dataset.z);zc.animate&&!diam&&zc.animate([{opacity:.3,transform:`translateX(${z.dataset.z*24}px)`},{opacity:1,transform:'none'}],{duration:260})}});
+ zm.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return tutup();const u=e.target.closest('[data-i]');if(u)return isi(+u.dataset.i);const z=e.target.closest('[data-z]');if(z){isi(zi+ +z.dataset.z);zc.animate&&!diam&&zc.animate([{opacity:.3,transform:`translateX(${z.dataset.z*24}px)`},{opacity:1,transform:'none'}],{duration:260})}});
  document.addEventListener('keydown',e=>{if(zm.hidden)return;if(e.key==='Escape')tutup();if(e.key==='ArrowRight')isi(zi+1);if(e.key==='ArrowLeft')isi(zi-1)});
  let zx=null;zc.addEventListener('touchstart',e=>{zx=e.touches[0].clientX},{passive:true});zc.addEventListener('touchend',e=>{if(zx==null)return;const d=e.changedTouches[0].clientX-zx;zx=null;if(Math.abs(d)>50)isi(zi+(d<0?1:-1))});
  if(matchMedia('(pointer:fine)').matches){vp.addEventListener('pointerenter',()=>hover=true);vp.addEventListener('pointerleave',()=>hover=false)}
