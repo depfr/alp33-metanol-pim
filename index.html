@@ -174,38 +174,20 @@ h2{letter-spacing:-.01em}
 <!-- ================= VIDEO PROFIL ================= -->
 <style>
 .vp{scroll-margin-top:70px;padding-bottom:0!important}
-.vp-in{--ink:#f1f5f9;--mute:#b8c4d6;display:grid;grid-template-columns:minmax(0,1fr) 326px;background:#0b1526;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(16,36,59,.22)}
-.vp-v{position:relative;aspect-ratio:16/9;background:#050812;align-self:center}
+/* lebar mengikuti tinggi layar supaya judul, video, dan tombol kontrolnya muat sekaligus */
+@media(min-width:800px){.vp>.secH,.vp-in{width:min(100%,max(640px,(100vh - 196px)*16/9));margin-left:auto;margin-right:auto}}
+.vp-in{background:#050812;border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(16,36,59,.22)}
+.vp-v{position:relative;aspect-ratio:16/9;background:#050812}
 .vp-v video{display:block;width:100%;height:100%;background:#050812}
 .vp-play{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center}
 .vp-play[hidden]{display:none}
 .vp-play i{width:84px;height:84px;border-radius:50%;background:var(--aksi);display:grid;place-items:center;transition:transform .25s}
 .vp-play i::before{content:"";margin-left:7px;border:solid transparent;border-width:17px 0 17px 27px;border-left-color:#fff}
 .vp-play:hover i{transform:scale(1.07)}.vp-play:focus-visible{outline-offset:-5px}
-.vp ol{list-style:none;margin:0;padding:8px 0;display:flex;flex-direction:column;justify-content:center;border-left:1px solid #26384f}
-.vp li{display:flex;align-items:stretch}
-.vp-m{flex:1;display:flex;gap:12px;align-items:center;min-height:46px;padding:6px 8px 6px 16px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-size:15px;line-height:1.25}
-.vp-m time{flex:none;width:34px;color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums}
-.vp li a{flex:none;display:flex;align-items:center;padding:0 16px 0 8px;font:600 12.5px var(--hf);color:#7cc0ff;text-decoration:none}.vp li a:hover{text-decoration:underline}
-.vp-m:hover{background:rgba(255,255,255,.06)}.vp li.on{background:rgba(56,169,224,.16)}.vp li.on .vp-m{font-weight:600}.vp li.on time{color:#7cc0ff}
-.vp :is(.vp-m,li a):focus-visible{outline-offset:-3px}
-@media(max-width:1060px){.vp-in{grid-template-columns:1fr}.vp ol{border-left:0;border-top:1px solid #26384f;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}}
-@media(max-width:620px){.vp ol{display:flex}.vp-play i{width:64px;height:64px}.vp-play i::before{margin-left:5px;border-width:13px 0 13px 21px}.vp-in{border-radius:14px}}
+@media(max-width:620px){.vp-play i{width:64px;height:64px}.vp-play i::before{margin-left:5px;border-width:13px 0 13px 21px}.vp-in{border-radius:14px}}
 </style>
-<div class="band vp" id="video"><div class="secH"><h2>Studi ini dalam dua menit</h2><p>Dari impor metanol sampai pertanyaan yang harus dijawab. Pilih bagian untuk langsung ke sana.</p></div>
-<div class="vp-in"><div class="vp-v"><video id="vpVid" preload="none" playsinline poster="img/video-profil.webp" aria-label="Video profil studi kelayakan pabrik metanol, dengan subtitle bahasa Indonesia"><source src="img/video-profil.mp4" type="video/mp4"></video><button class="vp-play" id="vpPlay" aria-label="Putar video profil, 2 menit 2 detik"><i></i></button></div>
-<ol id="vpList" aria-label="Bagian video">
-<li><button class="vp-m" data-t="0"><time>0:00</time><span>Masih bergantung pada impor</span></button></li>
-<li><button class="vp-m" data-t="9.5"><time>0:09</time><span>Kebutuhan dan nilai impor</span></button><a href="#bab-1" data-go="bab-1" aria-label="Buka Bab 1: lanjutan dari Kebutuhan dan nilai impor">Bab 1</a></li>
-<li><button class="vp-m" data-t="27"><time>0:27</time><span>Gas Tangkulo milik siapa</span></button><a href="#bab-5" data-go="bab-5" aria-label="Buka Bab 5: lanjutan dari Gas Tangkulo milik siapa">Bab 5</a></li>
-<li><button class="vp-m" data-t="41.5"><time>0:41</time><span>Pasar yang bisa sesak</span></button><a href="#bab-4" data-go="bab-4" aria-label="Buka Bab 4: lanjutan dari Pasar yang bisa sesak">Bab 4</a></li>
-<li><button class="vp-m" data-t="53.4"><time>0:53</time><span>Produk: metanol grade AA</span></button><a href="#bab-4" data-go="bab-4" aria-label="Buka Bab 4: lanjutan dari Produk: metanol grade AA">Bab 4</a></li>
-<li><button class="vp-m" data-t="61"><time>1:01</time><span>Teknologi dan investasi</span></button><a href="#bab-6" data-go="bab-6" aria-label="Buka Bab 6: lanjutan dari Teknologi dan investasi">Bab 6</a></li>
-<li><button class="vp-m" data-t="71"><time>1:11</time><span>20 risiko, 4 skenario</span></button><a href="#bab-12" data-go="bab-12" aria-label="Buka Bab 12: lanjutan dari 20 risiko, 4 skenario">Bab 12</a></li>
-<li><button class="vp-m" data-t="86.6"><time>1:26</time><span>Untung, tetapi tipis</span></button><a href="#bab-11" data-go="bab-11" aria-label="Buka Bab 11: lanjutan dari Untung, tetapi tipis">Bab 11</a></li>
-<li><button class="vp-m" data-t="103"><time>1:43</time><span>Lima syarat</span></button><a href="#bab-13" data-go="bab-13" aria-label="Buka Bab 13: lanjutan dari Lima syarat">Bab 13</a></li>
-<li><button class="vp-m" data-t="112"><time>1:52</time><span>Layak, atau tidak?</span></button><a href="#bab-13" data-go="bab-13" aria-label="Buka Bab 13: lanjutan dari Layak, atau tidak?">Bab 13</a></li>
-</ol></div>
+<div class="band vp" id="video"><div class="secH"><h2>Studi ini dalam dua menit</h2><p>Dari impor metanol sampai pertanyaan yang harus dijawab.</p></div>
+<div class="vp-in"><div class="vp-v"><video id="vpVid" preload="none" playsinline poster="img/video-profil.webp" aria-label="Video profil studi kelayakan pabrik metanol, dengan subtitle bahasa Indonesia"><source src="img/video-profil.mp4" type="video/mp4"></video><button class="vp-play" id="vpPlay" aria-label="Putar video profil, 2 menit 2 detik"><i></i></button></div></div>
 </div>
 <div class="band qband"><q>Dapatkah PI memproduksi metanol <b>secara kompetitif dari gas baru</b>, tanpa mengurangi gas pupuk, di pasar yang berpotensi jenuh setelah 2030?</q><p>Pertanyaan studi kelompok kami. Jawabannya kami uji lewat 13 bab: pasar, pasokan gas, teknologi, lokasi, regulasi, lingkungan, organisasi, keuangan, sampai risiko.</p><p style="margin-top:18px"><button class="btn pri" data-scroll="bab">Telusuri jawabannya</button></p></div>
 <!-- ================= TIM ================= -->
@@ -4486,17 +4468,12 @@ Pertanyaan pengguna: ${q}`;
  els.forEach(e=>io.observe(e));
 })();
 
-/* ===== Beranda: video profil dua menit dan daftar bagiannya ===== */
+/* ===== Beranda: video profil dua menit ===== */
 (()=>{
- const v=$('#vpVid'),p=$('#vpPlay'),L=[...document.querySelectorAll('#vpList li')],h=$('#heroVid');if(!v||!p)return;
- const T=L.map(l=>+l.querySelector('.vp-m').dataset.t);
+ const v=$('#vpVid'),p=$('#vpPlay'),h=$('#heroVid');if(!v||!p)return;
  const mulai=()=>{p.hidden=true;v.controls=true;const r=v.play();if(r)r.catch(()=>{if(v.error){p.hidden=false;v.controls=false}})};
- const ke=t=>{if(v.readyState>0)v.currentTime=t;else v.addEventListener('loadedmetadata',()=>{v.currentTime=t},{once:true});mulai()};
  p.onclick=()=>{mulai();v.focus()};
  $('#vidHero').onclick=()=>{document.getElementById('video').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});mulai()};
- L.forEach((l,i)=>{l.querySelector('.vp-m').onclick=()=>ke(T[i]+.05)});
- const tandai=()=>{let n=-1;if(v.currentTime>0)T.forEach((t,i)=>{if(v.currentTime>=t)n=i});L.forEach((l,i)=>{l.classList.toggle('on',i===n);const b=l.querySelector('.vp-m');if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})};
- v.addEventListener('timeupdate',tandai);v.addEventListener('seeked',tandai);
  // video latar sampul ikut berhenti supaya tidak berebut kerja dengan video ini
  if(h){v.addEventListener('play',()=>h.pause());h.addEventListener('play',()=>{if(!v.paused)h.pause()})}
  // pindah menu: suara tidak boleh tertinggal

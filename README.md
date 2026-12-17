@@ -26,7 +26,7 @@ python3 src/build.py
 
 Model 3D pabrik di Bab 6 memakai `lib/pabrik3d.js` (three.js 0.170, lisensi MIT). Sumbernya `src/3d/pabrik3d.js`; setelah diedit, rakit ulang dengan `src/3d/rakit.sh` dan naikkan angka `?v=` di `src/j17_bim.js`.
 
-Video profil di Beranda: `img/video-profil.mp4`, sampulnya `img/video-profil.webp`, kodenya `src/j20_video.js`. Bila video diganti, sesuaikan detik tiap bagian (`data-t`) di `src/p2_body.html`.
+Video profil di Beranda: `img/video-profil.mp4`, sampulnya `img/video-profil.webp`, kodenya `src/j20_video.js`.
 
 ## Catatan data
 Angka berasal dari Laporan FS V37 (4 Des 2026) dan dek kelompok v1 (7 Des 2026). Angka yang ditandai *ASUMSI* atau *indikatif* (skenario pasar di game, lokasi pesaing, jalur kapal) bersifat ilustratif untuk diskusi.
