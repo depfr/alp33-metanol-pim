@@ -221,6 +221,7 @@ h2{letter-spacing:-.01em}
 .tim-bar .btn{min-width:44px;padding:8px 12px}
 .tim-vp{position:relative;margin-top:16px;overflow:hidden;touch-action:pan-y;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .tim-vp.drag{cursor:grabbing}
+.tk{transition:transform .3s,filter .3s}@media(hover:hover){.tk:hover{transform:scale(1.035);filter:brightness(1.08);z-index:2}}
 .tz-ov{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}.tz-ov[hidden]{display:none}
 .tz-bg{position:absolute;inset:0;background:rgba(9,16,28,.78);backdrop-filter:blur(6px)}
 .un{display:grid;place-content:center;justify-items:center;background:var(--c);color:#0d1c30;font:800 40px/1 var(--hf);letter-spacing:-.02em}.un small{font:700 16px/1.1 var(--hf);letter-spacing:0}
@@ -244,19 +245,28 @@ h2{letter-spacing:-.01em}
 .tz-x{position:absolute;top:14px;right:14px;z-index:2;width:48px;height:48px;border-radius:12px;border:0;background:#e8eef4;color:#10243b;font-size:20px;cursor:pointer}
 @media(max-width:760px){.tz-card{grid-template-columns:1fr}.tz-ph{min-height:0;height:min(38vh,300px)}.tz-ph img{object-position:50% 24%}.tz-tx{padding:20px 18px 18px;gap:18px}.tz-tx h3{padding-right:0}.tz-mol{grid-template-columns:84px 56px minmax(0,1fr)}.tz-mol .un{width:84px;height:84px;font-size:40px}.tz-nv{inset:auto 8px 8px}.tz-nv button{width:44px;height:44px}.tz-mol li{font-size:18px}.tz-tx dd{font-size:19px}.tz-tx dd span{font-size:17px}.tz-tb{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .tim-tr{display:flex;width:max-content;will-change:transform;user-select:none}
-.tk{--w:250px;--h:440px;flex:0 0 var(--w);width:var(--w);padding:0 0 4px;border:0;background:none;text-align:left;color:inherit;cursor:inherit;font:inherit}
-.tk-f{position:relative;height:var(--h);overflow:hidden;background:var(--c)}
-.tk-f img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;-webkit-user-drag:none;pointer-events:none;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
-.tk-f .un{position:absolute;left:0;bottom:0;width:92px;height:92px;transition:width .3s,height .3s}
-@media(hover:hover){.tk:hover img{transform:scale(1.05)}.tk:hover .un{width:112px;height:112px}}
-.tk-cap{display:block;padding:14px 16px 0 0;font-size:17px;line-height:1.35}
-.tk-cap b{display:block;font:700 20px/1.25 var(--hf);color:var(--ink);text-wrap:balance}
-.tk-cap .bd{display:block;font:700 17px/1.3 var(--hf);margin-top:6px}
-.tk-cap .in{display:block;color:var(--ink);margin-top:4px}
+.tk{--w:196px;--h:392px;flex:0 0 var(--w);width:var(--w);padding:0 0 4px;border:0;background:none;text-align:left;color:inherit;cursor:inherit;font:inherit}
+.tk-ph{position:relative;height:var(--h);perspective:1000px}
+.tk-in{position:absolute;inset:0;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.tk.on .tk-in{transform:rotateY(180deg)}
+.tk-f,.tk-b{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.tk-f{border-left:1px solid rgba(255,255,255,.28);background:#0a1530}
+.tk-f img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;-webkit-user-drag:none;pointer-events:none}
+.tk-f::after{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(180deg,transparent,var(--bg))}
+.tk-b{transform:rotateY(180deg);background:linear-gradient(170deg,var(--card2),var(--card));border-left:1px solid rgba(255,255,255,.28);border-top:4px solid var(--c);padding:16px 14px;display:flex;flex-direction:column;justify-content:center;gap:10px;overflow-y:auto;scrollbar-width:thin}
+.tk-b dl{margin:0;display:grid;gap:10px;font-size:13.5px;line-height:1.35}
+.tk-b dt{font:700 10.5px var(--hf);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tk-b dd{margin:2px 0 0}
+.tk-b .bid{color:var(--c);font-weight:600}
+.tk-cap{padding:12px 12px 0 14px;font-size:13px;line-height:1.3}
+.tk-cap b{display:block;position:relative;font:700 15px/1.25 var(--hf);min-height:2.5em}
+.tk-cap b::before{content:"";position:absolute;left:-14px;top:5px;width:8px;height:8px;background:var(--y)}
+.tk-cap .bd{display:block;font:700 12.5px var(--hf);color:var(--c);margin-top:3px}
+.tk-cap .in{display:block;color:var(--mute);margin-top:2px}
 .tk:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
 .tim-ft{max-width:1320px;margin:10px auto 0;padding:0 max(4vw,14px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (max-width:560px){.tk{--w:224px;--h:380px}.tk-cap b{font-size:19px}.tim-vp{-webkit-mask:none;mask:none}}
-@media (prefers-reduced-motion:reduce){.tk-f img,.tk-f .un{transition:none}.tz-mol path{animation:none}}
+@media (max-width:560px){.tk{--w:158px;--h:316px}.tk-cap b{font-size:13.5px}.tk-cap{font-size:12px}.tk-b{padding:12px 10px}.tk-b dl{font-size:12px;gap:7px}.tim-vp{-webkit-mask:none;mask:none}}
+@media (prefers-reduced-motion:reduce){.tk-in{transition:none}.tz-mol path{animation:none}}
 </style>
 <div class="band tim" id="tim">
 <div class="tim-hd"><span class="tim-33" aria-hidden="true">33</span>
@@ -266,7 +276,7 @@ h2{letter-spacing:-.01em}
 <div class="tim-bar"><button class="btn" id="timPrev" aria-label="Anggota sebelumnya">‹</button><button class="btn" id="timPlay" aria-label="Jeda putaran otomatis">❚❚</button><button class="btn" id="timNext" aria-label="Anggota berikutnya">›</button></div>
 </div>
 <div class="tim-vp" id="timVp" role="region" aria-roledescription="carousel" aria-label="Profil anggota tim"><div class="tim-tr" id="timTr"></div></div>
-<div class="tim-ft"><p style="margin:0;font-size:17px">Geser untuk melihat semua anggota. Ketuk kartu untuk membuka profilnya.</p><p class="src">Sumber: Profil Tim Kelompok 33 (ALP PT Pupuk Indonesia × SBM ITB).</p></div>
+<div class="tim-ft"><p class="src">Geser kiri-kanan untuk melihat semua anggota. Ketuk foto untuk memperbesar profil.</p><p class="src">Sumber: Profil Tim Kelompok 33 (ALP PT Pupuk Indonesia × SBM ITB).</p></div>
 </div>
 <!-- ================= DAFTAR BAB ================= -->
 <style>
@@ -1411,7 +1421,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--y)}
    Bagian berfoto, peta, model 3D, dan permainan tetap gelap: "pulau gelap" di bawah memakai warna lama. */
 :root{color-scheme:light;--bg:#F4F6F8;--bg2:#E8EEF4;--card:#FFFFFF;--card2:#E8EEF4;--line:#D5DEE7;--ink:#10243B;--mute:#4F6277;--g:#14804A;--y:#A35F00;--o:#A35F00;--s:#0A63B0;--r:#C2362F;--pos:#14804A;--neg:#C2362F;--navy:#FFFFFF;--aksi:#0A63B0;--brand:linear-gradient(#0A63B0,#0A63B0)}
 :is(.nav a.act,.navbab.act,.btn.pri,.babv .pb .eye){background:var(--aksi)!important;border-color:var(--aksi)!important;color:#fff!important}
-.hero,.pb,.bb2,.jl,.bim-vp,.deckwrap,.gw,.gdst,.gdw,.mapw,.b3vid,.lpc,.mact,.steps{--bg:#0f1b2d;--bg2:#1d3150;--card:#16263d;--card2:#1d3150;--line:#26384f;--ink:#f1f5f9;--mute:#b8c4d6;--g:#3dbe8b;--y:#f59e0b;--o:#f37021;--s:#38a9e0;--r:#f87171;--pos:#4ade80;--neg:#f87171;--navy:#132338;color:#f1f5f9}
+.hero,.pb,.tk-f,.tk-b,.bb2,.jl,.bim-vp,.deckwrap,.gw,.gdst,.gdw,.mapw,.b3vid,.lpc,.mact,.steps{--bg:#0f1b2d;--bg2:#1d3150;--card:#16263d;--card2:#1d3150;--line:#26384f;--ink:#f1f5f9;--mute:#b8c4d6;--g:#3dbe8b;--y:#f59e0b;--o:#f37021;--s:#38a9e0;--r:#f87171;--pos:#4ade80;--neg:#f87171;--navy:#132338;color:#f1f5f9}
 .lgo>span{border:1px solid var(--line)}.cd,.card,.mt-o{box-shadow:0 1px 3px rgba(16,36,59,.08)}
 :is(.hero,.gw,.gdst,.gdw,.mapw,.mact,.deckwrap) .card{background:#16263d;border-color:#26384f}
 .hero h1 em,.hero h1 span,.hero h1 i{background:none!important;color:#7cc0ff!important;-webkit-text-fill-color:#7cc0ff!important}
@@ -3175,7 +3185,10 @@ show(location.hash.slice(1)||'beranda');
  const gab=a=>a.length<3?a.join(' & '):a.slice(0,-1).join(', ')+', & '+a[a.length-1];
  const tr=$('#timTr'),vp=$('#timVp');if(!tr)return;
  const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${gab(bid)}. ${inst}. Ketuk untuk memperbesar profil.">
-  <div class="tk-f"><img src="img/tim/${no2(i)}.webp" alt="" width="420" height="840" draggable="false"><span class="un" aria-hidden="true"><small>${i+1}</small>${sim(T[i])}</span></div>
+  <div class="tk-ph"><div class="tk-in">
+   <div class="tk-f"><img src="img/tim/${String(i+1).padStart(2,'0')}.webp" alt="" width="420" height="840" draggable="false"></div>
+   <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${gab(bid)}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
+  </div></div>
   <div class="tk-cap"><b>${nama}</b><span class="bd">${gab(bid)}</span><span class="in">${inst}</span></div></button>`;
  // tiga salinan: tengah asli, kiri-kanan klon, supaya putaran tidak pernah habis
  tr.innerHTML=[1,0,1].map(k=>T.map((t,i)=>kartu(t,i,k)).join('')).join('');

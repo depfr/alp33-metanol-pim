@@ -18,7 +18,10 @@
  const gab=a=>a.length<3?a.join(' & '):a.slice(0,-1).join(', ')+', & '+a[a.length-1];
  const tr=$('#timTr'),vp=$('#timVp');if(!tr)return;
  const kartu=([nama,singkat,bid,inst,jur,univ,c],i,klon)=>`<button class="tk" data-i="${i}" style="--c:${c}" aria-haspopup="dialog"${klon?' tabindex="-1" aria-hidden="true"':''} aria-label="${nama}. ${gab(bid)}. ${inst}. Ketuk untuk memperbesar profil.">
-  <div class="tk-f"><img src="img/tim/${no2(i)}.webp" alt="" width="420" height="840" draggable="false"><span class="un" aria-hidden="true"><small>${i+1}</small>${sim(T[i])}</span></div>
+  <div class="tk-ph"><div class="tk-in">
+   <div class="tk-f"><img src="img/tim/${String(i+1).padStart(2,'0')}.webp" alt="" width="420" height="840" draggable="false"></div>
+   <div class="tk-b" aria-hidden="true"><dl><div><dt>Bidang keahlian</dt><dd class="bid">${gab(bid)}</dd></div><div><dt>Instansi</dt><dd>${inst}</dd></div><div><dt>Pendidikan</dt><dd>${jur}<br><span class="mute">${univ}</span></dd></div></dl></div>
+  </div></div>
   <div class="tk-cap"><b>${nama}</b><span class="bd">${gab(bid)}</span><span class="in">${inst}</span></div></button>`;
  // tiga salinan: tengah asli, kiri-kanan klon, supaya putaran tidak pernah habis
  tr.innerHTML=[1,0,1].map(k=>T.map((t,i)=>kartu(t,i,k)).join('')).join('');
