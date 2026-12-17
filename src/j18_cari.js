@@ -60,7 +60,7 @@
  box.addEventListener('click',e=>{if(e.target.closest('[data-more]')){lim+=10;render();return}const c=e.target.closest('[data-cq]');if(c){lim=10;inp.value=c.dataset.cq;render();inp.focus();return}
   const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;box.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===m));render();return}
   const x=e.target.closest('[data-clrq]');if(x){inp.value='';render();inp.focus();return}
-  const qa=e.target.closest('[data-qa]');if(qa){const k=document.querySelector(`#qaList .qc[data-q="${qa.dataset.qa}"]`);if(k){k.classList.add('open');k.scrollIntoView({behavior:'smooth',block:'center'});k.classList.add('cr-flash');setTimeout(()=>k.classList.remove('cr-flash'),1600)}}});
+  const qa=e.target.closest('[data-qa]');if(qa)window.bukaQA(+qa.dataset.qa)});
 
  /* ---------- jawaban AI berbasis kutipan laporan (hanya bila halaman dibuka di Claude) ---------- */
  const aiBox=box.querySelector('#aiBox'),aiOut=box.querySelector('#aiOut'),aiGo=box.querySelector('#aiGo');let sample=null,ctl=null;
