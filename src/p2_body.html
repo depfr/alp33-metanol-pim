@@ -79,7 +79,15 @@
 .hk-v{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--hf);letter-spacing:.03em;text-transform:uppercase;color:#ffffff;background:var(--g);padding:6px 12px;border-radius:999px}
 .hk-v i{width:8px;height:8px;border-radius:50%;background:#f5f7f9}
 .hk-top p{margin:0;color:var(--mute);font-size:14px}.hk-top p b{color:var(--ink)}
-.hk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px}
+.hk-qr{display:flex;align-items:center;gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;cursor:zoom-in;color:inherit;font:inherit;text-align:left;transition:border-color .2s}
+.hk-qr:hover{border-color:var(--s)}.hk-qr img{width:86px;height:86px;border-radius:6px;background:#fff;display:block}
+.hk-qr small{display:block;font:600 11.5px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.hk-qr b{display:block;font:700 14px/1.25 var(--hf);color:var(--ink);margin:3px 0 2px}.hk-qr span{display:block;font-size:12px;color:var(--mute)}
+#qrBig{position:fixed;inset:0;z-index:9999;background:rgba(10,18,30,.82);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;cursor:zoom-out;padding:20px}
+#qrBig.on{display:flex}#qrBig img{width:min(78vw,62vh,520px);height:auto;background:#fff;border-radius:16px;padding:10px}
+#qrBig p{color:#fff;font:600 clamp(15px,2vw,20px) var(--hf);margin:0;text-align:center;overflow-wrap:anywhere}#qrBig p small{display:block;font-weight:400;font-size:13px;opacity:.8;margin-top:4px}
+@media(max-width:1100px){.hk-g{grid-template-columns:repeat(3,minmax(0,1fr))}.hk-qr{grid-column:1/-1}}
 .hk-c{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .2s,transform .2s}
 .hk-c:hover{border-color:var(--g);transform:translateY(-2px)}
 .hk-c small{display:block;font:600 11.5px var(--hf);letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
@@ -94,9 +102,12 @@
 <button class="hk-c" data-go="bab-11"><small>NPV @10%</small><b class="p">+US$26,64 jt</b><span>Kasus dasar: gas US$6,50/MMBtu, netback US$450/t, 25 tahun operasi</span></button>
 <button class="hk-c" data-go="bab-11"><small>IRR proyek</small><b class="p">10,33%</b><span>Ambang kelayakan 10%</span></button>
 <button class="hk-c" data-go="bab-10"><small>CAPEX fisik</small><b>US$1.000 jt</b><span>Utang 70% US$700 jt · ekuitas 30% US$300 jt</span></button>
+<button class="hk-qr" id="qrBtn" aria-label="Kode QR situs; ketuk untuk memperbesar"><img src="img/qr-situs.svg" alt="Kode QR menuju depfr.github.io/alp33-metanol-pim"><div><small>Pindai untuk membuka</small><b>Buka situs ini di ponsel</b><span>depfr.github.io/alp33-metanol-pim</span><span>Ketuk untuk memperbesar</span></div></button>
 </div>
 <p class="hk-note">Sumber: Laporan FS V55, Tabel 11.3 dan 13.10. Ketuk kartu untuk membuka babnya.</p>
 </div></div>
+<div id="qrBig" role="dialog" aria-label="Kode QR situs, ukuran besar"><img src="img/qr-situs.svg" alt="Kode QR menuju depfr.github.io/alp33-metanol-pim"><p>Pindai untuk membuka situs FS Metanol PIM<small>depfr.github.io/alp33-metanol-pim · ketuk di mana saja untuk menutup</small></p></div>
+<script>(function(){var b=document.getElementById('qrBig'),t=document.getElementById('qrBtn');if(!b||!t)return;document.body.appendChild(b);t.addEventListener('click',function(){b.classList.add('on')});b.addEventListener('click',function(){b.classList.remove('on')});document.addEventListener('keydown',function(e){if(e.key==='Escape')b.classList.remove('on')})})();</script>
 <!-- ================= VIDEO PROFIL ================= -->
 <style>
 .vp{scroll-margin-top:70px;padding-bottom:0!important}
