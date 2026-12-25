@@ -75,6 +75,7 @@
  const API=/github\.io$/.test(hn)?'https://alpkelompok33.my.id/api/hara':'/api/hara';
  if(SRV){sample={srv:true,limits:async()=>({webSearch:false})};setSt('',true)}else hub();
  const fmt=t=>{let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  h=h.replace(/\[hlm\.?\s*(\d{1,3}(?:\s*,\s*\d{1,3})+)\]/gi,(m,l)=>l.split(/\s*,\s*/).map(n=>`[hlm. ${n}]`).join(' '));
   h=h.replace(/\[hlm\.?\s*(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?\]/gi,(m,a,b)=>{const n=+a;if(n<1||n>187)return m;return `<button class="sbr ai-ref" data-hal="${n+1}">hlm. ${n}${b?'–'+b:''}</button>`});
   const ln=h.split(/\n+/);let o='',ul=false;for(const l of ln){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim()){const hd=l.match(/^\s*<b>(Menurut laporan kami|Pengembangan di luar laporan)<\/b>:?\s*$/);o+=hd?`<h5 class="ai-h ${hd[1][0]==='M'?'lap':'luar'}">${hd[1]}</h5>`:`<p>${l}</p>`}}}return o+(ul?'</ul>':'')};
 
