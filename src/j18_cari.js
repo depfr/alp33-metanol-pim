@@ -62,7 +62,7 @@
   const x=e.target.closest('[data-clrq]');if(x){inp.value='';render();inp.focus();return}
   const qa=e.target.closest('[data-qa]');if(qa)window.bukaQA(+qa.dataset.qa)});
 
- /* ---------- jawaban AI berbasis kutipan laporan (hanya bila halaman dibuka di Claude) ---------- */
+ /* ---------- jawaban AI berbasis kutipan laporan (artefak Claude atau Workers AI di situs publik) ---------- */
  const aiBox=box.querySelector('#aiBox'),aiOut=box.querySelector('#aiOut'),aiGo=box.querySelector('#aiGo');let sample=null,ctl=null;
  // HARA AI selalu tampil; tombol aktif setelah layanan Claude tersedia (window.claude bisa muncul belakangan)
  aiBox.hidden=false;const aiSt=box.querySelector('#aiSt');const setSt=(t,on)=>{aiGo.disabled=!on;aiSt.textContent=t};
@@ -70,7 +70,10 @@
  let tries=0,asked=false;const hub=()=>{let cl=null;try{cl=window.claude}catch(e){}
   if(cl&&typeof cl.use==='function'){if(asked)return;asked=true;cl.use('sample').then(sm=>{sample=sm;if(sm)setSt('',true);else setSt('HARA AI belum tersedia di tampilan ini. Buka website ini sebagai artefak di Claude (claude.ai) untuk memakai HARA AI; pencarian laporan tetap berfungsi.',false)}).catch(()=>setSt('HARA AI belum bisa terhubung. Muat ulang halaman, atau pakai pencarian laporan di atas.',false));return}
   if(++tries<40)setTimeout(hub,500);else setSt('HARA AI hanya tersedia saat website dibuka sebagai artefak di Claude (claude.ai). Di sini, pencarian laporan tetap berfungsi.',false)};
- hub();
+ // Di situs publik (domain sendiri, pages.dev, GitHub Pages) HARA memakai Workers AI lewat Cloudflare Pages Function
+ const hn=location.hostname,SRV=/(^|\.)alpkelompok33\.my\.id$|(^|\.)alp33-metanol-pim\.pages\.dev$|^depfr\.github\.io$/.test(hn);
+ const API=/github\.io$/.test(hn)?'https://alpkelompok33.my.id/api/hara':'/api/hara';
+ if(SRV){sample={srv:true,limits:async()=>({webSearch:false})};setSt('',true)}else hub();
  const fmt=t=>{let h=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   h=h.replace(/\[hlm\.?\s*(\d{1,3})(?:\s*[–-]\s*(\d{1,3}))?\]/gi,(m,a,b)=>{const n=+a;if(n<1||n>187)return m;return `<button class="sbr ai-ref" data-hal="${n+1}">hlm. ${n}${b?'–'+b:''}</button>`});
   const ln=h.split(/\n+/);let o='',ul=false;for(const l of ln){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){o+='<ul>';ul=true}o+=`<li>${m[1]}</li>`}else{if(ul){o+='</ul>';ul=false}if(l.trim()){const hd=l.match(/^\s*<b>(Menurut laporan kami|Pengembangan di luar laporan)<\/b>:?\s*$/);o+=hd?`<h5 class="ai-h ${hd[1][0]==='M'?'lap':'luar'}">${hd[1]}</h5>`:`<p>${l}</p>`}}}return o+(ul?'</ul>':'')};
@@ -109,6 +112,12 @@ Pertanyaan pengguna: ${q}`;
   if(ctl)ctl.abort();ctl=new AbortController();const my=ctl;
   aiGo.disabled=true;aiOut.innerHTML='<p class="ai-wait" aria-label="HARA AI menyusun jawaban">HARA AI sedang membaca laporan<span class="ai-dots"><i></i><i></i><i></i></span></p>';
   tw.target='';tw.shown=0;tw.my=my;
+  if(sample.srv){try{const rs=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,kut}),signal:my.signal});const r=await rs.json().catch(()=>({}));
+    if(my!==ctl)return;if(!rs.ok||!r.text)throw Object.assign(new Error('srv'),{code:rs.status===429||r.error==='kuota_habis'?'rate_limited':'srv'});
+    tw.target=r.text;twGo();await twEnd(my);if(my!==ctl)return;
+    aiOut.innerHTML='<p class="ai-hd"><svg aria-hidden="true"><use href="#haraLogo"/></svg>HARA AI</p>'+fmt(tw.target)+`<div class="ai-tail"><p class="ai-n">Disusun HARA AI dari ${lap.length} halaman laporan teratas hasil pencarian${qa.length?' dan '+qa.length+' kartu tanya jawab':''}. Bagian tanpa rujukan halaman berasal dari luar laporan; periksa halamannya sebelum mengutip.</p></div>`}
+   catch(e){if(e&&e.name==='AbortError')return;aiOut.innerHTML=`<p>${e&&e.code==='rate_limited'?'Kuota harian HARA AI di situs ini sudah habis. Coba lagi besok (mulai pukul 07.00 WIB), atau pakai hasil pencarian laporan di bawah.':'Jawaban AI belum bisa dibuat saat ini. Hasil pencarian di bawah tetap dapat dipakai.'}</p>`}
+   finally{if(my===ctl)aiGo.disabled=false}return}
   try{const r=await sample(prompt,{signal:my.signal,modelTier:'default',cache:true,...(web?{webSearch:true}:{}),onText:({text})=>{if(my===ctl&&text&&text!=='Thinking...'){tw.target=text;twGo()}}});
    if(my!==ctl)return;const src=(r.sources||[]).filter(x=>x&&/^https?:\/\//.test(x.url||'')).slice(0,8);
    tw.target=r.text||tw.target;twGo();await twEnd(my);if(my!==ctl)return;
