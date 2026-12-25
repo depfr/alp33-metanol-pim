@@ -56,6 +56,7 @@ export async function onRequestPost({ request, env }) {
   ];
 
   let lastErr = null;
+  const gagal = [];
   for (const model of MODELS) {
     try {
       const r = await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.3 });
@@ -64,10 +65,12 @@ export async function onRequestPost({ request, env }) {
         r?.choices?.[0]?.message?.content ||
         r?.result?.response ||
         '';
-      if (text.trim()) return json({ text: text.trim(), model }, 200, h);
+      if (text.trim()) return json({ text: text.trim(), model, ...(gagal.length ? { lewati: gagal } : {}) }, 200, h);
       lastErr = 'jawaban_kosong';
+      gagal.push(model.split('/').pop() + ': jawaban_kosong ' + JSON.stringify(r).slice(0, 160));
     } catch (e) {
       lastErr = String((e && e.message) || e);
+      gagal.push(model.split('/').pop() + ': ' + lastErr.slice(0, 160));
     }
   }
   const habis = /limit|quota|neuron|429|capacity/i.test(lastErr || '');
