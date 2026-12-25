@@ -59,7 +59,7 @@ export async function onRequestPost({ request, env }) {
   const gagal = [];
   for (const model of MODELS) {
     try {
-      const r = await env.AI.run(model, { messages, max_tokens: 700, temperature: 0.3 });
+      const r = await env.AI.run(model, { messages, max_tokens: model.includes("gemma") ? 2048 : 700, temperature: 0.3 });
       const text =
         (typeof r?.response === 'string' && r.response) ||
         r?.choices?.[0]?.message?.content ||
